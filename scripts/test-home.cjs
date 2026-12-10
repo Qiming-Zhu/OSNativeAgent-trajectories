@@ -29,7 +29,7 @@ const output = path.join(__dirname, '..', 'preview');
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: path.join(output, 'project-desktop.png'), fullPage: true });
     const results = await (await page.request.get(`${base}/data/dynamicworld-results.json`)).json();
-    for (const model of ['GPT-5.4-mini', 'GPT-5.4']) {
+    for (const model of ['GPT-5.4-mini', 'Gemini 3.5 Flash', 'GPT-5.4']) {
       await page.getByRole('tab', { name: model, exact: true }).click();
       const expected = results.models[model];
       assert.equal(await page.locator('#challenge-rows .overall .score-number').first().textContent(), expected['OS-native'].success.toFixed(1));
@@ -40,16 +40,19 @@ const output = path.join(__dirname, '..', 'preview');
         const scores = [expected[name].success, ...expected[name].challenge_success];
         assert.deepEqual(await row.locator('.score-number').allTextContents(), scores.map(value => value.toFixed(1)));
         assert.deepEqual(await row.locator('.score-track i').evaluateAll(bars => bars.map(bar => bar.style.width)), scores.map(value => `${value}%`));
+        assert.equal(await row.locator('.score-sd').textContent(), `± ${expected[name].success_sample_sd.toFixed(1)}`);
       }
-      // Table 4 is explicitly GPT-5.4 only; Table 5 always shows both models.
+      // Both analyses use GPT-5.4 for every selected model tab.
       assert.deepEqual(await page.locator('.event-table tbody tr').evaluateAll(rows => rows.map(row => [...row.cells].map(cell => cell.textContent))),
         results.event_success.groups.map(row => [row.events, String(row.tasks), ...['OS-native', 'MobileClaw', 'MobileWorld'].map(system => row[system].toFixed(1))]));
       assert.deepEqual(await page.locator('.continuation-table tbody tr').evaluateAll(rows => rows.map(row => [...row.cells].map(cell => cell.textContent))),
-        ['OS-native', 'MobileClaw', 'MobileWorld'].map(system => [system, ...['GPT-5.4', 'GPT-5.4-mini'].flatMap(model => ['initial', 'full'].map(phase => String(results.continuation_success.models[model][system][phase])))]));
+        ['OS-native', 'MobileClaw', 'MobileWorld'].map(system => [system, ...['initial', 'full', 'kept'].map(phase => results.continuation_success.systems[system][phase].toFixed(1))]));
     }
     await page.getByRole('tab', { name: 'GPT-5.4', exact: true }).focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#tab-mini').getAttribute('aria-selected'), 'true');
+    await page.keyboard.press('End');
+    assert.equal(await page.locator('#tab-gemini').getAttribute('aria-selected'), 'true');
     await page.keyboard.press('Home');
     assert.equal(await page.locator('#tab-full').getAttribute('aria-selected'), 'true');
     await page.getByRole('button', { name: 'Copy BibTeX citation' }).click();
@@ -63,13 +66,19 @@ const output = path.join(__dirname, '..', 'preview');
     await page.setViewportSize({width:1440,height:1000});
     const stories = await (await page.request.get(`${base}/data/stories.json`)).json();
     assert.equal(stories.stories.length, 4);
+    await page.locator('#story-showcase[data-ready=true]').waitFor();
+    assert.equal(await page.locator('[role="tab"][aria-controls="story-panel"][aria-selected="true"]').textContent(), 'Refund and replacement');
     const deepLinks = [];
     for (const story of stories.stories) {
       await page.getByRole('tab', {name:story.title,exact:true}).click();
+      const scene = await (await page.request.get(`${base}/data/${story.id}.json`)).json();
+      const taskIds = story.task.split('–').map(id => id.replace('T', 'v4_t'));
+      const score = lane => `${scene.lanes[lane].scores.filter(item => taskIds.includes(item.task_id) && item.score === 1).length}/${taskIds.length}`;
+      assert.equal(await page.locator('.story-task').textContent(), `${story.task} · OS-native ${score('native')} · MobileClaw ${score('claw')}`);
       for (const [i, moment] of story.moments.entries()) {
         await page.locator('.story-moment').nth(i).click();
         assert.equal(await page.locator('#story-showcase').getAttribute('data-step'), String(moment.step));
-        assert.equal(await page.locator('.story-mode').textContent(), moment.mode === 'gui' ? 'GUI action' : 'Native interface');
+        assert.equal(await page.locator('.story-mode').textContent(), { gui: 'GUI action', native: 'Native interface', event: 'System event' }[moment.mode]);
         if (moment.mode === 'gui') {
           assert(moment.image && moment.image_sha256);
           await page.waitForFunction(() => [...document.querySelectorAll('.story-evidence img')].every(img => img.complete && img.naturalWidth > 0));
@@ -77,7 +86,15 @@ const output = path.join(__dirname, '..', 'preview');
         } else {
           assert.equal(await page.locator('.story-record').count(), 1);
           assert.equal(await page.locator('.story-phone').count(), 0);
-          assert.match(await page.locator('.story-capture').textContent(), /Original tool return/);
+          if (moment.mode === 'event') {
+            const step = scene.lanes.native.steps.find(step => step.index === moment.step);
+            assert.equal(step.details.source, 'notification');
+            assert.deepEqual(moment.source, step.source);
+            assert.equal(await page.locator('.record-reference').textContent(), `Event ID: ${step.details.event_id}`);
+            assert.match(await page.locator('.story-capture').textContent(), /Notification from the recorded run/);
+          } else {
+            assert.match(await page.locator('.story-capture').textContent(), /Original tool return/);
+          }
         }
         deepLinks.push({href:await page.locator('.story-open').getAttribute('href'),scene:story.id,native:moment.step});
       }
@@ -86,7 +103,7 @@ const output = path.join(__dirname, '..', 'preview');
     await page.keyboard.press('End');
     assert.equal(await page.locator('#story-tab-cross_district_course').getAttribute('aria-selected'), 'true');
     await page.keyboard.press('Home');
-    assert.equal(await page.locator('#story-tab-home_repair').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#story-tab-evening_errands').getAttribute('aria-selected'), 'true');
     for (const link of deepLinks) {
       await page.goto(`${base}/${link.href}`);
       await page.waitForFunction(link => state.data?.id === link.scene && filtered('native')[state.positions.native]?.index === link.native, link);
@@ -104,6 +121,6 @@ const output = path.join(__dirname, '..', 'preview');
     assert.equal(await page.locator('[data-task="v4_t036"]').getAttribute('aria-pressed'), 'true');
     assert.deepEqual(errors, []);
     assert.deepEqual(failures, []);
-    console.log('PASS: paper Tables 3–5, model tabs and score bars, all four scenarios and twelve source-bound moments, keyboard navigation, citation copy, 320/390px layouts, arXiv placeholder and old deep links.');
+    console.log(`PASS: paper results, three model tabs, four scenarios and ${deepLinks.length} source-bound moments, keyboard navigation, citation copy, 320/390px layouts, arXiv placeholder and old deep links.`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

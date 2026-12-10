@@ -4,9 +4,9 @@
 if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
   location.replace(new URL(`demo/${location.hash}`, location.href));
 } else {
-  const models = ['GPT-5.4', 'GPT-5.4-mini'];
   const systems = ['OS-native', 'MobileClaw', 'MobileWorld'];
   const tabs = [...document.querySelectorAll('[data-model]')];
+  const models = tabs.map(tab => tab.dataset.model);
   let results;
   let selected = models[0];
   const render = model => {
@@ -25,6 +25,7 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
         cell.querySelector('.score-number').textContent = scores[column].toFixed(1);
         cell.querySelector('.score-track i').style.width = `${scores[column]}%`;
       });
+      row.querySelector('.score-sd').textContent = `± ${rows[i].success_sample_sd.toFixed(1)}`;
     });
     const body = document.querySelector('#result-rows');
     body.replaceChildren(...rows.map(row => {
@@ -49,13 +50,13 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
       tabs[next].focus(); render(tabs[next].dataset.model);
     });
   });
-  fetch('data/dynamicworld-results.json').then(response => {
+  fetch('data/dynamicworld-results.json', {cache: 'no-cache'}).then(response => {
     if (!response.ok) throw new Error(`Result data: HTTP ${response.status}`);
     return response.json();
   }).then(data => { results = data; render(selected); }).catch(() => {
     const error = document.querySelector('#result-error');
     error.hidden = false;
-    error.textContent = 'The interactive result data could not load. The GPT-5.4 results and Table 4 remain available below; use the result-data link to inspect the source.';
+    error.textContent = 'The interactive result data could not load. The GPT-5.4 results remain available below and all three models are listed in the result data.';
     tabs.forEach(tab => { tab.disabled = true; });
   });
   document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {

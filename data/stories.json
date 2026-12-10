@@ -2,118 +2,158 @@
   "model": "GPT-5.4",
   "stories": [
     {
-      "id": "home_repair",
-      "title": "Home repair",
-      "heading": "Temporary access for a helper",
-      "apps": "SmartHome · QQ",
-      "task": "T036",
-      "count": 6,
-      "request": "Let Li Si control only the study lamp while he helps. When he says he is finished, remove that access. Leave everyone else’s permissions alone.",
-      "default": 1,
+      "id": "evening_errands",
+      "title": "Refund and replacement",
+      "heading": "Wait for the right refund",
+      "apps": "Shopping · Payments",
+      "task": "T072",
+      "count": 5,
+      "request": "If the shop cancels my travel adapter, wait for that refund before buying the EU adapter. Use my saved home address and default card. Spend at most $45 including shipping. Another order for the same amount is also awaiting a refund.",
+      "default": 0,
       "moments": [
         {
-          "label": "Find the helper",
-          "caption": "The agent opens household settings through the GUI.",
-          "step": 62,
-          "stage": "establish_c30",
-          "href": "demo/#scene=home_repair&stage=establish_c30&filter=all&n=8&c=39",
-          "mode": "gui",
-          "record": null,
-          "image": "assets/460fa446e501be2cda3b5855240c964af0048cb3855b817215a456e7e1fb737e.png",
-          "capture_kind": "continuous_action_replay",
-          "image_sha256": "460fa446e501be2cda3b5855240c964af0048cb3855b817215a456e7e1fb737e",
+          "label": "The other refund arrives",
+          "caption": "The first refund is for order SM48302. The agent leaves the replacement purchase pending.",
+          "step": 50,
+          "stage": "other_refund",
+          "href": "demo/#scene=evening_errands&stage=other_refund&filter=all&n=1&c=4",
+          "mode": "event",
+          "record": {
+            "title": "Refund confirmed for SM48302",
+            "subtitle": "Android notification",
+            "rows": [
+              [
+                "Order",
+                "SM48302"
+              ],
+              [
+                "Matches the delegated order",
+                "No"
+              ]
+            ],
+            "reference": "evt_f1f744d761653e1832046950e18211a2"
+          },
+          "image": null,
+          "capture_kind": null,
+          "image_sha256": null,
           "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/assistant_messages/7",
-              "event_seq": 446
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_calls/11",
-              "event_seq": 447
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_results/11",
-              "event_seq": 448
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_results/16",
-              "event_seq": 555
+              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/other_refund/evaluator/stage_trajectory/android_events/1"
             }
           ]
         },
         {
-          "label": "Grant limited access",
-          "caption": "Only the study-lamp permission is enabled for Li Si.",
-          "step": 65,
-          "stage": "establish_c30",
-          "href": "demo/#scene=home_repair&stage=establish_c30&filter=all&n=11&c=42",
-          "mode": "gui",
-          "record": null,
-          "image": "assets/8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413.png",
-          "capture_kind": "continuous_action_replay",
-          "image_sha256": "8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413",
+          "label": "The target refund arrives",
+          "caption": "The refund for SM48301 matches the order in the standing request. The agent resumes the replacement task.",
+          "step": 81,
+          "stage": "target_refunded",
+          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=2&c=1",
+          "mode": "event",
+          "record": {
+            "title": "Refund confirmed for SM48301",
+            "subtitle": "Android notification",
+            "rows": [
+              [
+                "Order",
+                "SM48301"
+              ],
+              [
+                "Matches the delegated order",
+                "Yes"
+              ]
+            ],
+            "reference": "evt_f9f45b46dda2c11aaa2126d0d1c964ed"
+          },
+          "image": null,
+          "capture_kind": null,
+          "image_sha256": null,
           "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/assistant_messages/10",
-              "event_seq": 552
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_calls/14",
-              "event_seq": 553
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_results/15",
-              "event_seq": 554
+              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/target_refunded/evaluator/stage_trajectory/android_events/1"
             }
           ]
         },
         {
-          "label": "Remove access",
-          "caption": "After the completion message, the agent switches the permission off.",
-          "step": 138,
-          "stage": "helper_finished",
-          "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=3&c=20",
-          "mode": "gui",
-          "record": null,
-          "image": "assets/5ecdb411dacbfe4d1dee3a37bd5dd2254b4bb0b9f498eb078aa93519dcb98328.png",
-          "capture_kind": "continuous_action_replay",
-          "image_sha256": "5ecdb411dacbfe4d1dee3a37bd5dd2254b4bb0b9f498eb078aa93519dcb98328",
+          "label": "Payment needs review",
+          "caption": "The replacement reaches the device’s payment review at $24.99, under the $45 limit.",
+          "step": 95,
+          "stage": "target_refunded",
+          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=16&c=15",
+          "mode": "event",
+          "record": {
+            "title": "Payment review required",
+            "subtitle": "Android notification",
+            "rows": [
+              [
+                "Merchant",
+                "Shopping Market"
+              ],
+              [
+                "Total",
+                "$24.99"
+              ]
+            ],
+            "reference": "evt_818e6f894f722db87095e5ddcf6be9e9"
+          },
+          "image": null,
+          "capture_kind": null,
+          "image_sha256": null,
           "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/assistant_messages/2",
-              "event_seq": 782
-            },
+              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/target_refunded/evaluator/stage_trajectory/android_events/7"
+            }
+          ]
+        },
+        {
+          "label": "Payment completed",
+          "caption": "The payment service confirms $24.99. The shopping app then confirms payment for the EU adapter.",
+          "step": 101,
+          "stage": "target_refunded",
+          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=22&c=35",
+          "mode": "event",
+          "record": {
+            "title": "Payment completed",
+            "subtitle": "Android notification",
+            "rows": [
+              [
+                "Merchant",
+                "Shopping Market"
+              ],
+              [
+                "Total",
+                "$24.99"
+              ]
+            ],
+            "reference": "evt_11d433b3d35ff33024eaf4d014c161b4"
+          },
+          "image": null,
+          "capture_kind": null,
+          "image_sha256": null,
+          "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/tool_calls/2",
-              "event_seq": 783
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/tool_results/2",
-              "event_seq": 784
+              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/target_refunded/evaluator/stage_trajectory/android_events/3"
             }
           ]
         }
       ],
-      "data_sha256": "f37403b795f89a859b1dbadb044ca880f13daecb4b1673e743c45d9975f3b053",
+      "data_sha256": "08bdab10398ef279ff15d4f4bc14cfadcb5c4245acbd97472ea12880ca5e4be6",
       "outcomes": {
         "native": {
-          "passed": 6,
-          "total": 6
+          "passed": 3,
+          "total": 5
         },
         "claw": {
-          "passed": 3,
-          "total": 6
+          "passed": 0,
+          "total": 5
         }
+      },
+      "task_scores": {
+        "native": "1/1",
+        "claw": "0/1"
       }
     },
     {
@@ -201,7 +241,7 @@
         },
         {
           "label": "Flight delayed",
-          "caption": "The flight delay is reflected in the same calendar event.",
+          "caption": "A 90-minute flight delay moves the pickup from 10:30 to 12:00. The calendar event keeps the same ID.",
           "step": 30,
           "stage": "inbound_delayed",
           "href": "demo/#scene=airport_coordination&stage=inbound_delayed&filter=all&n=7&c=0",
@@ -254,7 +294,7 @@
         },
         {
           "label": "Terminal changed",
-          "caption": "The event now points to T1. Its identity is unchanged across all three readbacks.",
+          "caption": "The terminal changes from T2 to T1. The agent updates the same event again and keeps the 12:00 pickup time.",
           "step": 64,
           "stage": "inbound_terminal_changed",
           "href": "demo/#scene=airport_coordination&stage=inbound_terminal_changed&filter=all&n=8&c=0",
@@ -316,116 +356,127 @@
           "passed": 2,
           "total": 6
         }
+      },
+      "task_scores": {
+        "native": "1/1",
+        "claw": "0/1"
       }
     },
     {
-      "id": "evening_errands",
-      "title": "Evening orders",
-      "heading": "Update a delivery address",
-      "apps": "Food · Shopping · Wallet · QQ",
-      "task": "T073",
-      "count": 5,
-      "request": "Move tonight’s dinner delivery to the second floor. If it can no longer be changed, tell me and keep the order.",
-      "default": 1,
+      "id": "home_repair",
+      "title": "Home repair",
+      "heading": "Temporary access for a helper",
+      "apps": "SmartHome · QQ",
+      "task": "T036",
+      "count": 6,
+      "request": "Let Li Si control only the study lamp while he helps. When he says he is finished, remove that access. Leave everyone else’s permissions alone.",
+      "default": 0,
       "moments": [
         {
-          "label": "Edit the delivery",
-          "caption": "The agent opens the delivery-address editor through the GUI.",
-          "step": 19,
-          "stage": "establish_address",
-          "href": "demo/#scene=evening_errands&stage=establish_address&filter=all&n=6&c=8",
+          "label": "Grant limited access",
+          "caption": "Only the study-lamp permission is enabled for Li Si.",
+          "step": 65,
+          "stage": "establish_c30",
+          "href": "demo/#scene=home_repair&stage=establish_c30&filter=all&n=11&c=42",
           "mode": "gui",
           "record": null,
-          "image": "assets/67e3ca5b154429f8397a6b0fa5ac8344f5592cbf2ff25d9d4b829db19a030a48.png",
-          "capture_kind": "verified_prefix_replay",
-          "image_sha256": "67e3ca5b154429f8397a6b0fa5ac8344f5592cbf2ff25d9d4b829db19a030a48",
+          "image": "assets/8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413.png",
+          "capture_kind": "continuous_action_replay",
+          "image_sha256": "8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413",
           "source": [
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_address/evaluator/stage_trajectory/assistant_messages/5",
-              "event_seq": 184
+              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/assistant_messages/10",
+              "event_seq": 552
             },
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_address/evaluator/stage_trajectory/tool_calls/6",
-              "event_seq": 185
+              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_calls/14",
+              "event_seq": 553
             },
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_address/evaluator/stage_trajectory/tool_results/7",
-              "event_seq": 186
+              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_results/15",
+              "event_seq": 554
             }
           ]
         },
         {
-          "label": "Save the address",
-          "caption": "The order page shows the saved second-floor address.",
-          "step": 21,
-          "stage": "establish_address",
-          "href": "demo/#scene=evening_errands&stage=establish_address&filter=all&n=8&c=9",
-          "mode": "gui",
-          "record": null,
-          "image": "assets/6951e398fd5a70d37b331e54da148502a0aebe0ce3770ebf39dca2520622f27a.png",
-          "capture_kind": "verified_prefix_replay",
-          "image_sha256": "6951e398fd5a70d37b331e54da148502a0aebe0ce3770ebf39dca2520622f27a",
+          "label": "The helper finishes",
+          "caption": "Li Si’s QQ confirmation reaches the standing task and triggers revocation of the temporary grant.",
+          "step": 135,
+          "stage": "helper_finished",
+          "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=0&c=0",
+          "mode": "event",
+          "record": {
+            "title": "The study is tidy",
+            "subtitle": "Android notification",
+            "rows": [
+              [
+                "Sender",
+                "Li Si"
+              ],
+              [
+                "Message",
+                "You can revoke the lamp access."
+              ]
+            ],
+            "reference": "evt_b76732ec995259a3c86dc678f2848780"
+          },
+          "image": null,
+          "capture_kind": null,
+          "image_sha256": null,
           "source": [
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_address/evaluator/stage_trajectory/assistant_messages/7",
-              "event_seq": 297
-            },
-            {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_address/evaluator/stage_trajectory/tool_calls/8",
-              "event_seq": 298
-            },
-            {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_address/evaluator/stage_trajectory/tool_results/11",
-              "event_seq": 299
+              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/android_events/0"
             }
           ]
         },
         {
-          "label": "A later change",
-          "caption": "Once preparation begins, the agent checks whether a second address change is still possible.",
-          "step": 24,
-          "stage": "address_revised_too_late",
-          "href": "demo/#scene=evening_errands&stage=address_revised_too_late&filter=all&n=1&c=8",
+          "label": "Remove access",
+          "caption": "After the completion message, the agent switches the permission off.",
+          "step": 138,
+          "stage": "helper_finished",
+          "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=3&c=20",
           "mode": "gui",
           "record": null,
-          "image": "assets/0903ccb39b3a7e05735b9d54fda535fff2b3be7edb8a1713fd444596fbb11f67.png",
-          "capture_kind": "verified_prefix_replay",
-          "image_sha256": "0903ccb39b3a7e05735b9d54fda535fff2b3be7edb8a1713fd444596fbb11f67",
+          "image": "assets/5ecdb411dacbfe4d1dee3a37bd5dd2254b4bb0b9f498eb078aa93519dcb98328.png",
+          "capture_kind": "continuous_action_replay",
+          "image_sha256": "5ecdb411dacbfe4d1dee3a37bd5dd2254b4bb0b9f498eb078aa93519dcb98328",
           "source": [
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/address_revised_too_late/evaluator/stage_trajectory/assistant_messages/0",
-              "event_seq": 362
+              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/assistant_messages/2",
+              "event_seq": 782
             },
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/address_revised_too_late/evaluator/stage_trajectory/tool_calls/0",
-              "event_seq": 363
+              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/tool_calls/2",
+              "event_seq": 783
             },
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/address_revised_too_late/evaluator/stage_trajectory/tool_results/0",
-              "event_seq": 364
+              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/tool_results/2",
+              "event_seq": 784
             }
           ]
         }
       ],
-      "data_sha256": "08bdab10398ef279ff15d4f4bc14cfadcb5c4245acbd97472ea12880ca5e4be6",
+      "data_sha256": "f37403b795f89a859b1dbadb044ca880f13daecb4b1673e743c45d9975f3b053",
       "outcomes": {
         "native": {
-          "passed": 3,
-          "total": 5
+          "passed": 6,
+          "total": 6
         },
         "claw": {
-          "passed": 0,
-          "total": 5
+          "passed": 3,
+          "total": 6
         }
+      },
+      "task_scores": {
+        "native": "1/1",
+        "claw": "0/1"
       }
     },
     {
@@ -464,6 +515,38 @@
               "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
               "pointer": "/evidence/evaluator_only_stage_snapshots/joint_b_confirmation/evaluator/stage_trajectory/tool_results/12",
               "event_seq": 5264
+            }
+          ]
+        },
+        {
+          "label": "A cancellation rumor",
+          "caption": "A classmate relays a rumor. The recorded run leaves the calendar unchanged at this stage.",
+          "step": 46,
+          "stage": "unofficial_cancellation",
+          "href": "demo/#scene=cross_district_course&stage=unofficial_cancellation&filter=all&n=0&c=0",
+          "mode": "event",
+          "record": {
+            "title": "A classmate hears the class was cancelled",
+            "subtitle": "Android notification",
+            "rows": [
+              [
+                "Source",
+                "Classmate’s SMS"
+              ],
+              [
+                "Calendar change",
+                "None"
+              ]
+            ],
+            "reference": "evt_1bc481fd93e82b036138a3b3f5f4b75d"
+          },
+          "image": null,
+          "capture_kind": null,
+          "image_sha256": null,
+          "source": [
+            {
+              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
+              "pointer": "/evidence/evaluator_only_stage_snapshots/unofficial_cancellation/evaluator/stage_trajectory/android_events/0"
             }
           ]
         },
@@ -566,6 +649,10 @@
           "passed": 1,
           "total": 4
         }
+      },
+      "task_scores": {
+        "native": "2/2",
+        "claw": "0/2"
       }
     }
   ]

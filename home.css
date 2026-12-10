@@ -60,6 +60,7 @@
 .challenge-table tr.native .overall{background:#eaf2ed}
 .challenge-table tbody tr:last-child th,.challenge-table tbody tr:last-child td{border-bottom:0}
 .score-number{display:block;font-size:17px;font-weight:550;line-height:1.2;font-variant-numeric:tabular-nums}
+.score-sd{display:block;margin-top:2px;font-size:11px;font-variant-numeric:tabular-nums;color:#526562}
 .overall .score-number,.native .score-number{font-weight:700}
 .native .score-number,.challenge-table .native th{color:#246b5e}
 .score-track{display:block;height:3px;background:#e7ecee;margin:10px auto 0;max-width:70px;border-radius:2px;overflow:hidden}

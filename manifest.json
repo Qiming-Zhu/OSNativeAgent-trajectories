@@ -4153,7 +4153,7 @@
     },
     {
       "path": "data/dynamicworld-results.json",
-      "sha256": "d095edc35b4914027625bc556823af140836236714f1b478d89931e7971eb337"
+      "sha256": "80f7736a4fc09e5a2dc47de36752a4fccb1db7c75d2ebf3f253b01da0ef23484"
     },
     {
       "path": "data/evening_errands.json",
@@ -4173,7 +4173,7 @@
     },
     {
       "path": "data/stories.json",
-      "sha256": "655593a15cf3ac0c040544743d971982937adb79b19a82386009280bee08b41d"
+      "sha256": "b211c74d5c1e9a4abc4b200baac20e3fea41b7650e7f479ecb2b607fe67c90c8"
     },
     {
       "path": "data/viewer-guides.json",
@@ -4197,15 +4197,15 @@
     },
     {
       "path": "home.css",
-      "sha256": "dfc66976396dd6287cf564c2eeb09087566750294bd9f32fab1924b3ad1f9ebb"
+      "sha256": "19d55182c11a6a13329e77c7cfaaf43e6d6504148606e1eaa2c84faec389dd5c"
     },
     {
       "path": "home.js",
-      "sha256": "0120a2c2fe25cc15c00e0c95cb1314b307e2e302944e774bae866b5551d7e988"
+      "sha256": "b8b2509f3e59977bb7dea8899305e94508b9e2da2322d2f9d9f09872e1cebdb2"
     },
     {
       "path": "index.html",
-      "sha256": "441732bb102af95d9420cfe240395eb3fae778030624a311be8d99ded3b6cbdc"
+      "sha256": "4c12a0606158e7333abf2229685162be8fd326026ce2a5be638804750e1b867d"
     },
     {
       "path": "observations.js",
@@ -4213,7 +4213,7 @@
     },
     {
       "path": "stories.js",
-      "sha256": "49a96780d63fa73babe1ee422b63c8e6a2be5636586175fddc8dfff5d5572488"
+      "sha256": "45c8eb9fc5d485af618bce53d06efb632c0fe817b715d3a598fceb0347072012"
     },
     {
       "path": "style.css",

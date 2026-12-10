@@ -8,13 +8,13 @@ This repository contains the paper homepage and interactive trajectory demo for 
 - `demo/index.html`: interactive comparison across four GPT-5.4 scenarios.
 - `app.js`, `observations.js`, `style.css`: trajectory viewer.
 - `data/catalog.json`, the four scenario JSON files and `assets/*.png`: recorded trajectories and captured phone screens.
-- `data/dynamicworld-results.json`: Table 3–4 data, shared with the code repository.
+- `data/dynamicworld-results.json`: three-run paper results and task continuation rates, shared with the code repository.
 - `assets/figures/`: paper figures and screenshots of the homepage observation panels, shared with the code repository.
 - `data/stories.json`, `data/showcase.json`: selected observations, deep links and screenshot provenance.
 - `data/original-export-manifest.json`, `data/additional-export-manifest.json`: original and additional trajectory export provenance.
 - `manifest.json`: retained trajectory provenance plus current presentation-file hashes.
 
-The Android apps, agent runtime, task suite, and evaluator are available in the [code repository](https://github.com/FreedomIntelligence/OSNativeAgent).
+The [paper code release](https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release) provides the Android apps, agent runtime, task suite, and evaluator. Homepage case scores apply to the linked archive runs.
 
 <!-- The demo sets its base URL to the repository root to share data, images,
 and fonts. Existing root #scene=... links redirect to demo/ and retain the full

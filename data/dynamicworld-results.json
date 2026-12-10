@@ -1,8 +1,12 @@
 {
-  "source": "OS-native Agents: Managing User Tasks in the Dynamic Mobile World, Tables 3–5",
+  "source": "OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World",
   "task_count": 88,
   "scenario_count": 16,
   "app_count": 18,
+  "suite_version": "4.3.0",
+  "scoring_revision": "v4-results-10-heart-rate-qq",
+  "suite_sha256": "1e3c28c699d825b4a332f36e1faf9d28371219f038a135cc9c573b8b9ac53512",
+  "runs_per_configuration": 3,
   "challenge_counts": {
     "Clarify": 8,
     "Integrate": 21,
@@ -14,163 +18,246 @@
   "models": {
     "GPT-5.4": {
       "OS-native": {
-        "success": 76.1,
-        "calls_per_scenario": 121.5,
-        "reported_tokens_per_scenario": "2.81M",
-        "user_requests_per_scenario": 3.13,
+        "success": 78.4,
+        "success_sample_sd": 3.0,
+        "passed_tasks_per_run": [
+          66,
+          70,
+          71
+        ],
         "challenge_success": [
-          62.5,
+          75.0,
           61.9,
-          81.0,
-          86.4,
-          72.7,
-          100.0
-        ]
+          88.9,
+          83.3,
+          81.8,
+          80.0
+        ],
+        "calls_per_scenario": 142.23,
+        "reported_tokens_per_scenario": "2.48M",
+        "user_requests_per_scenario": 1.63
       },
       "MobileClaw": {
-        "success": 40.9,
-        "calls_per_scenario": 289.56,
-        "reported_tokens_per_scenario": "3.42M",
-        "user_requests_per_scenario": 2.44,
+        "success": 47.0,
+        "success_sample_sd": 5.7,
+        "passed_tasks_per_run": [
+          36,
+          42,
+          46
+        ],
         "challenge_success": [
           25.0,
-          33.3,
-          52.4,
-          50.0,
-          36.4,
-          20.0
-        ]
+          44.4,
+          49.2,
+          57.6,
+          45.5,
+          40.0
+        ],
+        "calls_per_scenario": 290.69,
+        "reported_tokens_per_scenario": "3.40M",
+        "user_requests_per_scenario": 2.29
       },
       "MobileWorld": {
-        "success": 23.9,
-        "calls_per_scenario": 102.38,
-        "reported_tokens_per_scenario": "1.53M",
-        "user_requests_per_scenario": 1.44,
+        "success": 21.2,
+        "success_sample_sd": 2.9,
+        "passed_tasks_per_run": [
+          21,
+          19,
+          16
+        ],
         "challenge_success": [
-          37.5,
-          19.0,
-          28.6,
-          13.6,
-          27.3,
+          41.7,
+          15.9,
+          20.6,
+          15.2,
+          21.2,
           40.0
-        ]
+        ],
+        "calls_per_scenario": 102.76,
+        "reported_tokens_per_scenario": "1.52M",
+        "user_requests_per_scenario": 1.72
       }
     },
     "GPT-5.4-mini": {
       "OS-native": {
-        "success": 36.4,
-        "calls_per_scenario": 100.44,
-        "reported_tokens_per_scenario": "2.79M",
-        "user_requests_per_scenario": 3.0,
+        "success": 36.7,
+        "success_sample_sd": 5.7,
+        "passed_tasks_per_run": [
+          33,
+          37,
+          27
+        ],
         "challenge_success": [
-          50.0,
+          54.2,
           19.0,
-          47.6,
-          36.4,
-          18.2,
-          80.0
-        ]
+          46.0,
+          37.9,
+          24.2,
+          66.7
+        ],
+        "calls_per_scenario": 100.0,
+        "reported_tokens_per_scenario": "1.64M",
+        "user_requests_per_scenario": 1.1
       },
       "MobileClaw": {
         "success": 17.0,
-        "calls_per_scenario": 191.75,
-        "reported_tokens_per_scenario": "1.57M",
-        "user_requests_per_scenario": 2.63,
+        "success_sample_sd": 3.4,
+        "passed_tasks_per_run": [
+          15,
+          12,
+          18
+        ],
         "challenge_success": [
           12.5,
-          9.5,
-          23.8,
+          11.1,
+          20.6,
           22.7,
           9.1,
-          20.0
-        ]
+          26.7
+        ],
+        "calls_per_scenario": 196.52,
+        "reported_tokens_per_scenario": "1.68M",
+        "user_requests_per_scenario": 2.71
       },
       "MobileWorld": {
         "success": 4.5,
-        "calls_per_scenario": 67.13,
-        "reported_tokens_per_scenario": "0.83M",
-        "user_requests_per_scenario": 1.25,
+        "success_sample_sd": 2.3,
+        "passed_tasks_per_run": [
+          4,
+          2,
+          6
+        ],
         "challenge_success": [
-          12.5,
+          16.7,
           0.0,
           4.8,
           0.0,
-          9.1,
+          6.1,
           20.0
-        ]
+        ],
+        "calls_per_scenario": 61.11,
+        "reported_tokens_per_scenario": "0.80M",
+        "user_requests_per_scenario": 1.12
+      }
+    },
+    "Gemini 3.5 Flash": {
+      "OS-native": {
+        "success": 73.9,
+        "success_sample_sd": 1.1,
+        "passed_tasks_per_run": [
+          64,
+          65,
+          66
+        ],
+        "challenge_success": [
+          70.8,
+          49.2,
+          87.3,
+          80.3,
+          72.7,
+          100.0
+        ],
+        "calls_per_scenario": 169.97,
+        "reported_tokens_per_scenario": "4.46M",
+        "user_requests_per_scenario": 1.25
+      },
+      "MobileClaw": {
+        "success": 51.9,
+        "success_sample_sd": 3.5,
+        "passed_tasks_per_run": [
+          45,
+          43,
+          49
+        ],
+        "challenge_success": [
+          50.0,
+          42.9,
+          39.7,
+          68.2,
+          66.7,
+          40.0
+        ],
+        "calls_per_scenario": 340.92,
+        "reported_tokens_per_scenario": "5.19M",
+        "user_requests_per_scenario": 2.37
+      },
+      "MobileWorld": {
+        "success": 44.3,
+        "success_sample_sd": 2.3,
+        "passed_tasks_per_run": [
+          39,
+          41,
+          37
+        ],
+        "challenge_success": [
+          62.5,
+          31.7,
+          34.9,
+          36.4,
+          72.7,
+          80.0
+        ],
+        "calls_per_scenario": 120.48,
+        "reported_tokens_per_scenario": "2.17M",
+        "user_requests_per_scenario": 1.38
       }
     }
   },
   "event_success": {
-    "source_table": 4,
     "model": "GPT-5.4",
-    "metric": "Full-task success (%)",
     "groups": [
       {
         "events": "0",
         "tasks": 19,
-        "OS-native": 78.9,
-        "MobileClaw": 52.6,
-        "MobileWorld": 52.6
+        "OS-native": 82.5,
+        "MobileClaw": 59.6,
+        "MobileWorld": 49.1
       },
       {
         "events": "1",
         "tasks": 22,
-        "OS-native": 77.3,
-        "MobileClaw": 36.4,
-        "MobileWorld": 18.2
+        "OS-native": 78.8,
+        "MobileClaw": 43.9,
+        "MobileWorld": 24.2
       },
       {
         "events": "2",
         "tasks": 23,
-        "OS-native": 82.6,
-        "MobileClaw": 47.8,
-        "MobileWorld": 17.4
+        "OS-native": 76.8,
+        "MobileClaw": 55.1,
+        "MobileWorld": 13.0
       },
       {
         "events": "≥3",
         "tasks": 24,
-        "OS-native": 66.7,
-        "MobileClaw": 29.2,
-        "MobileWorld": 12.5
+        "OS-native": 76.4,
+        "MobileClaw": 31.9,
+        "MobileWorld": 4.2
       }
     ],
-    "definition": "Task-related World timeline nodes after delegation through scenario end, including post-closure events testing stopping or preservation. Clock-only nodes are excluded. Each task appears in exactly one group."
+    "definition": "Mean full-task success over three runs, grouped by the number of task-related changes after delegation."
   },
   "continuation_success": {
-    "source_table": 5,
-    "task_count": 78,
-    "metric": "Number of successful tasks",
-    "models": {
-      "GPT-5.4": {
-        "OS-native": {
-          "initial": 68,
-          "full": 60
-        },
-        "MobileClaw": {
-          "initial": 43,
-          "full": 33
-        },
-        "MobileWorld": {
-          "initial": 37,
-          "full": 19
-        }
+    "model": "GPT-5.4",
+    "task_count": 69,
+    "metric": "Mean success (%) over three runs",
+    "systems": {
+      "OS-native": {
+        "initial": 83.6,
+        "full": 77.3,
+        "kept": 92.5
       },
-      "GPT-5.4-mini": {
-        "OS-native": {
-          "initial": 47,
-          "full": 27
-        },
-        "MobileClaw": {
-          "initial": 25,
-          "full": 12
-        },
-        "MobileWorld": {
-          "initial": 12,
-          "full": 4
-        }
+      "MobileClaw": {
+        "initial": 55.6,
+        "full": 43.5,
+        "kept": 78.3
+      },
+      "MobileWorld": {
+        "initial": 32.9,
+        "full": 13.5,
+        "kept": 41.2
       }
     },
-    "definition": "The same 78 tasks require an initial delivery followed by revision, triggered continuation, or preservation. Initial success satisfies the original first-delivery window; full success also satisfies all subsequent requirements."
+    "definition": "Initial success meets the first-delivery requirements. Full success keeps that result correct through scenario end. Kept is the share of initial successes that remain correct."
   }
 }

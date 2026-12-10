@@ -14,6 +14,7 @@ const localOnly = route => new URL(route.request().url()).origin === new URL(bas
     await page.goto(base, {waitUntil:'networkidle'});
     await page.locator('#story-showcase[data-ready=true]').waitFor();
     const cases = await page.getByRole('tablist', {name:'Choose a recorded scenario'}).getByRole('tab').allTextContents();
+    let checks = 0;
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({width,height:900});
       for (const title of cases) {
@@ -24,6 +25,7 @@ const localOnly = route => new URL(route.request().url()).origin === new URL(bas
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width}px / ${title}`);
           assert.equal(await page.locator('.story-unavailable').count(), 0);
           assert(await page.locator('.story-open').isVisible());
+          checks++;
         }
       }
     }
@@ -36,19 +38,19 @@ const localOnly = route => new URL(route.request().url()).origin === new URL(bas
     assert(await failed.locator('.story-fallback').first().isVisible());
     assert.equal(await failed.locator('.story-fallback a').count(), 4);
     assert.equal(await failed.locator('.story-controls').isVisible(), false);
-    assert.equal(await failed.locator('#challenge-rows .overall .score-number').first().textContent(), '76.1');
+    assert.equal(await failed.locator('#challenge-rows .overall .score-number').first().textContent(), '78.4');
     assert(await failed.locator('#result-error').isVisible());
     assert(await failed.locator('#tab-mini').isDisabled());
-    // JavaScript-free reading still shows source imagery, links and paper results.
+    // JavaScript-free reading still shows the recorded event, links and paper results.
     const context = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     await context.route('**/*', localOnly);
     const staticPage = await context.newPage();
     await staticPage.goto(base, {waitUntil:'networkidle'});
     assert(await staticPage.locator('noscript .story-fallback').isVisible());
-    assert(await staticPage.locator('.story-evidence img').isVisible());
+    assert.equal(await staticPage.locator('.story-evidence h4').textContent(), 'Refund confirmed for SM48302');
     assert.equal(await staticPage.locator('.story-controls').isVisible(), false);
     assert.equal(await staticPage.locator('.model-tabs').isVisible(), false);
-    assert.equal(await staticPage.locator('#challenge-rows .overall .score-number').first().textContent(), '76.1');
-    console.log('PASS: 60 scenario/moment layouts at 320–1440px; fetch-failure and JavaScript-free fallbacks.');
+    assert.equal(await staticPage.locator('#challenge-rows .overall .score-number').first().textContent(), '78.4');
+    console.log(`PASS: ${checks} scenario/moment layouts at 320–1440px with fetch-failure and JavaScript-free fallbacks.`);
   } finally { await browser.close(); }
 })().catch(error => {console.error(error);process.exit(1);});
