@@ -1,0 +1,118 @@
+/* Table 3 explorer. Each radio occupies a quarter of the plot and its label. */
+#findings {
+  margin-bottom: 40px;
+  padding: clamp(18px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#findings .f-top, #findings .f-series, #findings dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#findings h3 { margin-top: 7px; font-size: clamp(21px, 2vw, 27px); line-height: 1.2 }
+#findings .model-badge a:hover { text-decoration: underline }
+#findings .f-tabs { display: flex; gap: 3px; padding: 4px; background: var(--mint); border-radius: 10px }
+#findings .f-tabs button { font-size: 14px; font-weight: 600; border-radius: 7px; padding: 8px 16px }
+#findings .f-tabs button[aria-pressed=true] { background: var(--teal); color: white }
+#findings .f-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+  gap: 4%;
+  margin-block: 30px 20px;
+  align-items: center;
+}
+#findings .f-plot {
+  --chart-height: clamp(165px, 16vw, 205px);
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-left: 43px;
+  isolation: isolate;
+}
+#findings .f-lines {
+  position: absolute; inset: 0 0 auto;
+  height: var(--chart-height);
+  pointer-events: none;
+}
+#findings .f-lines:before {
+  content: "";
+  position: absolute;
+  top: -8px; bottom: -6px;
+  width: 25%; left: calc(var(--active) * 25%);
+  border-radius: 7px 7px 0 0;
+  background: var(--mint);
+}
+#findings .f-lines > span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  left: -43px; right: 0;
+  justify-content: end;
+  transform: translateY(50%);
+  color: var(--muted); font-size: 11px;
+}
+#findings .f-lines > span:after {
+  content: "";
+  border-top: 1px dashed var(--line);
+  width: calc(100% - 43px);
+  margin-left: 9px;
+}
+#findings .f-lines .f-series, #findings .f-lines svg { position: absolute; inset: 0; width: 100%; height: 100% }
+#findings .f-line-0 { --color: var(--teal); z-index: 1; color: var(--color) }
+#findings .f-line-1 { --color: var(--claw) }
+#findings .f-line-2 { --color: var(--world) }
+#findings .f-line-3 { --color: #7d5387 }
+#findings polyline { stroke: var(--color); fill: none; stroke-width: 2.5; stroke-linejoin: round }
+#findings .f-line-0 polyline { stroke-width: 3.5 }
+#findings .f-line-1 polyline { stroke-dasharray: 7 3 }
+#findings .f-line-2 polyline { stroke-dasharray: 2.5 2.5 }
+#findings .f-line-3 polyline { stroke-dasharray: 8 2 2 2 }
+#findings .f-point {
+  position: absolute;
+  width: 8px; height: 8px;
+  transform: translate(-50%, 50%);
+  border-radius: 50%;
+  background: var(--color);
+}
+#findings .f-point.current { width: 13px; height: 13px; border: 2px solid white }
+#findings label {
+  display: flex; flex-direction: column; position: relative; z-index: 2;
+  padding-top: calc(var(--chart-height) + 6px);
+  text-align: center; cursor: pointer;
+}
+#findings input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer }
+#findings label span { padding-block: 7px; font-size: 15px; font-weight: 700; border-radius: 7px }
+#findings label small { display: block; font-weight: 450; font-size: 12px; color: var(--muted) }
+#findings label:hover span { background: var(--mint) }
+#findings input:checked + span { border-radius: 0 0 7px 7px; color: white; background: var(--teal) }
+#findings input:checked + span small { color: white }
+#findings input:focus-visible + span { outline: 3px solid #d27332; outline-offset: 2px }
+#findings .f-readout { border-left: 1px solid var(--line); padding-left: 8% }
+#findings h4 { font-size: 16px; font-weight: 650; margin-bottom: 10px; letter-spacing: -.025em }
+#findings dl .f-series { font-size: 14px; font-weight: 530; padding-block: 6px; border-top: 1px solid #e8eee9 }
+#findings dt svg { flex-shrink: 0 }
+#findings dd { font-size: 19px; line-height: 1.2; font-weight: 620; letter-spacing: -.03em }
+#findings dl .f-line-0 { font-weight: 680 }
+#findings .f-line-0 dd { font-size: 28px }
+#findings .f-readout p { margin-top: 6px; font-size: 13px; color: var(--muted) }
+#findings .f-note { border-top: 1px solid var(--line); padding-top: 16px; color: var(--ink); font-size: 15px }
+@media (max-width: 790px) {
+  #findings .f-grid { grid-template-columns: 1fr; gap: 21px; margin-block: 24px 16px }
+  #findings .f-readout { padding-left: 0; border: 0 }
+  #findings .f-top { align-items: start; flex-direction: column; gap: 16px }
+  #findings .f-tabs { align-self: stretch }
+  #findings .f-tabs button { flex: 1; font-size: 13px; padding: 7px }
+  #findings .f-plot { --chart-height: 152px }
+  #findings .f-note { font-size: 14px }
+}
+@media (max-width: 420px) {
+  #findings { padding: 15px 12px }
+  #findings .f-plot { margin-left: 35px }
+  #findings .f-lines > span { font-size: 10px }
+  #findings label small { font-size: 10px }
+  #findings dl .f-series { font-size: 13px }
+}

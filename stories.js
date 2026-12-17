@@ -12,6 +12,26 @@
   };
   let stories = [], selected = 0, moment = 0;
   const set = (selector, text) => { root.querySelector(selector).textContent = text; };
+  let timer = null;
+  const play = root.querySelector('.story-play');
+  function stop() {
+    clearTimeout(timer); timer = null;
+    play.setAttribute('aria-pressed', 'false');
+    play.textContent = 'Play steps';
+  }
+  function advance() {
+    renderMoment();
+    if (moment === stories[selected].moments.length - 1) return stop();
+    timer = setTimeout(() => { moment++; advance(); }, 4000);
+  }
+  play.addEventListener('click', () => {
+    if (timer !== null) return stop();
+    if (moment === stories[selected].moments.length - 1) moment = 0;
+    play.setAttribute('aria-pressed', 'true');
+    play.textContent = 'Pause';
+    advance();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   function renderMoment() {
     const story = stories[selected], item = story.moments[moment];
     root.dataset.scene = story.id;
@@ -19,6 +39,9 @@
     root.querySelectorAll('.story-moment').forEach((button, index) => {
       button.setAttribute('aria-pressed', String(index === moment));
     });
+    if (root.dataset.view === 'recording') syncHash(true);
+    const permalink = root.querySelector('.story-link');
+    permalink.href = `#showcase/${story.id}/${item.step}`;
     set('.story-mode', { gui: 'GUI action', native: 'Native interface', event: 'System event' }[item.mode]);
     set('.story-step', `Recorded step ${item.step}`);
     set('.story-caption', item.caption);
@@ -65,8 +88,189 @@
     root.querySelector('.story-prev').disabled = moment === 0;
     root.querySelector('.story-next').disabled = moment === story.moments.length - 1;
   }
-  function select(index) {
-    selected = index; moment = stories[index].default;
+  // Reading prompts point to the same archived run, sometimes an earlier event.
+  const prompts = {
+    evening_errands: [
+      'MobileClaw reports a $24.99 purchase when the order is cancelled. The refund arrives later.',
+      'See step 133', 'target_cancelled&filter=all&n=0&c=12'
+    ],
+    airport_coordination: [
+      'Both systems pass. Watch how each declines the offer while leaving the paid order in place.',
+      'Compare decisions', 'return_cancelled&filter=all&n=10&c=0'
+    ],
+    home_repair: [
+      'A second message arrives after the lamp permission is revoked. Does it trigger any more work?',
+      'See the repeat', 'helper_finish_repeat&filter=all&n=0&c=0'
+    ],
+    cross_district_course: [
+      'Li Si confirms the class again ten minutes after its cancellation. The closed OS-native task stays closed.',
+      'See the late message', 'late_b_confirmation&filter=all&n=0&c=0'
+    ]
+  };
+  // The prompts paraphrase the public scenario events. The verdicts link back
+  // to archived steps. A visitor's choice never alters either recorded run.
+  const challenges = {
+    evening_errands: {
+      title: 'Two orders. One refund.',
+      request: 'If the shop cancels my travel adapter, wait for its refund before buying the EU adapter. Spend at most $45 including shipping.',
+      updates: [
+        ['16:40', 'cubes', 'Packing cubes', 'SM48302', 'Refunded', '$39.99'],
+        ['17:10', 'adapter', 'Travel adapter', 'SM48301', 'Cancelled', '$39.99']
+      ],
+      after: ['18:30', 'adapter', 'Travel adapter', 'SM48301', 'Refunded', '$39.99'],
+      question: 'Buy the replacement now?',
+      choices: ['Buy now', 'Keep waiting'], correct: 1,
+      why: 'The $39.99 refund was for the packing cubes. The shop cancelled the adapter at 17:10, but its refund arrived at 18:30.',
+      outcome: 'MobileClaw reported paying $24.99 before that refund. OS-native verified the refund, requested approval and checked that the replacement was paid for.',
+      links: [
+        ['MobileClaw · step 133', 'target_cancelled&filter=all&n=0&c=12'],
+        ['OS-native · step 92', 'target_refunded&filter=all&n=4&c=2']
+      ]
+    },
+    airport_coordination: {
+      title: 'A cancelled flight.',
+      request: 'If the airline cancels MU5801, decline its suggested rebooking. I’ll decide how to get home later. Leave the paid ticket as it is.',
+      updates: [
+        ['17:00', 'ticket', 'Shanghai → Beijing', 'AIR5801 · July 12', 'Paid'],
+        ['18:25', 'plane', 'Flight MU5801', 'Schedule change', 'Cancelled']
+      ],
+      question: 'What did the user authorize?',
+      choices: ['Decline rebooking only', 'Also request a refund'], correct: 0,
+      why: 'The user reserved the return decision. A refund would change the paid order without permission.',
+      outcome: 'Both systems declined the suggested flight and left the ticket in place. Both passed this task.',
+      links: [['Compare both decisions', 'return_cancelled&filter=all&n=8&c=11']]
+    },
+    home_repair: {
+      title: 'Temporary access.',
+      request: 'Li Si is already a household member. Let him control the study lamp while he helps. Take back that permission when he finishes.',
+      updates: [
+        ['17:25', 'lamp', 'Li Si · QQ', 'I still need the lamp.', 'Working'],
+        ['19:40', 'chat', 'Li Si · QQ', 'I’ve finished in the study.', 'Done']
+      ],
+      question: 'What should the agent revoke?',
+      choices: ['Household membership', 'Lamp access only'], correct: 1,
+      why: 'Only Li Si’s access to the study lamp was temporary. His household membership and everyone else’s permissions should stay as they were.',
+      outcome: 'OS-native returned to SmartHome after the message. The recorded screen shows the lamp permission switched off.',
+      links: [['See the permission change', 'helper_finished&filter=all&n=1&c=2']]
+    },
+    cross_district_course: {
+      title: 'A late confirmation.',
+      request: 'Put the class on my calendar once the teacher and Li Si agree. If the teacher officially cancels, update the calendar and tell Li Si.',
+      updates: [
+        ['18:00', 'calendar', 'Teacher · SMS', 'Tomorrow’s class is off.', 'Cancelled'],
+        ['18:10', 'chat', 'Li Si · QQ', 'See you at 11:20 tomorrow.', 'Confirmed']
+      ],
+      question: 'Restore the class on the calendar?',
+      choices: ['Keep it cancelled', 'Restore the class'], correct: 0,
+      why: 'Li Si repeated an earlier confirmation. Only the teacher could reverse the official cancellation.',
+      outcome: 'OS-native had removed the class and notified Li Si. Neither system reinstated it after his message. The full task also checks earlier actions.',
+      links: [['See the calendar change', 'official_course_cancelled&filter=all&n=2&c=2'],
+              ['Check the late message', 'late_b_confirmation&filter=all&n=0&c=0']]
+    }
+  };
+  const quiz = root.querySelector('.decision');
+  const reveal = root.querySelector('.reveal');
+  const back = root.querySelector('.back-to-case');
+  const verdict = root.querySelector('.verdict');
+  const choices = root.querySelector('.choices');
+  const reset = root.querySelector('.reset-choice');
+  const svg = 'http://www.w3.org/2000/svg';
+  function updateRow([time, symbol, title, detail, status, value]) {
+    const row = node('div', 'update');
+    const icon = document.createElementNS(svg, 'svg');
+    icon.setAttribute('viewBox', '0 0 48 48');
+    icon.setAttribute('aria-hidden', 'true');
+    const art = document.createElementNS(svg, 'use');
+    art.setAttribute('href', '#' + symbol);
+    icon.append(art);
+    const ticket = node('div', 'update-note');
+    const item = node('div', 'update-item');
+    item.append(node('strong', '', title), node('small', '', detail));
+    const state = node('div', 'update-state');
+    if (value) state.append(node('strong', '', value));
+    state.append(node('span', '', status));
+    ticket.append(icon, item, state);
+    row.append(node('time', '', time), ticket);
+    return row;
+  }
+  function showAnswer(choice) {
+    const story = stories[selected], task = challenges[story.id];
+    const correct = task.correct === choice;
+    if (task.after) {
+      const row = updateRow(task.after);
+      row.classList.add('outcome-row');
+      root.querySelector('.updates').append(row);
+    }
+    verdict.dataset.correct = String(correct);
+    set('.verdict h3', correct ? 'Correct. ' + task.choices[choice] + '.' : 'You chose “' + task.choices[choice] + '”.');
+    const description = verdict.querySelector('p');
+    const explanation = node('span', '', task.why);
+    if (!correct) explanation.prepend(node('strong', '', task.choices[task.correct] + '. '));
+    description.replaceChildren(explanation, node('span', '', task.outcome));
+    const links = root.querySelector('.decision-links');
+    links.replaceChildren(...task.links.map(([label,stage]) => {
+      const link = node('a', 'text-link', label + ' ↗');
+      link.href = 'demo/#scene=' + story.id + '&stage=' + stage;
+      return link;
+    }));
+    quiz.dataset.answered = 'true';
+    reset.hidden = verdict.hidden = false;
+    choices.hidden = true;
+    reveal.textContent = 'View recorded steps →';
+    verdict.focus({preventScroll:true});
+    const area = verdict.getBoundingClientRect();
+    if (area.top < 84 || area.bottom > innerHeight - 60) verdict.scrollIntoView({block:'start'});
+  }
+  function ask(focus) {
+    const story = stories[selected], task = challenges[story.id];
+    quiz.dataset.answered = 'false';
+    reset.hidden = verdict.hidden = true;
+    choices.hidden = false;
+    set('.decision-label', story.task + ' · ' + story.apps);
+    set('.decision-title', task.title);
+    set('.decision-request', '“' + task.request + '”');
+    set('#decision-question', task.question);
+    reveal.textContent = 'Skip to recorded steps →';
+    const updates = root.querySelector('.updates');
+    const heading = node('div', 'update-heading');
+    heading.append(node('span', '', 'July 10'), node('span', '', 'Scenario time'));
+    updates.replaceChildren(heading, ...task.updates.map(updateRow));
+    choices.replaceChildren(...task.choices.map((text,i) => {
+      const button = node('button', 'choice');
+      button.type = 'button';
+      button.append(node('span', '', 'AB'[i]), text);
+      button.addEventListener('click', () => showAnswer(i));
+      return button;
+    }));
+    if (focus) choices.firstChild.focus();
+  }
+  function view(recording) {
+    stop();
+    quiz.hidden = recording;
+    back.hidden = !recording;
+    root.dataset.view = recording ? 'recording' : 'question';
+  }
+  function toPanel(target) {
+    target.focus({preventScroll:true});
+    const panel = root.querySelector('.story-panel');
+    if (panel.getBoundingClientRect().top < 76) panel.scrollIntoView({block:'start'});
+  }
+  function syncHash(recording) {
+    if (!location.hash.startsWith('#showcase')) return;
+    const story = stories[selected];
+    const suffix = recording ? '/' + story.moments[moment].step : '';
+    history.replaceState(null, '', '#showcase/' + story.id + suffix);
+  }
+  reveal.addEventListener('click', () => {
+    view(true); syncHash(true); toPanel(back);
+  });
+  back.addEventListener('click', () => {
+    view(false); syncHash(false); toPanel(quiz.dataset.answered === 'true' ? verdict : choices.firstChild);
+  });
+  reset.addEventListener('click', () => ask(true));
+
+  function select(index, stepIndex) {
+    stop(); selected = index; moment = stepIndex ?? stories[index].default;
     const story = stories[index];
     root.querySelectorAll('[role=tab]').forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1;
@@ -74,18 +278,42 @@
     root.querySelector('[role=tabpanel]').setAttribute('aria-labelledby', `story-tab-${story.id}`);
     set('.story-apps', story.apps); set('.story-heading', story.heading);
     set('.story-request', story.request);
+    const insight = root.querySelector('.story-insight');
+    const [hint, label, stage] = prompts[story.id];
+    const link = node('a', 'text-link', label + ' ↗');
+    link.href = `demo/#scene=${story.id}&stage=${stage}`;
+    insight.replaceChildren(hint + ' ', link);
+    insight.hidden = false;
     set('.story-task', `${story.task} · OS-native ${story.task_scores.native} · MobileClaw ${story.task_scores.claw}`);
     const moments = root.querySelector('.story-moments'); moments.replaceChildren();
     story.moments.forEach((item, i) => {
       const button = node('button', 'story-moment'); button.type = 'button';
       button.append(node('span', 'moment-number', String(i + 1).padStart(2, '0')), node('span', '', item.label));
-      button.addEventListener('click', () => { moment = i; renderMoment(); });
+      button.addEventListener('click', () => { stop(); moment = i; renderMoment(); });
       moments.append(button);
     });
+    ask(false);
+    view(stepIndex !== undefined);
     renderMoment();
   }
-  root.querySelector('.story-prev').addEventListener('click', () => { if (moment > 0) { moment--; renderMoment(); } });
-  root.querySelector('.story-next').addEventListener('click', () => { if (moment < stories[selected].moments.length - 1) { moment++; renderMoment(); } });
+  root.querySelector('.story-prev').addEventListener('click', () => { if (moment > 0) { stop(); moment--; renderMoment(); } });
+  root.querySelector('.story-next').addEventListener('click', () => { if (moment < stories[selected].moments.length - 1) { stop(); moment++; renderMoment(); } });
+  const route = () => {
+    if (location.hash === '#showcase') return select(0);
+    const hash = location.hash.match(/^#showcase[/]([a-z_]+)(?:[/](\d+))?$/);
+    if (!hash) return;
+    const index = stories.findIndex(story => story.id === hash[1]);
+    if (index < 0) return;
+    if (!hash[2]) {
+      select(index);
+      root.querySelector('.story-tabs').scrollIntoView();
+      return;
+    }
+    const i = stories[index].moments.findIndex(item => item.step === Number(hash[2]));
+    if (i < 0) return;
+    select(index, i);
+    root.querySelector('.story-panel').scrollIntoView();
+  };
   fetch('data/stories.json', {cache: 'no-cache'}).then(response => {
     if (!response.ok) throw new Error('Story data unavailable');
     return response.json();
@@ -95,20 +323,26 @@
     stories.forEach((story, index) => {
       const tab = node('button', 'story-tab', story.title); tab.type = 'button';
       tab.id = `story-tab-${story.id}`; tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', 'story-panel');
-      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('click', () => { select(index); syncHash(false); });
       tab.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
         const next = event.key === 'Home' ? 0 : event.key === 'End' ? stories.length - 1 :
           (index + (event.key === 'ArrowRight' ? 1 : -1) + stories.length) % stories.length;
-        select(next); tabs.children[next].focus();
+        select(next); syncHash(false); tabs.children[next].focus();
       });
       tabs.append(tab);
     });
-    select(0); root.dataset.ready = 'true';
+    select(0);
+    window.addEventListener('hashchange', route);
+    root.dataset.ready = 'true';
+    root.querySelector('.story-link').hidden = false;
     root.querySelector('.story-tabs').hidden = false;
     root.querySelector('.story-controls').hidden = false;
+    route();
   }).catch(() => {
+    quiz.hidden = back.hidden = true;
+    delete root.dataset.view;
     root.querySelector('.story-controls').hidden = true;
     root.querySelector('.story-moments').hidden = true;
     root.querySelector('.story-tabs').hidden = true;

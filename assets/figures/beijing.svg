@@ -1,0 +1,46 @@
+<svg viewBox="0 0 240 262" xmlns="http://www.w3.org/2000/svg">
+ <title>Temple of Heaven and the Beijing skyline at sunrise</title>
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9bdacf"/><stop offset=".54" stop-color="#e7f1d9"/><stop offset=".74" stop-color="#ffe5b7"/><stop offset="1" stop-color="#91c8b4"/></linearGradient>
+  <linearGradient id="roof" x2=".9" y2=".28"><stop stop-color="#1c4f50"/><stop offset=".48" stop-color="#327e78"/><stop offset="1" stop-color="#173b3f"/></linearGradient>
+  <pattern id="window" patternUnits="userSpaceOnUse" width="5" height="6"><path d="M1 0v6" stroke="#f7c783" stroke-width=".65"/></pattern>
+  <pattern id="balcony" patternUnits="userSpaceOnUse" width="6" height="9"><path d="M1 2v7M5 2v7M0 4h6" stroke="#184e4d" stroke-width=".9"/></pattern>
+  <g id="pine" fill="#164d49"><path d="M0 1V-20l-10 6 5-7-3 2 6-9-4 2 6-14 6 14-4-3 6 10-3-1 4 7-8-5V1Z"/></g>
+  <g id="hall">
+   <path d="M-40 0h80v16h-80z" fill="#843c28"/><path d="M-38 2h76v11h-76z" fill="url(#window)"/>
+   <path d="M-40 1h80M-43 14h86" stroke="#f2a85b" stroke-width="2"/>
+   <path d="M-38 1v14M-27 1v14M-12 1v14M12 1v14M27 1v14M38 1v14" stroke="#ba532f" stroke-width="4"/>
+   <path d="M-51 -1Q-39 5-30 4H30Q39 5 51-1Z" fill="#162c31"/>
+   <path d="M-54 -3Q-43 -4 -26 -17H26Q43 -4 54-3Q47 2 0 2Q-47 2-54 -3" fill="url(#roof)"/>
+   <path d="M-54 -3Q-43 -4 -26 -17M26 -17Q43 -4 54 -3M-53 -3Q-40 3 0 2Q40 3 53 -3" stroke="#f5b763" stroke-width="1.5" fill="none"/>
+   <path d="M-24 -15 -39 -2M-19 -15 -30 0M-13 -15 -22 0M-8 -15 -13 1M0 -14V1M8 -15 13 1M13 -15 22 0M19 -15 30 0M24 -15 39 -2" stroke="#6ca9a1" stroke-width=".9" fill="none"/>
+  </g>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <rect width="240" height="262" fill="url(#sky)"/>
+ <circle cx="180" cy="130" r="29" fill="#ff965b"/>
+ <g fill="#fff7e1" opacity=".95"><path d="M122 124h74c-8-5-14-4-24-4q-7-6-19 0-22-2-31 4M10 140h73q-11-4-23-4-3-8-14-1-23-3-36 5M195 98h61V87q-19-4-24 5-13-1-37 6"/></g>
+ <path d="M0 147 12 144 25 150 41 145 59 157 81 144 89 147 100 143 110 149 116 148 143 156 156 150 172 158 192 144 201 147 218 134 232 130 240 136V222H0" fill="#a4c8b8"/>
+ <path d="M0 165 17 161 44 169 68 166 75 158 100 168 143 177 156 168 174 166 203 154 212 155 240 144V233H0" fill="#78afa4"/>
+ <g fill="#578e8a"><path d="M0 182h12v-22h10v15h5v-7h6v17h98v-9h18v-8h11v11h9v-22h13v17h9v-10h10q4-15 0-27h12q-4 12 0 27v9h5v-15h11v22h11v47H0Z"/><path d="m40 179 3-29 1-18 1 18 4 29Z"/><ellipse cx="44" cy="156" rx="4" ry="3"/></g>
+ <path d="M0 181q10-3 20 4t14-1q12-4 19 4l10-3 78 5 15-4 11 3 14-8 9 1 8-4 9 4 11-4 14 1 8-5v50H0Z" fill="#337973"/>
+ <g transform="translate(100 122)">
+  <path d="M0-13V3" stroke="#5d371b" stroke-width="2"/><circle cy="-7" r="2.7" fill="#d18c30"/><circle cy="-2" r="4" fill="#dc8931"/>
+  <path d="M-31 21Q-5 11 -3 0H3Q5 11 31 21" fill="#1f5e5d" stroke="#885333" stroke-width=".75"/>
+  <use href="#hall" transform="translate(0 25) scale(.65 .8)"/>
+  <use href="#hall" transform="translate(0 42) scale(.82 .87)"/>
+  <use href="#hall" transform="translate(0 61)"/>
+  <rect x="-7.5" y="45" width="15" height="13" fill="#10363c" stroke="#f5c981" stroke-width="1"/>
+  <path d="M-3 49h6m-7 3h8m-7 3h6" stroke="#fce1a6" stroke-width=".8"/>
+  <path d="M-55 78H55L75 111H-75Z" fill="#e7dfc5"/>
+  <path d="M-54 78H54V86H-54ZM-65 89H65V97H-65ZM-75 100H75V108H-75Z" fill="url(#balcony)"/>
+  <path d="M-57 87H57M-66 98H66M-77 109H77" stroke="#6c9481" stroke-width="2"/>
+  <path d="M-9 77H9L24 112H-24Z" fill="#fff0c8" stroke="#c9b287"/>
+  <path d="M-11 83H11M-13 88H13M-15 93H15M-17 98H17M-19 103H19" stroke="#9a9370"/>
+ </g>
+ <path d="M0 198q13-8 26 4t20 11q19-6 27 9l17 10 34-4 12-8 12-3 6-10 11-4 6 2q12-9 19-3 11-16 29-11l21-4v76H0Z" fill="#185e55"/>
+ <use href="#pine" x="8" y="211"/><use href="#pine" x="24" y="219"/><use href="#pine" x="178" y="225"/><use href="#pine" x="220" y="205"/><use href="#pine" x="211" y="218"/>
+ <path d="M0 206q23 1 32 10 15-3 20 8 19-5 27 14l69-5 12-12q21-3 33-12l15 3 8-7 24-4v62H0" fill="#123f39"/>
+ <rect width="240" height="262" filter="url(#paper)" opacity=".12" style="mix-blend-mode:multiply"/>
+ <path d="M35 111q4-1 6 3 2-4 6-5m-28 11q3-1 5 2 1-3 5-4m22 5q2-1 4 2 1-3 4-3" fill="none" stroke="#2b6458" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

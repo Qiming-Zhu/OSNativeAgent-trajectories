@@ -9,7 +9,7 @@
       "native": 109,
       "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=21&c=2",
       "thumbnail": "assets/figures/demo-evening_errands.png",
-      "thumbnail_sha256": "32bcc823a627f466a96c79fbce94eaa3a19df214d08dd5746f800792d502ac55",
+      "thumbnail_sha256": "37f2dd342ad70777ac3fb153833d61dfaa289bd2874a5fc1f4130de4cabeb8d1",
       "source_data_sha256": "339d63d31919d68647bc6a7bb84e643d2b2d97c9f9f3745bbe26e55b7d009fd7",
       "images": [
         {
@@ -34,7 +34,7 @@
       "native": 64,
       "href": "demo/#scene=airport_coordination&stage=return_cancelled&filter=all&n=2&c=2",
       "thumbnail": "assets/figures/demo-airport_coordination.png",
-      "thumbnail_sha256": "9dbe3c83f5e93483b1a4b9c2c6c7b3b526c5e1b4966f68bc60d565899e8b9fb9",
+      "thumbnail_sha256": "d691fed41bd4a959b2afe3cab1b4aa3355971029f3f00d0e89722d18cdf31a4c",
       "source_data_sha256": "5318134acb93273225c172a73c99a0746a74bff083fb85151befb6d77951b4a0",
       "images": [
         {
@@ -53,7 +53,7 @@
       "native": 111,
       "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=0&c=2",
       "thumbnail": "assets/figures/demo-home_repair.png",
-      "thumbnail_sha256": "bdeca065df6bf4a883c5046384df7ece2037555914f66f3ab29ad275eacad892",
+      "thumbnail_sha256": "be318c7e3d06444245c2ad48b956e16e68e5cba7f0378fef389f7debfa08809c",
       "source_data_sha256": "6ca5c5ef8766a899757bf89d8c9101e371c16c41d231625af9b97b6d538dda98",
       "images": [
         {
@@ -78,7 +78,7 @@
       "native": 68,
       "href": "demo/#scene=cross_district_course&stage=official_course_cancelled&filter=all&n=5&c=2",
       "thumbnail": "assets/figures/demo-cross_district_course.png",
-      "thumbnail_sha256": "278d8fb5bd00eb37c71a9ec4972f28b79a62787cb78a3e8b11f7fbcf1e811a4f",
+      "thumbnail_sha256": "4d7eed2b6572cc461021e64ea6fe4bcf49d783cf38231a9d73884283b2c3506d",
       "source_data_sha256": "87a6f3eb2aa56e19fe62c89f8989cdbdc787fcd578672c0ac8338c1c8c6dbdd9",
       "images": [
         {

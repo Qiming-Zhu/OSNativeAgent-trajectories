@@ -19,6 +19,7 @@ const localOnly = route => new URL(route.request().url()).origin === new URL(bas
       await page.setViewportSize({width,height:900});
       for (const title of cases) {
         await page.getByRole('tab', {name:title,exact:true}).click();
+        await page.locator('.reveal').click();
         for (const moment of await page.locator('.story-moment').all()) {
           await moment.click();
           await page.waitForFunction(() => [...document.querySelectorAll('.story-evidence img')].every(img => img.complete && img.naturalWidth));
@@ -30,6 +31,13 @@ const localOnly = route => new URL(route.request().url()).origin === new URL(bas
       }
     }
     assert.deepEqual(errors, []);
+    // Async section heights must not shift a direct link away from its target.
+    for (const width of [390,1440]) {
+      await page.setViewportSize({width,height:844});
+      await page.goto(base + '/?width=' + width + '#dynamicworld', {waitUntil:'networkidle'});
+      const top = await page.locator('#dynamicworld').evaluate(el => el.getBoundingClientRect().top);
+      assert(top >= 65 && top <= 85, 'Task catalog positioned at ' + top);
+    }
     // Fetch failures leave a usable recorded example and the static paper tables.
     const failed = await browser.newPage();
     await failed.route('**/*', route => /data\/(stories|dynamicworld-results)\.json$/.test(route.request().url()) ?

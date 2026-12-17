@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const base = process.env.SHOWCASE_URL || 'http://127.0.0.1:8765';
+const base = (process.env.SHOWCASE_URL || 'http://127.0.0.1:8766/demo').replace(/\/$/, '');
 const output = path.join(__dirname, '..', 'preview');
 const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/$/, '');
 
@@ -17,7 +17,27 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
   page.on('pageerror', e => errors.push(e.message));
   page.on('request', r => requests.push(r.url()));
   try {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(base + '/');
+    await page.locator('#native .step-title').waitFor();
+    const featured = await (await page.request.get(`${assetBase}/data/stories.json`)).json();
+    const first = featured.stories[0];
+    assert.equal(await page.locator('#native .kind').textContent(), `STEP ${first.moments[first.default].step}`);
+    assert.equal(await page.locator('#native .moment-caption').textContent(), first.moments[first.default].caption);
+    await page.getByRole('button', {name:'Copy link'}).click();
+    await page.waitForSelector('#copy-link:has-text("Copied")');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
+    await page.locator('#outcomes-toggle').click();
+    assert(await page.locator('#outcomes').isVisible());
+    await page.locator('#score-table .task-jump').first().click();
+    assert.equal(await page.evaluate(() => state.task), 'v4_t072');
+    assert(await page.locator('#outcomes').isHidden());
+    for (const key of ['native', 'claw']) {
+      const pass = await page.evaluate(k => state.data.lanes[k].scores.find(s => s.task_id === 'v4_t072').score, key);
+      assert.equal(await page.locator(`#${key} .score-pill`).textContent(), `T072 · ${pass ? 'Pass' : 'Fail'} ↗`);
+    }
     await page.goto(base + "/#scene=home_repair");
+    await page.waitForFunction(() => state.data?.id === 'home_repair');
     await page.locator('#native .step-title').waitFor();
     await page.evaluate(() => document.fonts.ready);
     const catalog = await (await page.request.get(`${assetBase}/data/catalog.json`)).json();
@@ -26,22 +46,33 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
     assert.equal(await page.locator('#stages [data-stage="maya_ambiguous_lamp"]').count(), 0);
     assert.equal(await page.locator('.empty').count(), 0);
     assert.match(await page.locator('#stage-tag').innerText(), /16:01–16:02/);
+    await page.locator('#event-source > summary').click();
     assert.match(await page.locator('#stage-context').innerText(), /短信背景[\s\S]*床头灯一直闪[\s\S]*用户委托[\s\S]*亮度恢复到修之前/);
-    await page.getByRole('button', { name: '阅读方式与来源' }).click();
+    await page.getByRole('button', { name: 'Guide' }).click();
     assert(await page.locator('#about').isVisible());
     assert.match(await page.locator('#about').textContent(), /这是精选案例，不代表完整基准/);
-    await page.getByRole('button', { name: '阅读方式与来源' }).click();
+    await page.getByRole('button', { name: 'Guide' }).click();
 
     // Independent controls must not advance the other agent.
     const nativeBefore = await page.locator('#native .step-count').innerText();
-    await page.getByRole('button', { name: 'MobileClaw 下一步', exact: true }).click();
+    await page.getByRole('button', { name: 'MobileClaw next step', exact: true }).click();
     assert.equal(await page.locator('#native .step-count').innerText(), nativeBefore);
     assert.match(await page.locator('#claw .step-count').innerText(), /^2 /);
 
+    // Dragging the slider must preserve pointer capture and keyboard focus.
+    const range = page.locator('#native input[type=range]');
+    await range.focus();
+    await page.keyboard.press('ArrowRight');
+    assert(await range.evaluate(el => document.activeElement === el));
+    assert.equal(await range.inputValue(), '1');
+    await page.locator('#next-event').click();
+    assert.equal(await page.evaluate(() => state.stage), 'establish_c26');
+    await page.keyboard.press('[');
+    assert.equal(await page.evaluate(() => state.stage), 'establish_c25');
     // Go directly to a source-bound GUI step; verify both native result and real image.
     const data = await (await page.request.get(`${assetBase}/data/home_repair.json`)).json();
     assert.equal(data.tasks.length, 6);
-    assert.match(await page.locator('#task-count').innerText(), /1 个场景 · 6 个任务/);
+    assert.match(await page.locator('#task-count').innerText(), /6 tasks/);
     await page.locator('[data-task="v4_t031"]').click();
     assert(page.url().includes('task=v4_t031'));
     assert.match(await page.locator('#task-request').innerText(), /亮度恢复到修之前/);
@@ -80,7 +111,7 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
     await page.locator('#claw .screen-wrap img').waitFor();
     const hashParams = url => [...new URLSearchParams(new URL(url).hash.slice(1))].sort();
     assert.deepEqual(hashParams(page.url()), hashParams(deepLink));
-    await page.locator('#claw').getByRole('button', { name: '放大截图' }).click();
+    await page.locator('#claw').getByRole('button', { name: 'Enlarge screenshot' }).click();
     assert(await page.locator('#image-dialog').isVisible());
     await page.keyboard.press('Escape');
     assert(!(await page.locator('#image-dialog').isVisible()));
@@ -106,11 +137,13 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
       await page.waitForFunction(id => state.data?.id === id, id);
       assert.equal(await page.locator('#score-table tbody tr').count(), await page.evaluate(() => state.data.tasks.length));
       assert.equal(await page.locator('#filter').inputValue(), 'all');
+      assert(await page.evaluate(() => state.data.stages.every(s => eventGuides[s.id]?.length === 2)));
+      assert(await page.evaluate(() => state.data.tasks.every(t => taskNames[t.task_id])));
     }
     await page.locator('#speed').selectOption('500');
-    await page.getByRole('button', { name: '播放两侧步骤', exact: true }).click();
+    await page.getByRole('button', { name: 'Play both trajectories', exact: true }).click();
     await page.waitForFunction(() => state.positions.claw > 0);
-    await page.getByRole('button', { name: '暂停播放', exact: true }).click();
+    await page.getByRole('button', { name: 'Pause playback', exact: true }).click();
 
     // Continue into the next event, preserving each lane's own action sequence.
     const nextStage = await page.evaluate(() => {
@@ -119,16 +152,16 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
       renderLane('native'); renderLane('claw');
       return state.data.stages[state.data.stages.findIndex(s => s.id === state.stage) + 1].id;
     });
-    await page.getByRole('button', { name: '播放两侧步骤', exact: true }).click();
+    await page.getByRole('button', { name: 'Play both trajectories', exact: true }).click();
     await page.waitForFunction(id => state.stage === id, nextStage);
     assert(await page.evaluate(() => state.timer !== null));
-    await page.getByRole('button', { name: '暂停播放', exact: true }).click();
+    await page.getByRole('button', { name: 'Pause playback', exact: true }).click();
     // Stop at the scene's real end, including an event with no subject steps.
     await page.evaluate(() => {
       selectStage(state.data.stages.at(-1).id);
       for (const key of ['native','claw']) state.positions[key] = Math.max(0, filtered(key).length - 1);
     });
-    await page.getByRole('button', { name: '播放两侧步骤', exact: true }).click();
+    await page.getByRole('button', { name: 'Play both trajectories', exact: true }).click();
     await page.waitForFunction(() => state.timer === null);
 
     await page.goto(`${base}/#scene=home_repair&stage=maya_ambiguous_lamp&n=0&c=0`);
@@ -142,6 +175,15 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
     await page.screenshot({ path: path.join(output, 'comparison-mobile.png'), fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.equal(await page.locator('.lanes .lane').count(), 2);
+    await page.locator('#lane-switch [data-lane=claw]').click();
+    assert(await page.locator('#native').isHidden());
+    assert(await page.locator('#claw').isVisible());
+    await page.locator('#lane-switch [data-lane=both]').click();
+    assert(await page.locator('#native').isVisible());
+    await page.locator('#task-select').selectOption('v4_t031');
+    assert.equal(await page.evaluate(() => state.task), 'v4_t031');
+    await page.locator('#stage-select').selectOption('maya_repair_complete');
+    assert.equal(await page.evaluate(() => state.stage), 'maya_repair_complete');
     // The guide must open the recorded purchase screen.
     await page.locator('.case-button[data-id="evening_errands"]').click();
     await page.waitForFunction(() => state.data?.id === 'evening_errands');
@@ -155,7 +197,8 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
     assert.deepEqual(errors, []);
     assert(requests.every(url => url.startsWith('data:') || new URL(url).origin === new URL(base).origin), 'No runtime CDN or external requests');
     const result = { passed: true, cases: catalog.length, desktop: '1600 × 1100', mobile: '390 × 844',
-      checks: ['six task selectors', 'task-scoped timeline', 'exact vs context badges', 'task deep-link reload',
+      checks: ['featured entry', 'clipboard link', 'score navigation', 'keyboard scrubbing', 'English event summaries',
+        'mobile lane focus and event navigation', 'six task selectors', 'task-scoped timeline', 'exact vs context badges', 'task deep-link reload',
         'both original screenshot hashes', 'source screenshot', 'independent step navigation', 'deep-link reload', 'image dialog',
         'untrusted trace rendered as text', 'case switching', 'filters', 'play/pause/end', 'merged opening and legacy link',
         'purchase guide and screenshot', 'readable event context',

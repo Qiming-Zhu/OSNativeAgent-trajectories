@@ -55,7 +55,7 @@ def main():
     version_assets()
     paths = [ROOT / name for name in (
         '.nojekyll', 'index.html', 'home.css', 'home.js', 'demo/index.html',
-        'app.js', 'observations.js', 'style.css', 'stories.js')]
+        'app.js', 'observations.js', 'style.css', 'findings.css', 'findings.js', 'decisions.css', 'stories.js', 'catalog.js', 'paper.pdf')]
     for directory in ('data', 'fonts', 'assets/figures'):
         paths.extend(path for path in (ROOT / directory).rglob('*') if path.is_file())
     manifest['files'] = [{'path': path.relative_to(ROOT).as_posix(), 'sha256': sha(path)}

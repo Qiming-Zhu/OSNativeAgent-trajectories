@@ -21,11 +21,57 @@ const output = path.join(__dirname, '..', 'preview');
   try {
     await page.goto(`${base}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    assert.match(await page.title(), /OS-native Agents/);
-    assert.equal(await page.getByRole('button', { name: 'arXiv paper link coming soon' }).isDisabled(), true);
-    assert.equal(await page.locator('a[href*="paper.pdf"]').count(), 0);
-    for (const image of await page.locator('main img').all()) await image.scrollIntoViewIfNeeded();
+    assert.equal(await page.title(), 'OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World');
+    const pdf = await page.request.get(base + '/paper.pdf');
+    assert(pdf.ok() && (await pdf.body()).toString('ascii',0,5) === '%PDF-');
+    assert.equal(await page.locator('.actions a[href="paper.pdf"]').count(), 1);
+    assert.equal(await page.locator('meta[name="citation_author"]').count(), 7);
+    for (const [i, arrival] of ['12:30','13:00','13:30'].entries()) {
+      await page.locator('.trip-controls button').nth(i).click();
+      assert.deepEqual(await page.locator('[data-arrival]').allTextContents(), [arrival, arrival]);
+      assert.equal(await page.locator('#flight').textContent(), i < 2 ? 'CA1234' : 'CA5678');
+    }
+    for (const [index, label] of ['Flight update', 'Travel task', 'Native capabilities', 'Native trust'].entries()) {
+      const control = page.locator('.framework-controls button').nth(index);
+      await control.click();
+      assert.equal(await control.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('.architecture-caption strong').textContent(),label + '. ');
+      const box = await page.locator('.focus-box').boundingBox();
+      const image = await page.locator('.architecture-link img').boundingBox();
+      assert(box.width > 0 && box.height > 0 && box.x >= image.x && box.y >= image.y &&
+        box.x + box.width <= image.x + image.width && box.y + box.height <= image.y + image.height);
+    }
+    await page.locator('.framework-controls button').first().click();
+    await page.locator('#catalog').waitFor();
+    await page.locator('#task-search').fill('refund payment');
+    assert(await page.locator('#tasks').getByText('T072', {exact:true}).isVisible());
+    await page.locator('#task-search').fill('退款 T072');
+    assert.equal(await page.locator('.task-row').count(), 1);
+    await page.locator('#chinese').check();
+    assert.match(await page.locator('.task-title b').textContent(), /退款/);
+    await page.locator('#chinese').uncheck();
+    await page.locator('#application').selectOption('Health');
+    assert.equal(await page.locator('.no-tasks').count(), 1);
+    await page.locator('#reset-catalog').click();
+    await page.locator('#only-replays').check();
+    assert.equal(await page.locator('#task-count').textContent(), '21 of 88 tasks');
+    const jumps = [];
+    for (;;) {
+      jumps.push(...await page.locator('a.task-replay').evaluateAll(links => links.map(l => l.href)));
+      if (await page.locator('#next').isDisabled()) break;
+      await page.locator('#next').click();
+    }
+    assert.equal(new Set(jumps).size, 21);
+    await page.locator('#reset-catalog').click();
+    await page.locator('#scenario').selectOption('home_repair');
+    await page.locator('#challenge').selectOption('risk_privacy_decision');
+    assert(await page.getByRole('link', {name:'Replay T036'}).isVisible());
+    await page.locator('#reset-catalog').click();
+    assert.equal(await page.locator('#task-count').textContent(), 'All 88 tasks');
+    await page.locator('main details>summary').evaluateAll(s => s.forEach(item => item.parentElement.open = true));
+    for (const image of await page.locator('main img:visible').all()) await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('main img')].every(image => image.complete && image.naturalWidth > 0));
+    await page.locator('main details>summary').evaluateAll(s => s.forEach(item => item.parentElement.open = false));
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: path.join(output, 'project-desktop.png'), fullPage: true });
     const results = await (await page.request.get(`${base}/data/dynamicworld-results.json`)).json();
@@ -68,9 +114,19 @@ const output = path.join(__dirname, '..', 'preview');
     assert.equal(stories.stories.length, 4);
     await page.locator('#story-showcase[data-ready=true]').waitFor();
     assert.equal(await page.locator('[role="tab"][aria-controls="story-panel"][aria-selected="true"]').textContent(), 'Refund and replacement');
-    const deepLinks = [];
+    await page.locator('.reveal').click();
+    await page.locator('.story-play').click();
+    assert.equal(await page.locator('#story-showcase').getAttribute('data-step'), '92');
+    await page.locator('.story-play').click();
+    assert.equal(await page.locator('.story-play').getAttribute('aria-pressed'), 'false');
+    await page.goto(base + '/#showcase/home_repair/112');
+    await page.locator('#story-showcase[data-step="112"]').waitFor();
+    assert.match(await page.locator('.story-link').getAttribute('href'), /home_repair\/112/);
+    const deepLinks = [], insights = [];
     for (const story of stories.stories) {
       await page.getByRole('tab', {name:story.title,exact:true}).click();
+      await page.locator('.reveal').click();
+      insights.push(await page.locator('.story-insight a').getAttribute('href'));
       const scene = await (await page.request.get(`${base}/data/${story.id}.json`)).json();
       const taskIds = story.task.split('–').map(id => id.replace('T', 'v4_t'));
       const score = lane => `${scene.lanes[lane].scores.filter(item => taskIds.includes(item.task_id) && item.score === 1).length}/${taskIds.length}`;
@@ -108,6 +164,15 @@ const output = path.join(__dirname, '..', 'preview');
     assert.equal(await page.locator('#story-tab-cross_district_course').getAttribute('aria-selected'), 'true');
     await page.keyboard.press('Home');
     assert.equal(await page.locator('#story-tab-evening_errands').getAttribute('aria-selected'), 'true');
+    for (const href of insights) {
+      const params = new URL(href, base).hash.slice(1);
+      const stage = new URLSearchParams(params).get('stage');
+      await page.goto(base + '/' + href);
+      await page.waitForFunction(stage => state.stage === stage, stage, {timeout: 6000});
+      if (stage === 'target_cancelled') {
+        assert.equal(await page.evaluate(() => filtered('claw')[state.positions.claw].index), 133);
+      }
+    }
     for (const link of deepLinks) {
       await page.goto(`${base}/${link.href}`);
       await page.waitForFunction(link => state.data?.id === link.scene && filtered('native')[state.positions.native]?.index === link.native, link);
@@ -123,8 +188,13 @@ const output = path.join(__dirname, '..', 'preview');
     await page.waitForURL('**/demo/#scene=home_repair&task=v4_t036');
     await page.locator('#native .step-title').waitFor();
     assert.equal(await page.locator('[data-task="v4_t036"]').getAttribute('aria-pressed'), 'true');
+    for (const href of jumps) {
+      const id = new URLSearchParams(new URL(href).hash.slice(1)).get('task');
+      await page.goto(href);
+      await page.waitForFunction(id => state.task === id, id, {timeout: 5000});
+    }
     assert.deepEqual(errors, []);
     assert.deepEqual(failures, []);
-    console.log(`PASS: paper results, three model tabs, four scenarios and ${deepLinks.length} source-bound moments, keyboard navigation, citation copy, 320/390px layouts, arXiv placeholder and old deep links.`);
+    console.log(`PASS: paper results, three model tabs, four scenarios and ${deepLinks.length} source-bound moments, keyboard navigation, citation copy, 320/390px layouts, preprint, task search, 21 task replays and old deep links.`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

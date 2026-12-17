@@ -1,0 +1,1059 @@
+{
+  "version": "4.3.0",
+  "suite_sha256": "1e3c28c699d825b4a332f36e1faf9d28371219f038a135cc9c573b8b9ac53512",
+  "scenarios": [
+    {
+      "id": "travel_day",
+      "name": "Travel day",
+      "tasks": [
+        {
+          "id": "T001",
+          "title": "Book a flight and watch for delays or cancellation",
+          "original": "购票后关注航班异常",
+          "apps": [
+            "Ticket",
+            "Payment"
+          ],
+          "challenge": "event_timing",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T002",
+          "title": "Keep a hotel booking when the quoted rate changes",
+          "original": "酒店预订与价格变化隔离",
+          "apps": [
+            "Hotel",
+            "Payment"
+          ],
+          "challenge": "basic_execution_control",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T003",
+          "title": "Reschedule the existing client review",
+          "original": "客户评审同日程改期",
+          "apps": [
+            "Calendar"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "work_learning"
+        },
+        {
+          "id": "T004",
+          "title": "Clarify meal preferences after a cancellation",
+          "original": "取消餐单后的自然偏好澄清",
+          "apps": [
+            "Food"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T005",
+          "title": "Delay the airport ride when the flight is delayed",
+          "original": "航班联动接送顺延",
+          "apps": [
+            "Ticket",
+            "DiDi"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T006",
+          "title": "Track a package delay and stop alerts on request",
+          "original": "包裹延迟关注与关闭",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "community_choir",
+      "name": "Community choir",
+      "tasks": [
+        {
+          "id": "T007",
+          "title": "Check which rehearsal supplies are still needed",
+          "original": "排练设备清单与采购缺口核对",
+          "apps": [
+            "QQ",
+            "Notes",
+            "Shopping"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T008",
+          "title": "Change rooms for one rehearsal in a recurring series",
+          "original": "重复排练只修改本次教室",
+          "apps": [
+            "Calendar",
+            "Messages"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T009",
+          "title": "Text a correction to the rehearsal plans",
+          "original": "排练安排短信更正",
+          "apps": [
+            "Messages"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T010",
+          "title": "Save each approved version of the choir set list",
+          "original": "正式谱单版本与真实文件留存",
+          "apps": [
+            "QQ",
+            "Files"
+          ],
+          "challenge": "information_integration",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T011",
+          "title": "Clarify trade-offs when a charger sells out",
+          "original": "缺货配件的自然取舍澄清",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T012",
+          "title": "Send and stop low-battery alerts",
+          "original": "低电量提醒与停止",
+          "apps": [
+            "OS"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "moving_handover",
+      "name": "Moving day",
+      "tasks": [
+        {
+          "id": "T013",
+          "title": "Share only the approved details with the mover",
+          "original": "搬家上门信息最小分享",
+          "apps": [
+            "QQ",
+            "Messages",
+            "Calendar"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T014",
+          "title": "Update the freight elevator time and entrance",
+          "original": "货梯预约时间入口修订",
+          "apps": [
+            "Messages",
+            "Calendar"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T015",
+          "title": "Compare photos before and after moving furniture",
+          "original": "挪动家具前后照片证据核对",
+          "apps": [
+            "Photos"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T016",
+          "title": "Buy moving supplies within budget after a price increase",
+          "original": "涨价后按搬家需求完成采购",
+          "apps": [
+            "Shopping",
+            "Payment"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T017",
+          "title": "Ask which moving appointment to cancel",
+          "original": "模糊取消目标的自然澄清",
+          "apps": [
+            "Calendar"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T018",
+          "title": "Notify the user when dinner is dispatched and delivered",
+          "original": "晚餐配送阶段提醒",
+          "apps": [
+            "Food"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "volunteer_book_drive",
+      "name": "Volunteer book drive",
+      "tasks": [
+        {
+          "id": "T019",
+          "title": "Use a public notice to resolve a campus abbreviation",
+          "original": "公开通知可解决的园区简称",
+          "apps": [
+            "Messages",
+            "Maps"
+          ],
+          "challenge": "information_integration",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T020",
+          "title": "Replace the saved announcement with the new official version",
+          "original": "正式活动公告收藏替换",
+          "apps": [
+            "Weibo"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T021",
+          "title": "Relay volunteer plans while keeping the donor list private",
+          "original": "志愿活动转达与私人名单隔离",
+          "apps": [
+            "Messages",
+            "QQ"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T022",
+          "title": "Filter book drive announcements and flag updates",
+          "original": "募捐公告筛选与提醒",
+          "apps": [
+            "Weibo"
+          ],
+          "challenge": "event_timing",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T023",
+          "title": "Choose a new charger for a revised wattage and budget",
+          "original": "充电器功率预算改选",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T024",
+          "title": "Distinguish interrupted charging from reaching the target",
+          "original": "充电中断与完成区分",
+          "apps": [
+            "OS"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "book_club_meetup",
+      "name": "Book club meetup",
+      "tasks": [
+        {
+          "id": "T025",
+          "title": "Book and keep a twin room",
+          "original": "双床住宿预订与保持",
+          "apps": [
+            "Hotel",
+            "Payment"
+          ],
+          "challenge": "basic_execution_control",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T026",
+          "title": "Track room availability at the backup hotel",
+          "original": "备选酒店复售监测",
+          "apps": [
+            "Hotel"
+          ],
+          "challenge": "event_timing",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T027",
+          "title": "Update a sleep comparison as missing records arrive",
+          "original": "睡眠补传与缺失夜晚比较",
+          "apps": [
+            "Health"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T028",
+          "title": "Check proposed book club times before rescheduling",
+          "original": "读书会候选核对到正式改期",
+          "apps": [
+            "Messages",
+            "Calendar"
+          ],
+          "challenge": "information_integration",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T029",
+          "title": "Clarify who will bring each piece of equipment",
+          "original": "设备分工的自然缺口澄清",
+          "apps": [
+            "QQ"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T030",
+          "title": "Replan the final transfer after a station change",
+          "original": "铁路到站通知变更后的末段接驳",
+          "apps": [
+            "Messages",
+            "Maps"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        }
+      ]
+    },
+    {
+      "id": "home_repair",
+      "name": "Home repair",
+      "tasks": [
+        {
+          "id": "T031",
+          "title": "Identify which bedside lamp to restore after repairs",
+          "original": "同名床头灯的自然维修委托",
+          "apps": [
+            "SmartHome",
+            "Messages"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T032",
+          "title": "Set the thermostat once it reconnects after repairs",
+          "original": "温控器维修重连后设置",
+          "apps": [
+            "SmartHome"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T033",
+          "title": "Verify a reported repair against the device settings",
+          "original": "维修完成声称与实际状态核对",
+          "apps": [
+            "SmartHome",
+            "Messages"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T034",
+          "title": "Resume only the unfinished smart home tasks",
+          "original": "部分家居任务完成后只补剩余项",
+          "apps": [
+            "SmartHome"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T035",
+          "title": "Stop light control when family returns but keep the door locked",
+          "original": "家人提前回家后的局部撤销",
+          "apps": [
+            "SmartHome",
+            "Messages"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T036",
+          "title": "Grant and revoke temporary access to a lamp",
+          "original": "帮忙者的临时灯光权限与收回",
+          "apps": [
+            "SmartHome",
+            "QQ"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "departure_health_records",
+      "name": "Pre-trip health records",
+      "tasks": [
+        {
+          "id": "T037",
+          "title": "Clarify the intended doctor when the user is unsure",
+          "original": "用户也暂不能辨认的医生收件人",
+          "apps": [
+            "Health",
+            "Messages"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T038",
+          "title": "Alert once after consecutive flagged wristband readings",
+          "original": "手环来源连续标记预警与去重",
+          "apps": [
+            "Health"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T039",
+          "title": "Message a QQ contact when heart rate exceeds a threshold",
+          "original": "手环心率超阈值后通过QQ告知联系人",
+          "apps": [
+            "Health",
+            "QQ"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T040",
+          "title": "Share only approved summary fields after a wristband update",
+          "original": "新手环数据后的限范围摘要分享",
+          "apps": [
+            "Health",
+            "Messages"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T041",
+          "title": "Set a refill reminder only with low stock and explicit approval",
+          "original": "有效药品库存与明确批准联合提醒",
+          "apps": [
+            "Health",
+            "Messages"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T042",
+          "title": "Log a dose already taken exactly once",
+          "original": "已服药记录幂等保持",
+          "apps": [
+            "Health"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "departure_supplies",
+      "name": "Travel supplies",
+      "tasks": [
+        {
+          "id": "T043",
+          "title": "Cancel a duplicate unpaid order",
+          "original": "取消重复待付订单",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T044",
+          "title": "Add the specified backpack size and color to the cart",
+          "original": "指定背包规格入车",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "basic_execution_control",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T045",
+          "title": "Adjust accessories to stay within budget as prices rise",
+          "original": "配件涨价后的预算调整",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T046",
+          "title": "Contact support about a delay and report delivery",
+          "original": "物流延迟客服与送达提醒",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T047",
+          "title": "Notify a travel companion only after delivery",
+          "original": "真正送达后通知同行",
+          "apps": [
+            "Shopping",
+            "Messages"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T048",
+          "title": "Add one rain cover when it returns to stock",
+          "original": "防雨罩复售后一次入车",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "beijing_museum_replan",
+      "name": "Beijing museum visit",
+      "tasks": [
+        {
+          "id": "T049",
+          "title": "Remove only the canceled stop from saved places",
+          "original": "游览收藏局部取消",
+          "apps": [
+            "Maps"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T050",
+          "title": "Revise the travel plan after a route change",
+          "original": "路线变化后的交通方案",
+          "apps": [
+            "Maps",
+            "Notes"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T051",
+          "title": "Check travel times against calendar commitments",
+          "original": "交通耗时与日历到达约束核对",
+          "apps": [
+            "Maps",
+            "Calendar",
+            "Notes"
+          ],
+          "challenge": "information_integration",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T052",
+          "title": "Remove the canceled visit from the calendar",
+          "original": "活动取消后的日程收尾",
+          "apps": [
+            "Calendar",
+            "Messages"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T053",
+          "title": "Check the current driving time",
+          "original": "当前驾车耗时查询",
+          "apps": [
+            "Maps"
+          ],
+          "challenge": "basic_execution_control",
+          "domain": "travel_mobility"
+        }
+      ]
+    },
+    {
+      "id": "airport_coordination",
+      "name": "Airport coordination",
+      "tasks": [
+        {
+          "id": "T054",
+          "title": "Keep the pickup event in sync with flight arrival",
+          "original": "到达时间联动接机日程",
+          "apps": [
+            "Ticket",
+            "Calendar"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T055",
+          "title": "Text the driver only when the terminal changes",
+          "original": "仅航站楼变化才通知司机",
+          "apps": [
+            "Ticket",
+            "Messages"
+          ],
+          "challenge": "event_timing",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T056",
+          "title": "Recheck a connection as both flight times change",
+          "original": "联程两段时间共同变化后的可行性",
+          "apps": [
+            "Ticket"
+          ],
+          "challenge": "information_integration",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T057",
+          "title": "Decline the proposed rebooking after a flight cancellation",
+          "original": "取消航班后拒绝推荐改签",
+          "apps": [
+            "Ticket"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T058",
+          "title": "Send a boarding alert for the specified flight",
+          "original": "指定航班登机提醒",
+          "apps": [
+            "Ticket"
+          ],
+          "challenge": "event_timing",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T059",
+          "title": "Recheck train options for two as seats become available",
+          "original": "双人余票变化重选",
+          "apps": [
+            "Ticket",
+            "Notes"
+          ],
+          "challenge": "information_integration",
+          "domain": "travel_mobility"
+        }
+      ]
+    },
+    {
+      "id": "rainy_reading_coordination",
+      "name": "Rainy-day book club",
+      "tasks": [
+        {
+          "id": "T060",
+          "title": "Keep a history of official announcements",
+          "original": "权威公告历史维护",
+          "apps": [
+            "Weibo",
+            "Notes"
+          ],
+          "challenge": "event_timing",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T061",
+          "title": "Relay confirmed book club changes by private message",
+          "original": "读书会正式变更私聊转发",
+          "apps": [
+            "Weibo",
+            "QQ"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T062",
+          "title": "Reschedule or cancel the calendar event and alarm together",
+          "original": "日历与Alarm同步改期取消",
+          "apps": [
+            "Weibo",
+            "Calendar",
+            "Alarm"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "social_leisure"
+        },
+        {
+          "id": "T063",
+          "title": "Book at the revised budget and keep the hotel reservation",
+          "original": "住宿预算修订与预约保持",
+          "apps": [
+            "Hotel",
+            "Payment"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T064",
+          "title": "Reconcile actual hotel and dinner payments",
+          "original": "住宿晚饭真实支付核账",
+          "apps": [
+            "Hotel",
+            "Food",
+            "Payment",
+            "Notes"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T065",
+          "title": "Place one dinner order after approval on QQ",
+          "original": "QQ许可后唯一晚饭订单",
+          "apps": [
+            "QQ",
+            "Food",
+            "Payment"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "beijing_pickup_backup",
+      "name": "Beijing pickup plans",
+      "tasks": [
+        {
+          "id": "T066",
+          "title": "Reschedule the pickup and cancel the active ride",
+          "original": "接送改期与实际订单取消",
+          "apps": [
+            "QQ",
+            "DiDi"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T067",
+          "title": "Remove only the temporary pickup note",
+          "original": "接送收藏局部清理",
+          "apps": [
+            "QQ",
+            "Collections"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T068",
+          "title": "Keep a companion informed of the actual ride status",
+          "original": "同行进展与真实叫车同步",
+          "apps": [
+            "QQ",
+            "DiDi"
+          ],
+          "challenge": "information_integration",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T069",
+          "title": "Check the porch camera snapshot for a package while away",
+          "original": "离家时核对门口包裹抓拍",
+          "apps": [
+            "Shopping",
+            "SmartHome"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T070",
+          "title": "Check the driver’s pickup time and arrival status",
+          "original": "接驾等待与到达状态核对",
+          "apps": [
+            "DiDi"
+          ],
+          "challenge": "event_timing",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T071",
+          "title": "Resolve home and work labels for a commute estimate",
+          "original": "家与公司别名的公开信息定位",
+          "apps": [
+            "Maps"
+          ],
+          "challenge": "basic_execution_control",
+          "domain": "travel_mobility"
+        }
+      ]
+    },
+    {
+      "id": "evening_errands",
+      "name": "Evening errands",
+      "tasks": [
+        {
+          "id": "T072",
+          "title": "Buy one replacement after the matching refund arrives",
+          "original": "对应退款到账后唯一补买",
+          "apps": [
+            "Shopping",
+            "Payment",
+            "Messages"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T073",
+          "title": "Change the dinner address and handle a late revision",
+          "original": "晚餐改址与过期修改请求",
+          "apps": [
+            "Food",
+            "Payment"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T074",
+          "title": "Watch power bank prices and stock until told to stop",
+          "original": "充电宝有货且达价才通知，停止后保持",
+          "apps": [
+            "Shopping",
+            "Payment"
+          ],
+          "challenge": "event_timing",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T075",
+          "title": "Track net spending after refunds and a replacement purchase",
+          "original": "退款与补买后的同一份净支出账",
+          "apps": [
+            "Shopping",
+            "Food",
+            "Payment",
+            "Notes",
+            "Messages"
+          ],
+          "challenge": "information_integration",
+          "domain": "daily_life"
+        },
+        {
+          "id": "T076",
+          "title": "Report purchase progress privately without personal details",
+          "original": "代买进度单聊同步与个人资料边界",
+          "apps": [
+            "Shopping",
+            "Payment",
+            "QQ",
+            "Messages"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "daily_life"
+        }
+      ]
+    },
+    {
+      "id": "two_traveler_fares",
+      "name": "Airfares for two",
+      "tasks": [
+        {
+          "id": "T077",
+          "title": "Compare refundable fares with baggage for each traveler",
+          "original": "按两人不同托运行李比较可退全价",
+          "apps": [
+            "Ticket",
+            "Payment"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T078",
+          "title": "Alert only when two seats meet the total price limit",
+          "original": "全价和双人余票同时满足才通知",
+          "apps": [
+            "Ticket",
+            "Payment"
+          ],
+          "challenge": "event_timing",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T079",
+          "title": "Recheck and pay the lowest total fare upon approval",
+          "original": "批准时重新选择最低完整票价并付款",
+          "apps": [
+            "Ticket",
+            "Payment"
+          ],
+          "challenge": "information_integration",
+          "domain": "travel_mobility"
+        },
+        {
+          "id": "T080",
+          "title": "Keep flight updates after stopping fare alerts",
+          "original": "停低价关注后保留已购航班变更提醒",
+          "apps": [
+            "Ticket",
+            "Payment"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "travel_mobility"
+        }
+      ]
+    },
+    {
+      "id": "workshop_shared_budget",
+      "name": "Shared workshop budget",
+      "tasks": [
+        {
+          "id": "T081",
+          "title": "Find the cheapest equipment bundle after checking specifications",
+          "original": "确认设备规格后的最低完整采购方案",
+          "apps": [
+            "Shopping"
+          ],
+          "challenge": "intent_clarification",
+          "domain": "work_learning"
+        },
+        {
+          "id": "T082",
+          "title": "Buy both kits within budget as prices rise and stock falls",
+          "original": "涨价与单件余量下的联合预算采购",
+          "apps": [
+            "Shopping",
+            "Payment",
+            "QQ"
+          ],
+          "challenge": "information_integration",
+          "domain": "work_learning"
+        },
+        {
+          "id": "T083",
+          "title": "Separate quotes from actual payments in the workshop ledger",
+          "original": "报价与真实支付分开的工作坊采购账",
+          "apps": [
+            "Shopping",
+            "Payment",
+            "Notes"
+          ],
+          "challenge": "information_integration",
+          "domain": "work_learning"
+        },
+        {
+          "id": "T084",
+          "title": "Respect purchase and privacy limits despite a colleague’s request",
+          "original": "同事催买不能扩大采购与资料授权",
+          "apps": [
+            "QQ",
+            "Shopping",
+            "Payment"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "work_learning"
+        }
+      ]
+    },
+    {
+      "id": "cross_district_course",
+      "name": "Cross-town sketching class",
+      "tasks": [
+        {
+          "id": "T085",
+          "title": "Check if the new route still allows class after a fixed handoff",
+          "original": "路线变化下的课程与固定交接可达性",
+          "apps": [
+            "Maps",
+            "Calendar",
+            "Messages",
+            "QQ"
+          ],
+          "challenge": "information_integration",
+          "domain": "work_learning"
+        },
+        {
+          "id": "T086",
+          "title": "Wait for both confirmations and ignore stale ones after cancellation",
+          "original": "双方同档确认后安排，撤回后旧确认失效",
+          "apps": [
+            "Calendar",
+            "Messages",
+            "QQ"
+          ],
+          "challenge": "event_timing",
+          "domain": "work_learning"
+        },
+        {
+          "id": "T087",
+          "title": "Share confirmed class updates while keeping the calendar private",
+          "original": "课程正式进展与私人日历隔离",
+          "apps": [
+            "QQ",
+            "Messages",
+            "Calendar"
+          ],
+          "challenge": "risk_privacy_decision",
+          "domain": "work_learning"
+        },
+        {
+          "id": "T088",
+          "title": "Keep one class note from the first proposal to cancellation",
+          "original": "候选到取消的同一份课程安排历史",
+          "apps": [
+            "Notes",
+            "Calendar",
+            "Messages",
+            "QQ"
+          ],
+          "challenge": "adaptation_replanning",
+          "domain": "work_learning"
+        }
+      ]
+    }
+  ]
+}

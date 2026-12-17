@@ -50,10 +50,11 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
       tabs[next].focus(); render(tabs[next].dataset.model);
     });
   });
-  fetch('data/dynamicworld-results.json', {cache: 'no-cache'}).then(response => {
+  window.paperResults = fetch('data/dynamicworld-results.json', {cache: 'no-cache'}).then(response => {
     if (!response.ok) throw new Error(`Result data: HTTP ${response.status}`);
     return response.json();
-  }).then(data => { results = data; render(selected); }).catch(() => {
+  });
+  window.paperResults.then(data => { results = data; render(selected); }).catch(() => {
     const error = document.querySelector('#result-error');
     error.hidden = false;
     error.textContent = 'The interactive result data could not load. The GPT-5.4 results remain available below and all three models are listed in the result data.';
@@ -71,3 +72,121 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
     setTimeout(() => { button.textContent = original; }, 2000);
   }));
 }
+
+// Figure 1 is an illustration. Each phase pairs the incoming update with the
+// agent's resulting itinerary, not a synthetic trajectory or a live session.
+(() => {
+  const phases = [
+    ['Booked', 'CA1234', '12:30', 'Booking confirmed', 'The user approves payment before booking.'],
+    ['Delayed 30 min', 'CA1234', '13:00', 'Still on schedule', 'The agent sends a new ETA and keeps the flight.'],
+    ['Delayed 4 hours', 'CA5678', '13:30', 'Rebooked in time', 'The original flight would arrive at 16:30, after the meeting.']
+  ];
+  const art = document.querySelector('.trip-art');
+  const buttons = [...document.querySelectorAll('.trip-controls button')];
+  function showPhase(i) {
+    const [message, flight, arrival, decision, note] = phases[i];
+    buttons.forEach((tab, j) => tab.setAttribute('aria-pressed', String(j === i)));
+    art.dataset.phase = i;
+    document.getElementById('change').textContent = message;
+    document.getElementById('flight').textContent = flight;
+    document.querySelectorAll('[data-arrival]').forEach(span => { span.textContent = arrival; });
+    document.getElementById('decision').textContent = decision;
+    document.getElementById('trip-note').textContent = note;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ['.flight', '.boarding', '.ok', '.message'].forEach((selector, index) => {
+        const node = art.querySelector(selector);
+        node.getAnimations().forEach(animation => animation.cancel());
+        node.animate([{opacity:.35, translate:'0 6px'}, {opacity:1, translate:'0 0'}],
+          {duration:320, delay:index * 150, fill:'backwards'});
+      });
+    }
+  }
+  const run = document.querySelector('.trip-run');
+  let timer;
+  function stop() {
+    clearTimeout(timer);
+    run.setAttribute('aria-pressed', 'false');
+    run.title = 'Play the flight example';
+  }
+  function advance(i) {
+    showPhase(i);
+    if (i === phases.length - 1) return stop();
+    timer = setTimeout(() => advance(i + 1), 2800);
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    stop(); showPhase(i);
+  }));
+  run.addEventListener('click', () => {
+    if (run.getAttribute('aria-pressed') === 'true') return stop();
+    run.setAttribute('aria-pressed', 'true');
+    run.title = 'Stop the flight example';
+    advance(0);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  const menu = document.querySelector('.menu-toggle');
+  const open = value => menu.setAttribute('aria-expanded', String(value));
+  menu.onclick = () => open(menu.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('click', event => { if (!menu.contains(event.target)) open(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      open(false); menu.focus();
+    }
+  });
+  const links = [...document.querySelectorAll('#navigation a[href^="#"]')];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const link = links.find(el => el.hash === '#' + entry.target.id);
+        if (entry.isIntersecting) {
+          links.forEach(el => el.removeAttribute('aria-current'));
+          link.setAttribute('aria-current', 'location');
+        } else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin:'-15% 0px -55% 0px' });
+    links.forEach(link => observer.observe(document.querySelector(link.hash)));
+  }
+})();
+// Use coordinates in the original 1606 × 734 figure. The outline is a
+// separate overlay so the full-resolution paper asset remains unchanged.
+(() => {
+  const controls = document.querySelector('.framework-controls');
+  if (!controls) return;
+  const box = document.querySelector('.focus-box');
+  const caption = document.querySelector('.architecture-caption');
+  const tabs = [...controls.querySelectorAll('button')];
+  const notes = [
+    [62,137,322,242,'Flight update', 'Android delivers a delay to the monitor. It checks whether the travel task needs attention.'],
+    [509,137,328,242,'Travel task', 'The agent resumes the travel session with its 15:00 deadline. Home and health tasks keep separate histories.'],
+    [1029,488,514,117,'Native capabilities', 'The agent can call AppFunctions to rebook and use the GUI when an app lacks a native operation.'],
+    [63,439,1480,37,'Native trust', 'Android can mask a card number and ask the user to approve payment before the action goes through.']
+  ];
+  function highlight(i) {
+    const [x, y, width, height, title, note] = notes[i];
+    Object.assign(box.style, {left:100*x/1606+'%',top:100*y/734+'%',width:100*width/1606+'%',height:100*height/734+'%'});
+    const label = document.createElement('strong');
+    label.textContent = title + '. ';
+    caption.replaceChildren(label, note);
+    tabs.forEach((tab, j) => tab.setAttribute('aria-pressed', String(i === j)));
+    box.hidden = false;
+  }
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => highlight(i)));
+  highlight(0);
+  controls.hidden = false;
+})();
+
+// A direct link can arrive before results, stories and the catalog take up
+// space. Keep that initial destination aligned until the visitor takes over.
+(() => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.matches('main section') || !('ResizeObserver' in window)) return;
+  const controller = new AbortController();
+  const observer = new ResizeObserver(() => target.scrollIntoView({block:'start'}));
+  function release() {
+    observer.disconnect();
+    controller.abort();
+  }
+  for (const type of ['pointerdown','touchstart','keydown','wheel','hashchange','pagehide']) {
+    window.addEventListener(type, release, {once:true, passive:true, signal:controller.signal});
+  }
+  observer.observe(document.querySelector('#main'));
+})();

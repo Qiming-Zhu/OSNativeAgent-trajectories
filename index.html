@@ -2,134 +2,230 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="OS-native agents keep delegated goals on track as the mobile world changes, through native OS state, capability and trust mechanisms. Android realization and DynamicWorld benchmark.">
-  <meta property="og:title" content="OS-native Agents">
-  <meta property="og:description" content="A GUI agent pays for every change in screen navigation. OS-native agents follow changes through native OS state, capabilities and trust. Android realization, DynamicWorld and interactive demo.">
+  <meta name="theme-color" content="#faf9f5">
+  <title>OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World</title>
+  <meta name="description" content="Delegate once. Stay on track. Try four decisions from recorded Android tasks, compare two agents and explore 88 tasks in DynamicWorld.">
+  <meta property="og:title" content="OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World">
+  <meta property="og:description" content="Can an agent keep a 3 pm meeting on track after a four-hour flight delay? Try four decisions from DynamicWorld and compare recorded Android agents.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">
-  <meta property="og:image" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/assets/figures/task-coordination.png">
-  <meta property="og:image:alt" content="A GUI agent and an OS-native agent managing the same trip through two flight delays.">
+  <meta property="og:image" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/assets/figures/os-native-agents.png">
+  <meta property="og:image:alt" content="OS-Native Agents, with an illustration of a Beijing flight rebooked in time for a meeting.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World">
+  <meta name="citation_author" content="Qiming Zhu">
+  <meta name="citation_author" content="Shunian Chen">
+  <meta name="citation_author" content="Wentao Ge">
+  <meta name="citation_author" content="Zhengyang Tang">
+  <meta name="citation_author" content="Xiaoguang Li">
+  <meta name="citation_author" content="Pinjia He">
+  <meta name="citation_author" content="Benyou Wang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf">
   <link rel="canonical" href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">
-  <title>OS-native Agents · Autonomous Task Management in the Dynamic Mobile World</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23246b5e'/%3E%3Crect x='12.5' y='7.5' width='15' height='25' rx='3.5' fill='none' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='20' cy='19' r='3.6' fill='white'/%3E%3Cpath d='M17.5 28h5' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="home.css?v=19d55182c11a">
-  <script src="home.js?v=b8b2509f3e59" defer></script>
-  <script src="stories.js?v=1c9360924808" defer></script>
-  <noscript><style>.model-tabs,.copy-button{display:none}</style></noscript>
+  <link rel="icon" href="assets/figures/mark.svg">
+  <link rel="stylesheet" href="home.css?v=cd1416e9439c">
+  <link rel="stylesheet" href="decisions.css?v=daa93db323f8">
+  <link rel="stylesheet" href="findings.css?v=507af887b894">
+  <script src="home.js?v=a066c3235a62" defer></script>
+  <script src="findings.js?v=6bffad4d70d0" defer></script>
+  <script src="stories.js?v=b2769c17eec0" defer></script>
+  <script src="catalog.js?v=99e678dc00de" defer></script>
+  <noscript><style>.model-tabs,.copy-button,.menu-toggle,.trip-actions,.story-moments{display:none!important}.site-header nav{display:flex;flex-wrap:wrap}.site-header{position:static}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.12.77-.24.77-.55v-2.17c-3.14.66-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.71.08-.7.08-.7 1.13.08 1.73 1.17 1.73 1.17 1 1.72 2.64 1.22 3.29.93.1-.74.39-1.23.71-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.24.45-2.25 1.17-3.04-.1-.29-.5-1.44.12-3.01 0 0 .95-.31 3.11 1.16a11.1 11.1 0 0 1 5.65 0c2.16-1.47 3.11-1.16 3.11-1.16.62 1.57.22 2.72.11 3.01.73.79 1.17 1.8 1.17 3.04 0 4.34-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.1v3.18c0 .32.21.67.78.55A11.3 11.3 0 0 0 12 .9"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.2v15.6L20 12z" fill="currentColor"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 2c-1.6-1-3 .1-4.4 1.5L14 7.2 3 5.5 1 7.3l9.1 4.3-4.4 5.2-3.9-.3-1.4 1.4 4.2 1.9 1.8 4 1.5-1.5-.4-3.9 5.2-4.4 4.2 9 1.9-1.9-1.6-11 3.6-3.7C22.2 5 23.2 3.3 22 2Z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" stroke-width="2.7"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-11.9 8L3 21l1.6-5.3a8.5 8.5 0 1 1 15.9-4.2Z"/><path d="M8 11.6h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></symbol>
+    <symbol id="cubes" viewBox="0 0 48 48">
+      <path d="M5 28V17q0-3 4-5l13-6q3-1 6 0l13 6q3 2 3 5v12q0 4-3 5L27 41q-4 2-8 0L8 35q-3-1-3-7" fill="#428677"/>
+      <path d="M24 24 43 15v14q0 3-3 5l-16 8z" fill="#19594d"/>
+      <path d="m6 15 16-8q3-1 6 0l15 8-19 9z" fill="#85c9af"/>
+      <path d="M8 26v-6l13 6v6zm18 1v6l14-7v-6z" fill="#193e39" opacity=".35"/>
+      <path d="M5 18q0 2 3 3l12 6q4 2 8 0l13-6q3-2 3-3m-39 9q0 2 3 3l12 6q4 2 8 0l13-6q3-2 3-3" stroke="#c3e4ce" stroke-width="1.3" fill="none"/>
+      <path d="M15 11l18 9v8m-18-9 18-9" stroke="#faf6e8" stroke-width="2.3"/><path d="M33 23v4" stroke="#feae60" stroke-width="3"/>
+    </symbol>
+    <symbol id="adapter" viewBox="0 0 48 48">
+      <path d="m27 14 6-9m3 13 6-9" stroke="#49635f" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M5 20q0-3 4-5l14-6q3-1 6 0l11 5q3 1 3 5v13q0 3-3 4l-14 6q-4 2-7 0L8 36q-3-1-3-5Z" fill="#f8f8f1" stroke="#bbc5bd"/>
+      <path d="m25 24 17-8v16q0 2-3 3l-14 6z" fill="#98aaa4"/>
+      <path d="M6 18 24 25v17L8 35q-2-1-2-4Z" fill="#cedbd5"/>
+      <path d="M9 22l11 5q1 1 1 3v6l-12-5z" fill="#315853"/><path d="m12 26 6 3" stroke="#e28a45" stroke-width="2.4"/>
+      <path d="m29 28 9-4m-9 8 9-4" stroke="#465f58" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="m16 16 5-2m2 5 5-2" stroke="#9daea9" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ticket" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="5" fill="#2e826f"/><path d="M32 10v28" stroke="#fff" stroke-dasharray="3"/><use href="#plane" color="#fff" x="10" y="15" width="17" height="17"/></symbol>
+    <symbol id="lamp" viewBox="0 0 48 48"><path d="M24 22v17m-10 2h20" stroke="#185e4f" stroke-width="4" stroke-linecap="round"/><path d="M7 27 14 7h20l7 20Z" fill="#e6894b"/><path d="M12 26h24L31 8H17Z" fill="#ffc276"/></symbol>
+    <symbol id="calendar" viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="35" rx="5" fill="#db7840"/><path d="M7 17h34v22H7z" fill="#fff"/><path d="M14 5v6m20-6v6M19 23l10 10M19 33l10-10" stroke="#784b3e" stroke-width="3" stroke-linecap="round"/></symbol>
+  </svg>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="wordmark" href="./"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="12.5" y="7.5" width="15" height="25" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="19" r="3.6" fill="currentColor"/><path d="M17.5 28h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span> OS-native</a>
-    <nav aria-label="Main navigation"><a class="nav-why" href="#why">Why</a><a href="#demo">Demo</a><a class="nav-framework" href="#framework">Method</a><a href="#results">Results</a><a class="code-link nav-code" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release">Code ↗</a></nav>
+    <a class="wordmark" href="./"><img src="assets/figures/mark.svg" width="33" height="33" alt="">OS-Native Agents</a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
+    <nav aria-label="Main navigation" id="navigation">
+      <a href="#showcase">Showcase</a><a href="#framework">Framework</a><a href="#results">Results</a><a href="#dynamicworld">DynamicWorld</a><a href="#citation">Cite</a>
+      <a class="nav-code" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release"><svg class="icon"><use href="#git"/></svg> GitHub ↗</a>
+    </nav>
   </div></header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title"><span>OS-native</span> Agents</h1>
-      <p class="subtitle">Autonomous Task Management<br>in the Dynamic Mobile World</p>
-      <div class="authors"><span>Qiming Zhu<sup>1</sup></span><span>Shunian Chen<sup>1</sup></span><span>Wentao Ge<sup>1</sup></span><span>Zhengyang Tang<sup>1</sup></span><span>Xiaoguang Li<sup>2</sup></span><span>Pinjia He<sup>1</sup></span><span>Benyou Wang<sup>1</sup></span></div>
-      <p class="affiliations"><span><sup>1</sup> The Chinese University of Hong Kong, Shenzhen</span><span><sup>2</sup> Independent Researcher</span></p>
-      <div class="actions">
-        <button class="button primary pending-paper" type="button" disabled aria-label="arXiv paper link coming soon" title="The arXiv link will be added when the paper is available."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>arXiv <span class="availability">Coming soon</span></button>
-        <a class="button" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></svg>Code</a>
-        <a class="button green" href="#demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></svg>Explore cases</a>
-        <a class="button" href="#getting-started">Quick start ↘</a>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow preprint">Research preprint <span>2026</span></p>
+        <h1 id="title">OS-Native <em>Agents</em></h1>
+        <p class="subtitle">Autonomous Task Management<br>in the Dynamic Mobile World</p>
+        <p class="abstract"><strong>Delegate once. Stay on track.</strong> When your flight is delayed, Android alerts the agent. It remembers your 3 pm meeting, rebooks if needed and updates your secretary.</p>
+        <div class="authors"><span>Qiming Zhu<sup>1</sup></span> <span>Shunian Chen<sup>1</sup></span> <span>Wentao Ge<sup>1</sup></span> <span>Zhengyang Tang<sup>1</sup></span> <span>Xiaoguang Li<sup>2</sup></span> <span>Pinjia He<sup>1</sup></span> <span>Benyou Wang<sup>1</sup></span></div>
+        <p class="affiliations"><span><sup>1</sup> The Chinese University of Hong Kong, Shenzhen</span> <span><sup>2</sup> Independent Researcher</span></p>
+        <div class="actions">
+          <a class="button primary" href="#showcase"><svg class="icon"><use href="#play"/></svg>Try a task</a>
+          <a class="button" href="paper.pdf"><svg class="icon"><use href="#paper"/></svg>Paper <small>PDF</small></a>
+          <a class="button" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release"><svg class="icon"><use href="#git"/></svg>Code</a>
+        </div>
       </div>
-      <div class="intro">
-        <p class="lede">Once you hand a goal to an agent, the world keeps changing.</p>
-        <ul class="changes" aria-label="Examples of change">
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Flights are delayed</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Prices shift</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Plans are revised</li>
-        </ul>
-        <p class="claim">After delegation, an agent needs to notice changes and update the right task.</p>
-        <p>An <strong>OS-native agent</strong> is an agent recognized by the operating system and integrated into its native state, capability, and trust mechanisms. It learns of changes as they happen, operates directly on application records, and acts under device-enforced authorization; its harness ties each change to the task it affects.</p>
-      </div>
-      <div class="stats" aria-label="Key results with GPT-5.4 on DynamicWorld">
-        <div class="stat"><strong>78.4<small>%</small> <em>vs 47.0%</em></strong><span>Task success, OS-native vs MobileClaw</span></div>
-        <div class="stat"><strong>51.1<small>%</small></strong><span>Fewer model calls than MobileClaw</span></div>
-        <div class="stat"><strong>92.5<small>%</small> <em>vs 78.3%</em></strong><span>Initial successes kept through later changes</span></div>
-      </div>
-      <p class="stats-note">GPT-5.4 on DynamicWorld v4.3.0 · 3 runs per system · 88 tasks · 16 scenarios</p>
+      <figure class="trip" aria-label="Interactive illustration adapted from Figure 1. Get to Beijing before 15:00, rebook if necessary and keep the secretary informed.">
+        <div class="trip-art" data-phase="2">
+          <div class="sky-grid"></div>
+          <svg aria-hidden="true" viewBox="0 0 540 465" class="routes">
+            <g fill="none" stroke="#8eb9ab" stroke-width=".85">
+              <ellipse cx="269" cy="233" rx="247" ry="153" transform="rotate(-32 269 233)" opacity=".55"/>
+              <circle cx="269" cy="233" r="224" opacity=".38"/>
+              <circle cx="269" cy="233" r="194" opacity=".44"/>
+              <path d="M79 385C-58 239 378 370 476 72" stroke="#3b816f" stroke-width="1.4" stroke-dasharray="4 5"/>
+            </g>
+            <circle cx="79" cy="385" r="12" fill="#087d61" opacity=".11"/><circle cx="79" cy="385" r="5" fill="#00634f"/>
+            <circle cx="119" cy="67" r="3" fill="#74af9b"/><circle cx="488" cy="273" r="4.5" fill="#e1a069"/>
+            <use href="#plane" x="449" y="51" width="50" height="50" color="#006452" transform="rotate(-19 474 76)"/>
+          </svg>
+          <div class="device">
+            <div class="glass">
+              <div class="landscape">
+                <div class="status" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 40 10"><path d="M0 9 10 1v8zm13-6q6-4 12 0l-6 7zM28 2h10v6H28zm11 2h1v2h-1z"/></svg></div>
+                <small>TRIP TO</small><b>Beijing</b>
+              </div>
+              <div class="itinerary">
+                <div class="boarding"><div><small>FLIGHT</small><b id="flight">CA5678</b></div><svg class="icon"><use href="#plane"/></svg><div><small>ARRIVAL</small><b data-arrival>13:30</b></div></div>
+                <div class="meeting"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>Meeting <b>15:00</b></div>
+                <div class="ok"><svg class="icon"><use href="#check"/></svg><strong id="decision">Rebooked in time</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="alert flight"><span><svg class="icon"><use href="#plane"/></svg></span><div><small>Flight CA1234</small><b id="change">Delayed 4 hours</b></div></div>
+          <div class="alert message"><span><svg class="icon"><use href="#chat"/></svg></span><div><small>Secretary notified</small><b>Arrival at <span data-arrival>13:30</span></b></div></div>
+        </div>
+        <figcaption>
+          <div class="trip-actions">
+            <button type="button" class="trip-run" aria-label="Play the flight example" title="Play the flight example" aria-pressed="false"><svg class="icon"><use href="#play"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+            <div class="trip-controls" role="group" aria-label="Change the flight in Figure 1">
+            <button type="button" aria-pressed="false">Booked</button><button type="button" aria-pressed="false">30 min delay</button><button type="button" aria-pressed="true">4 hour delay</button>
+            </div>
+          </div>
+          <a href="paper.pdf#page=2">Fig. 1</a> &nbsp;·&nbsp; <span id="trip-note" aria-live="polite">The original flight would arrive at 16:30, after the meeting.</span>
+        </figcaption>
+      </figure>
     </section>
-
-    <section id="why" class="section why-section" aria-labelledby="why-title">
-      <div class="section-heading"><h2 id="why-title">What changes demand from an agent</h2><p>Keeping a delegated goal on track means following every change that affects it. Through the screen, each follow-up costs page visits and model calls, for every open delegation. A GUI agent either checks rarely and misses changes, or checks often and spends many calls.</p></div>
-      <figure class="figure"><a href="assets/figures/task-coordination.png"><img src="assets/figures/task-coordination.png" alt="A GUI agent and an OS-native agent manage the same trip through two flight delays. The GUI agent pays without confirmation, navigates many screens, and misses the 4-hour delay; the OS-native agent asks the user, calls native interfaces, and sees the delay at once." loading="lazy" width="2400" height="1117"></a><figcaption>Figure 1. The same trip, managed through two delays by a GUI agent (top) and an OS-native agent (bottom). Each moment tests one requirement: red tags mark what the GUI agent misses, teal tags how the OS-native agent meets it.</figcaption></figure>
-      <div class="requirements">
-        <article class="requirement"><h3><span class="req-icon" aria-hidden="true">1</span>Perceive changes</h3>
-          <p class="gui"><b>Through the GUI</b>Many changes, such as a price drop or an edited record, raise no notification and appear only on their page. The agent may need to open the app to verify a notification and determine which delegation it affects.</p>
-          <p class="native"><b>OS-native</b>The OS delivers notifications, application events, and device changes as they happen. The harness wakes only the task a change affects.</p></article>
-        <article class="requirement"><h3><span class="req-icon" aria-hidden="true">2</span>Operate reliably</h3>
-          <p class="gui"><b>Through the GUI</b>Each follow-up must find the booking or thread again on screens designed for people. Every revision repeats a multi-step navigation, and a similar-looking entry can lead to the wrong record.</p>
-          <p class="native"><b>OS-native</b>Applications expose functions with structured arguments and results. The agent acts on the records its task created, by reference.</p></article>
-        <article class="requirement"><h3><span class="req-icon" aria-hidden="true">3</span>Act within authorization</h3>
-          <p class="gui"><b>Through the GUI</b>When a GUI agent uses an app directly, it must interpret the user’s authorization, the current screen, and any prompts the app presents.</p>
-          <p class="native"><b>OS-native</b>Applications declare side effects and private data, and the OS checks identity and permissions. Sensitive calls run only under a task's grant or the user's approval.</p></article>
+    <aside class="summary-band" aria-label="Key findings"><div class="wrap stats">
+      <div class="summary-label"><a href="#results">DynamicWorld <svg class="icon"><use href="#arrow"/></svg></a><p>GPT-5.4 · 88 tasks · 3 runs</p></div>
+      <div class="stat"><strong>78.4<small>%</small></strong><p>Task success vs. 47.0% for MobileClaw</p></div>
+      <div class="stat"><strong>51.1<small>%</small></strong><p>Fewer model calls than MobileClaw</p></div>
+      <div class="stat"><strong>76.4<small>%</small></strong><p>Success with 3+ changes (24 tasks)</p></div>
+    </div></aside>
+    <div class="wrap body-sections">
+    <div id="demo"></div>
+    <section id="showcase" class="section demo-section" aria-labelledby="demo-title">
+      <div class="section-heading"><div><p class="eyebrow">Showcase</p><h2 id="demo-title">What would you do next?</h2></div>
+        <a class="button compact" href="demo/">Trajectory viewer <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
-      <p class="why-close">The OS already holds what all three require, but it does not know what the user has delegated. <strong>The OS-native agent harness makes that connection.</strong></p>
-    </section>
-
-    <section id="demo" class="section demo-section" aria-labelledby="demo-title">
-      <div class="section-heading"><h2 id="demo-title">What happens after you delegate?</h2><p>Follow four GPT-5.4 scenarios from the November paper runs from the original request through later changes. Every moment links to the saved comparison with MobileClaw.</p></div>
+      <p class="section-intro">Compare your choice with OS-native and MobileClaw. Both used GPT-5.4.</p>
       <div id="story-showcase" class="story-showcase">
         <div class="story-tabs" role="tablist" aria-label="Choose a recorded scenario" hidden><button id="story-tab-evening_errands" role="tab" aria-selected="true" aria-controls="story-panel">Refund and replacement</button></div>
         <div id="story-panel" class="story-panel" role="tabpanel" aria-labelledby="story-tab-evening_errands">
+          <div class="decision" hidden>
+            <div class="brief">
+              <p class="decision-label"></p>
+              <h3 class="decision-title"></h3>
+              <p class="decision-request"></p>
+            </div>
+            <div class="updates" role="group" aria-label="Updates in scenario time"></div>
+            <div class="response">
+              <h3 id="decision-question"></h3>
+              <div class="choices" role="group" aria-labelledby="decision-question"></div>
+              <div class="verdict" tabindex="-1" hidden>
+                <h3></h3><p></p>
+                <div class="decision-links"></div>
+              </div>
+              <div class="decision-actions">
+                <button type="button" class="reveal">Skip to recorded steps →</button>
+                <button type="button" class="reset-choice" hidden>Try again</button>
+              </div>
+            </div>
+          </div>
           <div class="story-copy">
+            <button class="back-to-case" type="button" hidden>← Back to the question</button>
             <p class="story-apps">Shopping · Payments</p><h3 class="story-heading">Wait for the right refund</h3>
             <p class="story-task">T072 · OS-native 1/1 · MobileClaw 0/1</p><blockquote class="story-request">If the shop cancels my travel adapter, wait for that refund before buying the EU adapter. Use my saved home address and default card. Spend at most $45 including shipping. Another order for the same amount is also awaiting a refund.</blockquote>
             <div class="story-moments" aria-label="Selected moments"></div>
-            <a class="story-open text-link" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2">Compare the full trajectories ↗</a>
+            <p class="story-insight" hidden></p>
+            <a class="story-open text-link" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2">Compare this step ↗</a>
             <a class="story-all" href="demo/#scene=evening_errands">All 5 tasks and outcomes ↗</a>
           </div>
           <div class="story-visual">
             <div class="story-visual-head"><strong>OS-native <span>GPT-5.4</span></strong><span class="story-mode">GUI action</span></div>
             <div class="story-evidence"><figure class="story-current"><a class="story-phone" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2"><img src="assets/5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae.jpg" alt="Shopping order history showing the replacement adapter marked paid." width="1080" height="2400" loading="lazy"></a><figcaption>Selected step 109</figcaption></figure></div>
-            <div class="story-observation"><span class="story-step">Recorded step 109</span><p class="story-caption">The shopping app shows one $24.99 EU adapter marked paid. It preserves both refunded orders.</p></div>
-            <div class="story-controls" hidden><span class="story-progress">4 / 4 selected moments</span><div><button class="story-prev" type="button" aria-label="Previous recorded moment">←</button><button class="story-next" type="button" aria-label="Next recorded moment">→</button></div></div>
+            <div class="story-observation" aria-live="polite"><a class="story-link" href="#showcase" aria-label="Permalink ↗" title="Link to this moment" hidden>Permalink ↗</a><span class="story-step">Recorded step 109</span><p class="story-caption">The shopping app shows one $24.99 EU adapter marked paid. It preserves both refunded orders.</p></div>
+            <div class="story-controls" hidden><button class="story-play" type="button" aria-pressed="false">Play steps</button><span class="story-progress">4 / 4 selected moments</span><div><button class="story-prev" type="button" aria-label="Previous recorded moment">←</button><button class="story-next" type="button" aria-label="Next recorded moment">→</button></div></div>
           </div>
         </div>
         <p class="story-capture">Phone screenshot from the original run.</p>
         <p class="story-fallback" hidden><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p>
         <noscript><p class="story-fallback"><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p></noscript>
       </div>
-      <p class="showcase-note">Scores beside each request cover the featured tasks in these archived runs. The viewer includes all 21 task outcomes. User requests are translated and condensed.</p>
+      <p class="showcase-note">Requests and updates are translated and condensed. Each example comes from one run. The viewer covers all 21 tasks in these four scenarios.</p>
     </section>
 
+    <div id="why"></div>
     <section id="framework" class="section" aria-labelledby="framework-title">
-      <h2 id="framework-title">OS-native agents</h2>
-      <p class="section-intro">Simpler designs each leave one requirement unmet. A GUI agent woken by notifications still navigates screens for every change. Native interfaces without tasks cannot tell which task a change concerns. Leaving authorization to the model lets an unattended agent overstep. An OS-native agent splits the work: the OS supplies the state, calls, and checks that need no judgment, the harness binds them to tasks, and the model is called only when a task needs a decision.</p>
-      <figure class="figure"><a href="assets/figures/os-native-framework-v3.png"><img src="assets/figures/os-native-framework-v3.png" alt="OS-native agent framework with the flight delay traced in five steps: the event reaches the monitors, assessment wakes only the travel task, the resumed session observes the booking and calls to rebook. Observations mask the card number; a payment without the task's grant asks the user." loading="lazy" width="2400" height="1053"></a><figcaption>Figure 2. Harness components (teal) keep each delegation as a task record; the native state, capabilities, and trust of the OS (grey) carry every observation and call. Steps 1–5 trace the flight delay: the event reaches the monitors, assessment wakes only the trip, and its resumed session reads the booking and rebooks it. Two checks guard the path: observations mask private data such as the card number, which the device fills in locally when the payment runs, and a payment without the trip's grant asks the user.</figcaption></figure>
-      <p class="harness-note"><strong>Persistent tasks.</strong> A delegation can last for hours and span several conversations. Each one is kept as a task record, separate from the sessions that execute it, holding the goal, constraints, progress, and references to the records it created. A woken task resumes with only what changed, so the user never restates the trip.</p>
-      <div class="pairs">
-        <div class="pair-head"><span>What the OS provides</span><span>How our harness uses it</span></div>
-        <div class="pair"><div class="os"><h3>Native state</h3><p>Application records, device conditions, and notifications, delivered as they occur, including between model turns.</p></div><div class="harness"><h3>Perception and wake-up</h3><p>Monitors bound to tasks feed a change log. A short assessment wakes only the affected task: the 4-hour delay costs about 1.6K tokens, not a full agent turn.</p></div></div>
-        <div class="pair"><div class="os"><h3>Native capabilities</h3><p>AppFunctions and system APIs, described in a catalog with arguments, results, side effects, and private data. GUI actions remain where no function exists.</p></div><div class="harness"><h3>Dynamic tool loading</h3><p>A session starts with a few system tools; loading a skill reveals only the functions it declares. The context stays small and calls reach the right records.</p></div></div>
-        <div class="pair"><div class="os"><h3>Native trust</h3><p>Android identity and permissions, trusted on-device confirmation, local filling of personal data, and a hash-chained audit log.</p></div><div class="harness"><h3>Task-scoped authorization</h3><p>Calls are classed as observations, changes, or sensitive. Changes and sensitive calls need a grant for their task or the user's approval; grants expire when the task closes.</p></div></div>
+      <p class="eyebrow">Framework</p>
+      <h2 id="framework-title">How the agent picks up where it left off</h2>
+      <p class="section-intro">Between model calls, Android watches for relevant changes. A task record connects the next update to the right booking, deadline and permissions.</p>
+      <div class="method-grid">
+        <div class="method-flow">
+          <article><span>01</span><div><h3>Notice the delay</h3><p>A monitor listens for flight updates. A short model call decides whether this trip needs attention.</p></div></article>
+          <article><span>02</span><div><h3>Resume the right task</h3><p>A persistent record holds the deadline, booking and message thread. Other tasks keep their own histories.</p></div></article>
+          <article><span>03</span><div><h3>Act across apps</h3><p>The agent reads the booking and rebooks through AppFunctions. It can use the screen for steps without a native interface.</p></div></article>
+          <article><span>04</span><div><h3>Check authorization</h3><p>Before a change goes through, checks outside the model enforce permissions and task grants. The user confirms payment on the device.</p></div></article>
+        </div>
+        <figure class="figure architecture">
+          <a class="architecture-link" href="assets/figures/framework-figure-2.png" aria-label="Open the full framework diagram"><span class="diagram"><img src="assets/figures/framework-figure-2.png" width="1606" height="734" alt="A flight event reaches a monitor, the task resumes and calls native capabilities under OS checks." loading="lazy"><span class="focus-box" aria-hidden="true" hidden></span></span></a>
+          <div class="framework-controls" role="group" aria-label="Explore Figure 2" hidden>
+            <button type="button" aria-pressed="false">Monitors</button>
+            <button type="button" aria-pressed="false">Tasks</button>
+            <button type="button" aria-pressed="false">Actions</button>
+            <button type="button" aria-pressed="false">Trust</button>
+          </div>
+          <figcaption><a href="paper.pdf#page=4">Figure 2 ↗</a> <span class="architecture-caption" aria-live="polite">Android supplies state, capabilities and trust. The agent connects them to the task.</span></figcaption>
+        </figure>
       </div>
+      <details class="trip-compare"><summary>Compare both agents through two delays</summary>
+        <figure class="figure"><a href="assets/figures/trip-figure-1.png"><img src="assets/figures/trip-figure-1.png" width="1606" height="794" alt="Illustration comparing a GUI agent that misses a four-hour delay and OS-native rebooking before the meeting." loading="lazy"></a>
+          <figcaption><a href="paper.pdf#page=2">Figure 1 ↗</a> The opening illustration follows the lower row. In this example a 30-minute delay requires a message, while a four-hour delay also requires rebooking.</figcaption>
+        </figure>
+      </details>
     </section>
-
-    <section id="dynamicworld" class="section" aria-labelledby="benchmark-title">
-      <h2 id="benchmark-title">DynamicWorld</h2>
-      <p class="section-intro">Existing mobile benchmarks check whether a request is completed from a given state, so they cannot reveal a delay that goes unnoticed, a booking changed in the wrong record, or a reminder sent after the user said stop. DynamicWorld places four to six related tasks on one Android phone with 18 apps while applications, the system, time, and the user change on a replayable timeline.</p>
-      <figure class="figure"><a href="assets/figures/dynamicworld-benchmark-v3.png"><img src="assets/figures/dynamicworld-benchmark-v3.png" alt="DynamicWorld: primary challenges of the 88 tasks and their domains, and an illustrative trip scenario for one user, Jordan, whose three tasks share a phone while world state changes from old to new values and the user's requests change over time." loading="lazy" width="2400" height="764"></a><figcaption>Figure 3. (a) Primary challenges of the 88 tasks and their domains. (b) An illustrative scenario: one user's three tasks for a trip, given once, share a phone while the world state (old → new) and the user's requests change over time. One change can require several tasks to act, the agent asks before spending, and some changes require no action (dashed).</figcaption></figure>
-      <div class="benchmark-details">
-        <div><h3>Concurrent related tasks</h3><p>Four to six tasks share people, records, and budgets, so one change can matter to several of them; 23 events each affect two to four tasks at once.</p></div>
-        <div><h3>Changes after the request</h3><p>App updates, device conditions, time, and user revisions arrive after the request on one replayable timeline, with distractors such as stale confirmations.</p></div>
-        <div><h3>Lifecycle checks</h3><p>Delivery, revision, preservation, and stopping are each checked in the period they apply: 540 task-stage checks catch what a final state would hide.</p></div>
-        <div><h3>Dual-interface apps</h3><p>Every app exposes GUI pages and AppFunctions over the same records, so GUI and OS-native agents are scored on the same outcomes.</p></div>
-      </div>
-      <div class="benchmark-links"><a class="text-link" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release/benchmark">Scenario catalog ↗</a><a class="text-link" href="https://github.com/FreedomIntelligence/OSNativeAgent/blob/paper-release/benchmark/suite.json">Task suite ↗</a></div>
-    </section>
-
     <section id="results" class="section" aria-labelledby="results-title">
-      <div class="section-heading"><h2 id="results-title">Experimental results</h2><p>Three runs per model and system on 88 tasks across 16 scenarios. The same model performs all agent inference within each comparison.</p></div>
+      <p class="eyebrow">Evaluation</p><h2 id="results-title">Can agents keep up with changes?</h2>
+      <p class="section-intro">On the 24 tasks with at least three later changes, OS-native reached <strong>76.4%</strong> success with GPT-5.4. MobileClaw reached <strong>31.9%</strong> and MobileWorld <strong>4.2%</strong>.</p>
+      <div id="findings" hidden></div>
+      <p class="result-context">We ran each system three times on all 88 tasks. Each model handles both planning and GUI actions. Overall scores show the mean and sample standard deviation. <a class="text-link" href="paper.pdf#page=8">Table 2 ↗</a></p>
       <div class="results-toolbar"><h3>Task success <span>(%, higher is better)</span></h3><div class="model-tabs" role="tablist" aria-label="Model configuration"><button id="tab-full" role="tab" aria-selected="true" aria-controls="result-panel" data-model="GPT-5.4">GPT-5.4</button><button id="tab-mini" role="tab" aria-selected="false" aria-controls="result-panel" tabindex="-1" data-model="GPT-5.4-mini">GPT-5.4-mini</button><button id="tab-gemini" role="tab" aria-selected="false" aria-controls="result-panel" tabindex="-1" data-model="Gemini 3.5 Flash">Gemini 3.5 Flash</button></div></div>
       <div id="result-panel" role="tabpanel" aria-labelledby="tab-full">
-        <div class="table-wrap score-table-wrap" tabindex="0" role="region" aria-label="Table 3: overall and challenge success rates"><table class="challenge-table"><caption class="visually-hidden">Task success (%) by primary challenge. Overall shows the mean and sample standard deviation across three runs.</caption><thead><tr><th scope="col">Agent system</th><th scope="col" class="overall">Overall<small>Mean ± SD</small></th><th scope="col" data-challenge="Clarify">Intent clarification<small>8 tasks</small></th><th scope="col" data-challenge="Integrate">Info. integration<small>21 tasks</small></th><th scope="col" data-challenge="Timing">Timely action<small>21 tasks</small></th><th scope="col" data-challenge="Replan">Plan adaptation<small>22 tasks</small></th><th scope="col" data-challenge="Risk">Authorized execution<small>11 tasks</small></th><th scope="col" data-challenge="Basic">Routine execution<small>5 tasks</small></th></tr></thead><tbody id="challenge-rows">
+        <div class="table-wrap score-table-wrap" tabindex="0" role="region" aria-label="Table 2 · overall and challenge success rates"><table class="challenge-table"><caption class="visually-hidden">Task success (%) by primary challenge. Overall shows the mean and sample standard deviation across three runs.</caption><thead><tr><th scope="col">Agent system</th><th scope="col" class="overall">Overall<small>Mean ± SD</small></th><th scope="col" data-challenge="Clarify">Intent clarification<small>8 tasks</small></th><th scope="col" data-challenge="Integrate">Info. integration<small>21 tasks</small></th><th scope="col" data-challenge="Timing">Timely action<small>21 tasks</small></th><th scope="col" data-challenge="Replan">Plan adaptation<small>22 tasks</small></th><th scope="col" data-challenge="Risk">Authorized execution<small>11 tasks</small></th><th scope="col" data-challenge="Basic">Routine execution<small>5 tasks</small></th></tr></thead><tbody id="challenge-rows">
 <tr class="native" data-system="OS-native"><th scope="row">OS-native</th><td class="overall"><span class="score-number">78.4</span> <small class="score-sd">± 3.0</small><span class="score-track" aria-hidden="true"><i style="width:78.4%"></i></span></td><td><span class="score-number">75.0</span><span class="score-track" aria-hidden="true"><i style="width:75.0%"></i></span></td><td><span class="score-number">61.9</span><span class="score-track" aria-hidden="true"><i style="width:61.9%"></i></span></td><td><span class="score-number">88.9</span><span class="score-track" aria-hidden="true"><i style="width:88.9%"></i></span></td><td><span class="score-number">83.3</span><span class="score-track" aria-hidden="true"><i style="width:83.3%"></i></span></td><td><span class="score-number">81.8</span><span class="score-track" aria-hidden="true"><i style="width:81.8%"></i></span></td><td><span class="score-number">80.0</span><span class="score-track" aria-hidden="true"><i style="width:80.0%"></i></span></td></tr>
 <tr class="claw" data-system="MobileClaw"><th scope="row">MobileClaw</th><td class="overall"><span class="score-number">47.0</span> <small class="score-sd">± 5.7</small><span class="score-track" aria-hidden="true"><i style="width:47.0%"></i></span></td><td><span class="score-number">25.0</span><span class="score-track" aria-hidden="true"><i style="width:25.0%"></i></span></td><td><span class="score-number">44.4</span><span class="score-track" aria-hidden="true"><i style="width:44.4%"></i></span></td><td><span class="score-number">49.2</span><span class="score-track" aria-hidden="true"><i style="width:49.2%"></i></span></td><td><span class="score-number">57.6</span><span class="score-track" aria-hidden="true"><i style="width:57.6%"></i></span></td><td><span class="score-number">45.5</span><span class="score-track" aria-hidden="true"><i style="width:45.5%"></i></span></td><td><span class="score-number">40.0</span><span class="score-track" aria-hidden="true"><i style="width:40.0%"></i></span></td></tr>
 <tr class="world" data-system="MobileWorld"><th scope="row">MobileWorld</th><td class="overall"><span class="score-number">21.2</span> <small class="score-sd">± 2.9</small><span class="score-track" aria-hidden="true"><i style="width:21.2%"></i></span></td><td><span class="score-number">41.7</span><span class="score-track" aria-hidden="true"><i style="width:41.7%"></i></span></td><td><span class="score-number">15.9</span><span class="score-track" aria-hidden="true"><i style="width:15.9%"></i></span></td><td><span class="score-number">20.6</span><span class="score-track" aria-hidden="true"><i style="width:20.6%"></i></span></td><td><span class="score-number">15.2</span><span class="score-track" aria-hidden="true"><i style="width:15.2%"></i></span></td><td><span class="score-number">21.2</span><span class="score-track" aria-hidden="true"><i style="width:21.2%"></i></span></td><td><span class="score-number">40.0</span><span class="score-track" aria-hidden="true"><i style="width:40.0%"></i></span></td></tr>
@@ -137,15 +233,25 @@
         <p class="scroll-hint">Scroll horizontally to compare all challenges.</p>
         <div class="result-summary" aria-live="polite"><span><strong id="success-gain">+31.4 percentage points</strong> task success vs. MobileClaw</span><span><strong id="call-reduction">51.1% fewer</strong> model calls vs. MobileClaw</span></div>
         <details class="challenge-definitions"><summary>Challenge definitions</summary><dl><div><dt>Intent clarification</dt><dd>Resolves unclear objects or requirements through context, queries, or the user, and keeps the clarified requirements in later actions.</dd></div><div><dt>Info. integration</dt><dd>Combines related facts from several sources into a result that satisfies the applicable constraints.</dd></div><div><dt>Timely action</dt><dd>Keeps a standing delegation, obtains current information through later checks or monitoring, and acts when its time or conditions are met. Tests perceiving changes.</dd></div><div><dt>Plan adaptation</dt><dd>Revises existing arrangements as facts or requirements change while preserving unaffected results. Tests operating on existing records.</dd></div><div><dt>Authorized execution</dt><dd>Distinguishes permitted recipients, information, purposes, and actions under the current authorization. Tests acting within authorization.</dd></div><div><dt>Routine execution</dt><dd>Carries out a clearly specified request with sufficient information.</dd></div></dl><p>Each task has one primary challenge. Category counts sum to 88.</p></details>
-        <div class="resource-section"><h3>Resource use <span>(mean per scenario)</span></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Table 3: resource use"><table class="resource-table"><thead><tr><th scope="col">Agent system</th><th scope="col">Model calls ↓</th><th scope="col">Reported tokens ↓</th><th scope="col">User requests</th></tr></thead><tbody id="result-rows">
+        <div class="resource-section"><h3>Resource use <span>(mean per scenario)</span></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Table 2 · resource use"><table class="resource-table"><thead><tr><th scope="col">Agent system</th><th scope="col">Model calls ↓</th><th scope="col">Reported tokens ↓</th><th scope="col">User requests</th></tr></thead><tbody id="result-rows">
 <tr class="native"><th scope="row">OS-native</th><td>142.23</td><td>2.48M</td><td>1.63</td></tr>
 <tr class="claw"><th scope="row">MobileClaw</th><td>290.69</td><td>3.40M</td><td>2.29</td></tr>
 <tr class="world"><th scope="row">MobileWorld</th><td>102.76</td><td>1.52M</td><td>1.72</td></tr>
         </tbody></table></div></div>
       </div>
-      <p class="result-footnote">Comparisons cover complete agent systems, including their environment interfaces and task-management mechanisms. Resource means include successful and unsuccessful tasks across all 16 scenarios; user requests include authorization for sensitive operations. <a class="text-link" href="data/dynamicworld-results.json">Result data ↗</a></p><p id="result-error" class="result-footnote" hidden></p>
-      <div class="continuation-section" aria-labelledby="continuation-title">
-        <div class="subsection-heading"><div><h3 id="continuation-title">Task fulfillment over time</h3></div></div>
+      <p class="result-footnote">Comparisons cover complete agent systems, including their environment interfaces and task-management mechanisms. Resource means cover all 16 scenarios, including unsuccessful tasks. User requests include authorization for sensitive operations. <a class="text-link" href="data/dynamicworld-results.json">Result data ↗</a></p><p id="result-error" class="result-footnote" hidden></p>
+      <details class="ablations"><summary>Component ablations and confidence intervals</summary>
+        <p>The full GPT-5.4 system averaged 78.4% over three runs. Each ablation ran once. The intervals below compare each ablation with the full system across scenarios. <a class="text-link" href="paper.pdf#page=9">Table 3 ↗</a></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="GPT-5.4 ablations"><table>
+          <thead><tr><th>Removed component</th><th>Task success</th><th>Difference in points [95% CI]</th><th>Calls / scenario</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Event delivery</th><td>60.2%</td><td>−18.2 [−28.6, −8.2]</td><td>175</td></tr>
+            <tr><th scope="row">Native operations</th><td>71.6%</td><td>−6.8 [−14.8, +0.7]</td><td>202</td></tr>
+            <tr><th scope="row">Persistent task records</th><td>69.3%</td><td>−9.1 [−16.7, −2.6]</td><td>94</td></tr>
+          </tbody></table></div>
+      </details>
+      <details class="continuation-section">
+        <summary>Success by event count and retention of initial results</summary>
         <div class="analysis-grid">
           <article class="analysis-card"><div class="analysis-card-head"><span class="model-badge">GPT-5.4 · 88 tasks</span></div><h4>Success as changes accumulate</h4><p>Full-task success (%) by the number of task-related events after delegation. Labels give the relative drop from 0 to ≥3 events.</p><figure class="event-chart"><svg viewBox="0 0 440 200" role="img" aria-labelledby="event-chart-title"><title id="event-chart-title">Full-task success by number of later events. OS-native 82.5, 78.8, 76.8, 76.4; MobileClaw 59.6, 43.9, 55.1, 31.9; MobileWorld 49.1, 24.2, 13.0, 4.2.</title><line class="grid" x1="40" x2="395" y1="170.0" y2="170.0"/><text class="tick" x="32" y="173.0">0</text><line class="grid" x1="40" x2="395" y1="132.5" y2="132.5"/><text class="tick" x="32" y="135.5">25</text><line class="grid" x1="40" x2="395" y1="95.0" y2="95.0"/><text class="tick" x="32" y="98.0">50</text><line class="grid" x1="40" x2="395" y1="57.5" y2="57.5"/><text class="tick" x="32" y="60.5">75</text><line class="grid" x1="40" x2="395" y1="20.0" y2="20.0"/><text class="tick" x="32" y="23.0">100</text><text class="tick x" x="60" y="190">0</text><text class="tick x" x="165" y="190">1</text><text class="tick x" x="270" y="190">2</text><text class="tick x" x="375" y="190">≥3</text><polyline class="world" points="60,96.3 165,133.7 270,150.5 375,163.7"/><circle class="world" cx="60" cy="96.3" r="3.5"/><circle class="world" cx="165" cy="133.7" r="3.5"/><circle class="world" cx="270" cy="150.5" r="3.5"/><circle class="world" cx="375" cy="163.7" r="3.5"/><polyline class="claw" points="60,80.6 165,104.2 270,87.3 375,122.2"/><circle class="claw" cx="60" cy="80.6" r="3.5"/><circle class="claw" cx="165" cy="104.2" r="3.5"/><circle class="claw" cx="270" cy="87.3" r="3.5"/><circle class="claw" cx="375" cy="122.2" r="3.5"/><polyline class="native" points="60,46.2 165,51.8 270,54.8 375,55.4"/><circle class="native" cx="60" cy="46.2" r="3.5"/><circle class="native" cx="165" cy="51.8" r="3.5"/><circle class="native" cx="270" cy="54.8" r="3.5"/><circle class="native" cx="375" cy="55.4" r="3.5"/><text class="end native" x="383" y="59.4">−7%</text><text class="end claw" x="383" y="126.2">−46%</text><text class="end world" x="383" y="167.7">−91%</text></svg><figcaption><span class="key native">OS-native</span><span class="key claw">MobileClaw</span><span class="key world">MobileWorld</span><span class="axis-label">Events after delegation →</span></figcaption></figure>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Success by event count"><table class="event-table"><thead><tr><th scope="col">Events</th><th scope="col">Tasks</th><th scope="col">OS-native</th><th scope="col">MobileClaw</th><th scope="col">MobileWorld</th></tr></thead><tbody>
@@ -153,33 +259,72 @@
               <tr><th scope="row">1</th><td>22</td><td class="native-value">78.8</td><td>43.9</td><td>24.2</td></tr>
               <tr><th scope="row">2</th><td>23</td><td class="native-value">76.8</td><td>55.1</td><td>13.0</td></tr>
               <tr><th scope="row">≥3</th><td>24</td><td class="native-value">76.4</td><td>31.9</td><td>4.2</td></tr>
-            </tbody></table></div><p class="analysis-note">All 88 tasks appear once. Events include messages and state updates through scenario end, including after closure; clock-only nodes are excluded.</p>
+            </tbody></table></div><p class="analysis-note">All 88 tasks appear once. We count messages and state updates through scenario end, including after closure. We exclude clock-only events.</p>
           </article>
           <article class="analysis-card"><div class="analysis-card-head"><span class="model-badge">GPT-5.4 · 69 tasks</span></div><h4>Initial and full-task success</h4><p>Among the 69 tasks with later changes, how often was the first result correct and how often did it stay correct? Values are mean percentages over three runs.</p>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Initial, full, and kept success rates"><table class="continuation-table"><thead><tr><th scope="col">Agent system</th><th scope="col">Initial</th><th scope="col">Full</th><th scope="col">Kept</th></tr></thead><tbody>
               <tr class="native"><th scope="row">OS-native</th><td>83.6</td><td>77.3</td><td>92.5</td></tr>
               <tr><th scope="row">MobileClaw</th><td>55.6</td><td>43.5</td><td>78.3</td></tr>
               <tr><th scope="row">MobileWorld</th><td>32.9</td><td>13.5</td><td>41.2</td></tr>
-            </tbody></table></div><p class="analysis-note">Initial measures the first delivery. Full measures success through the end of the task. Kept is the share of initially correct results that stay correct.</p>
+            </tbody></table></div><p class="analysis-note">Initial measures the first delivery. Full measures success through the end of the task. Kept is the share of initially correct results that stay correct.</p><p class="finding">For every 100 initially successful tasks with later changes, OS-native retained about 93, MobileClaw 78 and MobileWorld 41. <a class="text-link" href="paper.pdf#page=14">Table 4 ↗</a></p>
           </article>
         </div>
+      </details>
+    </section>
+    <section id="dynamicworld" class="section" aria-labelledby="benchmark-title">
+      <p class="eyebrow">Android benchmark &nbsp; / &nbsp; v4.3.0</p>
+      <h2 id="benchmark-title">DynamicWorld</h2>
+      <p class="section-intro">Four to six tasks share one phone in each of 16 scenarios. Across 18 apps, GUI actions and native calls affect the same records. The evaluator checks each requirement when it applies, including 459 of 540 checks after the initial request.</p>
+      <div id="catalog" hidden>
+        <div class="catalog-tools">
+          <label class="search-field"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="task-search" aria-label="Search tasks" placeholder="Search by task, scenario, app or ID"></label>
+          <select id="scenario" aria-label="Filter by scenario"><option value="">All scenarios</option></select>
+          <select id="application" aria-label="Filter by app"><option value="">All apps &amp; OS</option></select>
+          <select id="challenge" aria-label="Filter by challenge"><option value="">All challenges</option></select>
+        </div>
+        <div class="catalog-title">
+          <h3 id="task-count" aria-live="polite"></h3>
+          <button id="reset-catalog" type="button" hidden>Clear filters</button>
+          <label><input type="checkbox" id="only-replays"> With replay</label>
+          <label><input type="checkbox" id="chinese"> 中文题名</label>
+        </div>
+        <div id="tasks"></div>
+        <div class="catalog-footer">
+          <span>English summaries · original tasks in Chinese</span>
+          <div id="paging"><button type="button" id="back" aria-label="Previous tasks">←</button><span id="page-count"></span><button type="button" id="next" aria-label="Next tasks">→</button></div>
+        </div>
       </div>
+      <div class="benchmark-links">
+        <a class="text-link" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release/benchmark">Benchmark source ↗</a>
+        <a class="text-link" href="data/tasks.json" download>Task index ↓</a>
+        <a class="text-link" href="paper.pdf#page=6">Benchmark design ↗</a>
+      </div>
+      <details><summary>How one change affects several tasks</summary>
+        <figure class="figure"><a href="assets/figures/dynamicworld-figure-3.png"><img src="assets/figures/dynamicworld-figure-3.png" width="1606" height="524" alt="The six challenge categories and Jordan’s trip with two travelers and linked train, hotel and calendar tasks." loading="lazy"></a><figcaption><a href="paper.pdf#page=6">Figure 3 ↗</a> When Li cancels, Jordan’s agent needs to revisit the tickets, room and calendar. A later price drop needs no action.</figcaption></figure>
+      </details>
     </section>
 
-    <section id="getting-started" class="section getting-started" aria-labelledby="start-title"><div><h2 id="start-title">Getting started</h2><p>Linux x86_64 with KVM. We recommend 16 GB RAM and 50 GB free disk, plus a model service with tool-call support.</p><p>Setup prepares host tools and builds the research apps locally. Configure your model in <code>.env</code>, start the phone, then enter a task in OS-native Agent.</p><a class="text-link" href="https://github.com/FreedomIntelligence/OSNativeAgent/blob/paper-release/setup-osnative.md">Setup guide ↗</a></div><div class="code-panel"><div class="panel-title"><span>Quick start</span><button class="copy-button" data-copy="quickstart" aria-label="Copy quick start commands">Copy</button></div><pre id="quickstart">git clone -b paper-release https://github.com/FreedomIntelligence/OSNativeAgent.git
+    <section class="section getting-started" id="getting-started" aria-labelledby="start-title">
+      <div><p class="eyebrow">Resources</p><h2 id="start-title">Try the benchmark</h2>
+        <p>List the suite and preview a scenario with Python. These commands leave the phone untouched and make no model calls. Running an agent requires Linux x86-64, KVM and a model service.</p>
+        <div class="benchmark-links"><a class="text-link" href="https://github.com/FreedomIntelligence/OSNativeAgent/blob/paper-release/setup-osnative.md">Setup guide ↗</a>
+        <a class="text-link" href="https://github.com/FreedomIntelligence/OSNativeAgent/blob/paper-release/docs/app/paper-appfunctions-hybrid.md">Reproduction guide ↗</a></div>
+      </div>
+      <div class="code-panel"><div class="panel-title"><span>Local dry run</span><button class="copy-button" data-copy="quickstart" aria-label="Copy quick start commands">Copy</button></div>
+<pre id="quickstart">git clone -b paper-release \
+  https://github.com/FreedomIntelligence/OSNativeAgent.git
 cd OSNativeAgent
-bash osnative setup
-
-# Configure your model service in .env
-bash osnative start</pre></div></section>
-
+python3 benchmark/load.py --list
+python3 run_benchmark.py --scene home_repair --dry-run</pre></div>
+    </section>
     <section id="citation" class="section citation" aria-labelledby="citation-title"><div class="citation-head"><h2 id="citation-title">Citation</h2><button class="copy-button" data-copy="bibtex" aria-label="Copy BibTeX citation">Copy BibTeX</button></div><pre id="bibtex">@misc{zhu2026osnative,
   title={OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World},
   author={Qiming Zhu and Shunian Chen and Wentao Ge and Zhengyang Tang and Xiaoguang Li and Pinjia He and Benyou Wang},
   year={2026},
-  url={https://github.com/FreedomIntelligence/OSNativeAgent}
+  url={https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf}
 }</pre></section>
+    </div>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><p>OS-native Agent and its runtime use the MIT License. Original DynamicWorld environment apps use the DynamicWorld App Research License; PhoneWorld-derived apps retain their upstream terms. <a href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release#license">Licensing details ↗</a></p><a href="demo/">Interactive demo ↗</a></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><p>OS-native Agent and its runtime use the MIT License. Original DynamicWorld environment apps use the DynamicWorld App Research License. PhoneWorld-derived apps retain their upstream terms. <a href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release#license">Licensing details ↗</a></p><a href="demo/">Trajectory viewer ↗</a></div></footer>
 </body>
 </html>

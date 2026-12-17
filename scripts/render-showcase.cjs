@@ -16,10 +16,11 @@ const root = path.join(__dirname, '..');
     await page.goto(base, { waitUntil: 'networkidle' });
     await page.locator('#story-showcase[data-ready=true]').waitFor();
     await page.evaluate(() => document.fonts.ready);
-    await page.addStyleTag({ content: '.site-header{position:static}.story-visual{min-height:610px}.story-controls{display:none}' });
+    await page.addStyleTag({ content: '.site-header{position:static}.story-visual{height:610px;align-self:center}.story-controls,.story-link{display:none}' });
     const examples = [];
     for (const story of data.stories) {
       await page.getByRole('tab', { name: story.title, exact: true }).click();
+      await page.locator('.reveal').click();
       await page.waitForFunction(() => [...document.querySelectorAll('.story-visual img')].every(img => img.complete && img.naturalWidth > 0));
       const selected = story.moments[story.default];
       assert.equal(await page.locator('#story-showcase').getAttribute('data-scene'), story.id);
