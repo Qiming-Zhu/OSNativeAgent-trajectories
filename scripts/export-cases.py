@@ -7,6 +7,8 @@ are separate context, and saved adopted verdicts are separate evaluation data.
 from __future__ import annotations
 
 import argparse
+import base64
+from bisect import bisect_left
 import os
 from collections import Counter
 from datetime import datetime, timezone
@@ -126,16 +128,113 @@ class Images:
             return None
         if digest(source) != expected:
             raise ValueError(f"Image hash mismatch: {source}")
+        return self.publish(source.read_bytes(), expected)
+
+    def publish(self, content, expected):
+        if hashlib.sha256(content).hexdigest() != expected:
+            raise ValueError('Screenshot does not match the recorded attachment')
         if expected not in self.manifest:
-            # Byte-identical PNGs: no generated or reconstructed phone screens.
-            if source.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
-                raise ValueError(f"Expected PNG: {source}")
-            target = self.output / "assets" / f"{expected}.png"
+            if content.startswith(b'\x89PNG\r\n\x1a\n'):
+                extension = 'png'
+            elif content.startswith(b'\xff\xd8\xff'):
+                extension = 'jpg'
+            else:
+                raise ValueError('Expected a captured PNG or JPEG')
+            target = self.output / 'assets' / f'{expected}.{extension}'
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-            self.manifest[expected] = {"path": f"assets/{expected}.png", "sha256": expected,
-                                       "bytes": source.stat().st_size}
+            target.write_bytes(content)
+            self.manifest[expected] = dict(path=target.relative_to(self.output).as_posix(),
+                                           sha256=expected, bytes=len(content))
         return self.manifest[expected]["path"]
+
+
+def viewer_data(path):
+    prefix, content = path.read_text().strip().split('=', 1)
+    if not prefix.startswith('window.TRACE_DATA[') or path.stem != json.loads(prefix[18:-1]):
+        raise ValueError(f'Invalid archived viewer data: {path}')
+    return json.loads(content.removesuffix(';'))
+
+
+def archived_native_steps(archive, report, report_path, scenario, images):
+    index = viewer_data(archive / 'manifest.js')
+    run = next(r for r in index['runs'] if r['scene'] == report_path.parent.name)
+    if (Path(run['source']).resolve() not in report_path.parents
+            or run['model'].lower() != report['agent']['model']['model'].lower()):
+        raise ValueError('Archived trace does not match the capture report')
+    snapshots = report['evidence']['evaluator_only_stage_snapshots']
+    stage_ids = [n['id'] for n in scenario['timeline'] if n['id'] in snapshots]
+    boundaries = [snapshots[k]['evaluator']['observed_at_ms'] for k in stage_ids]
+    if not boundaries or boundaries != sorted(boundaries):
+        raise ValueError('Invalid recorded stage clock')
+
+    steps, pending_images = [], []
+    for session in run['sessions']:
+        path = archive / (session['key'] + '.js')
+        file = path.relative_to(ROOT).as_posix()
+        groups = {}
+        for position, row in enumerate(viewer_data(path)):
+            time = row['time']
+            observed_ms = datetime.fromisoformat(time).timestamp() * 1000
+            stage = stage_ids[min(bisect_left(boundaries, observed_ms), len(stage_ids) - 1)]
+            role, content = row['role'], row['content']
+            ref = dict(file=file, pointer=f'/{position}', seq=row['seq'])
+            common = dict(stage=stage, capture_stage=stage, time=time, clock='device', session=session['id'])
+            if role == 'user':
+                if row['origin'] == 'android_query' and isinstance(content, list):
+                    content = [part for part in content if not part.get('text', '').startswith(
+                        'Android recorded this user message at device time ')]
+                message = text_content(content)
+                title = '用户委托' if row['origin'] == 'android_query' else '收到系统事件'
+                if message:
+                    steps.append(dict(common, kind='input', title=title, message=message,
+                                      details=dict(session_id=session['id']),
+                                      original_step=f"event {row['seq']}", source=[ref]))
+                continue
+            if role not in {'assistant', 'tool_call', 'tool_result'} or row['step'] is None:
+                continue
+            key = (row['turn'], row['step'])
+            group = groups.setdefault(key, dict(common, kind='native', message='',
+                original_step=f'turn {key[0]} / step {key[1]}', actions=[], results=[], source=[]))
+            group['source'].append(ref)
+            if role == 'tool_call':
+                group['actions'].append(dict(name=row['name'], arguments=parse_args(content), call_id=row['call_id']))
+            elif role == 'tool_result':
+                for part in content:
+                    if part.get('type') != 'tool-result':
+                        continue
+                    group['results'].append(dict(call_id=part['toolCallId'], text=text_content(part['content'])))
+                    for image in part['content']:
+                        if image.get('type') == 'image':
+                            expected = image['attachment']['attachmentId'].removeprefix('sha256:')
+                            pending_images.append((group, expected, ref))
+            else:
+                group['message'] += text_content(content)
+        for group in groups.values():
+            group['title'] = ' · '.join(a['name'] for a in group['actions']) or '回复用户'
+        steps.extend(groups.values())
+
+    # Runtime results identify their attachments by hash. The exact bytes are
+    # carried in the raw requests that consumed those observations.
+    remaining = {expected for _, expected, _ in pending_images}
+    recovered = {}
+    for call in run['calls']:
+        if not remaining:
+            break
+        path = archive / (call['key'] + '.js')
+        for encoded in re.findall(r'data:image/(?:jpeg|png);base64,([A-Za-z0-9+/=]{40,})', path.read_text()):
+            blob = base64.b64decode(encoded, validate=True)
+            sha = hashlib.sha256(blob).hexdigest()
+            if sha in remaining:
+                recovered[sha] = (images.publish(blob, sha), path.relative_to(ROOT).as_posix())
+                remaining.remove(sha)
+    if remaining:
+        raise ValueError(f'{len(remaining)} original native screenshots are missing')
+    for group, sha, ref in pending_images:
+        file, request = recovered[sha]
+        group.update(image=file, image_sha256=sha, image_capture_kind='archived_tool_screenshot',
+                     image_role='原运行 · 工具返回截图', image_observation_source=dict(ref, request=request))
+
+    return sorted(steps, key=lambda step: step['time'])
 
 
 def native_steps(report, scenario, report_ref):
@@ -304,6 +403,18 @@ def verify_scores(rows, report_path):
              "sha256": r["adopted_source_sha256"]} for r in rows]
 
 
+def archived_scores(path, report_path):
+    summary = read(path)
+    identity = summary['verification_identity']
+    if (summary['status'] != 'complete' or identity['report_sha256'] != digest(report_path)
+            or identity['scenario_sha256'] != digest(report_path.with_name('scenario.json'))):
+        raise ValueError(f'Archived scores do not match the complete capture: {path}')
+    source = path.relative_to(ROOT).as_posix()
+    sha = digest(path)
+    return [dict(task_id=row['task_id'], score=row['score'], source=source, sha256=sha)
+            for row in summary['tasks']]
+
+
 def attach_replay(lane, manifest_path, images):
     replay = read(manifest_path)
     prefix = replay.get('protocol') == 'showcase.action-prefix.v1'
@@ -452,7 +563,7 @@ def annotate_tasks(lanes, scenario):
             for t in scenario['tasks']]
 
 
-def build_case(case, index, images):
+def build_case(case, index, images, native_archive=None):
     reports = {key: read(ROOT / case[f"{key}_report"]) for key in ("native", "claw")}
     folders = {key: (ROOT / case[f"{key}_report"]).parent for key in reports}
     scenarios = {key: read(folders[key] / "scenario.json") for key in reports}
@@ -472,14 +583,20 @@ def build_case(case, index, images):
     lanes = {}
     for key, config in (("native", "osnative_gpt54"), ("claw", "mobileclaw_gpt54")):
         report, report_ref = reports[key], case[f"{key}_report"]
-        scores = verify_scores([r for r in index if r["scene"] == case["id"] and r["key"] == config], ROOT / report_ref)
+        report_path = ROOT / report_ref
+        if case.get(f'{key}_score'):
+            scores = archived_scores(ROOT / case[f'{key}_score'], report_path)
+        else:
+            scores = verify_scores([r for r in index if r['scene'] == case['id'] and r['key'] == config], report_path)
         if {s["task_id"] for s in scores} != {t["task_id"] for t in scenario["tasks"]}:
             raise ValueError(f"Adopted tasks do not match scenario: {case['id']}")
         for score in scores:
             task = next(t for t in scenario["tasks"] if t["task_id"] == score["task_id"])
             node = next(n for n in scenario["timeline"] if n["id"] == task["establishment_node"])
             score.update(stage=node["id"], request=node.get("message", ""))
-        if key == "native":
+        if key == 'native' and native_archive:
+            steps = archived_native_steps(native_archive, report, report_path, scenario, images)
+        elif key == 'native':
             steps = native_steps(report, scenario, report_ref)
         else:
             trace_ref = str(subject.relative_to(ROOT) / "trajectory.jsonl")
@@ -505,6 +622,8 @@ def build_case(case, index, images):
         if key == "claw":
             lanes[key]["trace_sha256"] = digest(subject / "trajectory.jsonl")
             lanes[key]["replay_note"] = "手机画面来自原运行的真实观察：GUI 步骤对应紧随动作后的截图；非界面步骤沿用最近观察，首个手机动作前显示初始观察。没有重新生成模型决策。"
+        elif native_archive:
+            lanes[key]['replay_note'] = '截图来自原运行的工具返回。图片字节经请求存档与附件哈希核对。'
     for key in ("native", "claw"):
         if case.get(f"{key}_replay"):
             attach_replay(lanes[key], ROOT / case[f"{key}_replay"], images)
@@ -518,7 +637,7 @@ def build_case(case, index, images):
     tasks = annotate_tasks(lanes, scenario)
     stages = [{**node, "label": case.get("stage_titles", {}).get(node["id"], node["id"].replace("_", " ")),
                "context": node.get("message") or case.get("stage_contexts", {}).get(node["id"]) or json.dumps(node.get("inject", []), ensure_ascii=False, indent=2)} for node in nodes["native"]]
-    return clean({**{k: v for k, v in case.items() if not k.endswith("_report")},
+    return clean({**{k: v for k, v in case.items() if not k.endswith(('_report', '_score'))},
         "stages": stages, "lanes": lanes, "tasks": tasks,
         "notes": ["按保存的采集阶段对齐；通知和定时激活归入其前面的场景事件。阶段归属不代表因果关系。",
                   "Step 是展示序号：OS-native 按模型步骤聚合工具调用；MobileClaw 分列规划和 GUI 动作。不能直接用展示步数比较效率。",
@@ -538,12 +657,13 @@ def main():
         parser.error(f'Output must be empty: {output}')
     output.mkdir(parents=True, exist_ok=True)
     selection = read(args.selection)
-    index_path = ROOT / selection['adopted_index']
-    index = read(index_path)['rows']
+    index_path = ROOT / selection['adopted_index'] if 'adopted_index' in selection else None
+    index = read(index_path)['rows'] if index_path else []
+    archive = ROOT / selection['native_archive'] if 'native_archive' in selection else None
     images = Images(output)
     catalog = []
     for case in selection['cases']:
-        data = build_case(case, index, images)
+        data = build_case(case, index, images, archive)
         if any(lane['model'] != 'gpt-5.4' for lane in data['lanes'].values()):
             raise ValueError('Showcase selection requires GPT-5.4 in both lanes')
         for task in data['tasks']:
@@ -555,10 +675,14 @@ def main():
         print(case['id'], {k: len(v['steps']) for k, v in data['lanes'].items()}, flush=True)
     (output / 'data/catalog.json').write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
     manifest = dict(protocol='trajectory_showcase.export.v2', selection_sha256=digest(args.selection),
-        adopted_index_sha256=digest(index_path), source_mutations=0, model_calls=0,
+        source_mutations=0, model_calls=0,
         exporter_sha256=digest(Path(__file__)), image_policy='byte-identical captured images',
         images=list(images.manifest.values()), missing_images=images.missing,
         files=[dict(path=str(p.relative_to(output)), sha256=digest(p)) for p in sorted((output/'data').glob('*.json'))])
+    if index_path:
+        manifest['adopted_index_sha256'] = digest(index_path)
+    if archive:
+        manifest['native_archive_manifest_sha256'] = digest(archive / 'manifest.js')
     (output/'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
     print(f'Exported {len(catalog)} cases / {len(images.manifest)} images; missing: {len(images.missing)}')
     if images.missing:

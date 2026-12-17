@@ -47,7 +47,8 @@ const localOnly = route => new URL(route.request().url()).origin === new URL(bas
     const staticPage = await context.newPage();
     await staticPage.goto(base, {waitUntil:'networkidle'});
     assert(await staticPage.locator('noscript .story-fallback').isVisible());
-    assert.equal(await staticPage.locator('.story-evidence h4').textContent(), 'Refund confirmed for SM48302');
+    const [lead] = (await (await staticPage.request.get(base + '/data/stories.json')).json()).stories;
+    assert.equal(await staticPage.locator('.story-current img').getAttribute('src'), lead.moments[lead.default].image);
     assert.equal(await staticPage.locator('.story-controls').isVisible(), false);
     assert.equal(await staticPage.locator('.model-tabs').isVisible(), false);
     assert.equal(await staticPage.locator('#challenge-rows .overall .score-number').first().textContent(), '78.4');

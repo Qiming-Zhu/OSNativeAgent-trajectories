@@ -1,80 +1,75 @@
 {
-  "home_repair": [
+  "evening_errands": [
     {
-      "title": "确认维修对象",
-      "native": 6,
-      "claw": 9
+      "title": "Verify the refund",
+      "native": 92,
+      "claw": 175
     },
     {
-      "title": "恢复原亮度",
-      "native": 105,
-      "claw": 236
+      "title": "Check the original order",
+      "native": 96,
+      "claw": 175
     },
     {
-      "title": "GUI：开启临时权限",
-      "native": 65,
-      "claw": 130
+      "title": "Open the payment request",
+      "native": 106,
+      "claw": 175
     },
     {
-      "title": "GUI：收回权限",
-      "native": 138,
-      "claw": 322
+      "title": "Verify the replacement",
+      "native": 109,
+      "claw": 175
     }
   ],
   "airport_coordination": [
     {
-      "title": "首次日历读回",
-      "native": 7,
-      "claw": 10
+      "title": "Confirm the cancellation",
+      "native": 62,
+      "claw": 261
     },
     {
-      "title": "延误后更新",
-      "native": 30,
-      "claw": null
-    },
-    {
-      "title": "航站楼变更",
+      "title": "Open the disruption notice",
       "native": 64,
-      "claw": null
+      "claw": 261
+    },
+    {
+      "title": "Report the decision",
+      "native": 70,
+      "claw": 261
     }
   ],
-  "evening_errands": [
+  "home_repair": [
     {
-      "title": "GUI：修改配送地址",
-      "native": 19,
-      "claw": 36
+      "title": "Open SmartHome",
+      "native": 53,
+      "claw": 90
     },
     {
-      "title": "GUI：保存新地址",
-      "native": 21,
-      "claw": 37
+      "title": "Return after the QQ message",
+      "native": 111,
+      "claw": 351
     },
     {
-      "title": "备餐后再次检查",
-      "native": 24,
-      "claw": 63
-    },
-    {
-      "title": "退款到账后的补买",
-      "native": 92,
-      "claw": 180
+      "title": "Remove only the lamp access",
+      "native": 112,
+      "claw": 351
     }
   ],
   "cross_district_course": [
     {
-      "title": "GUI：确认课程",
-      "native": 42,
-      "claw": null
+      "title": "Open QQ after both confirm",
+      "native": 50,
+      "claw": 93
     },
     {
-      "title": "原生接口：取消日历",
-      "native": 52,
-      "claw": 175
+      "title": "Cancel only the class event",
+      "native": 65,
+      "claw": 185
     },
     {
-      "title": "GUI：通知同伴取消",
-      "native": 56,
-      "claw": 183
+      "title": "Return to the same QQ chat",
+      "native": 68,
+      "claw": 185
     }
   ]
 }

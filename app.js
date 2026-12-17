@@ -229,7 +229,7 @@ function renderVisual(key, step) {
     visual.dataset.captureKind = lastImage.image_capture_kind || "archived";
     visual.dataset.retained = String(retained);
     visual.dataset.preview = String(openingPreview);
-    const captureNames = {continuous_action_replay: '保存动作回放采集', archived_after_action: '原运行 · 动作后截图', archived_observation: '原运行 · 最近观察', verified_prefix_replay: '保存动作回放补采', verified_action_replay: '保存动作回放采集'};
+    const captureNames = {continuous_action_replay: '保存动作回放采集', archived_after_action: '原运行 · 动作后截图', archived_observation: '原运行 · 最近观察', archived_tool_screenshot: '原运行 · 工具返回截图', verified_prefix_replay: '保存动作回放补采', verified_action_replay: '保存动作回放采集'};
     const origin = lastImage.image_capture_kind === 'archived_observation' ? `观察记录 ${lastImage.image_observation_source.seq}` : `Step ${lastImage.index}`;
     const caption = openingPreview ? `原运行首张截图 · Step ${lastImage.index} 读取` :
       lastImage === step && capturedByStep(lastImage) ? `原运行 · 本步读取的截图 · Step ${lastImage.index}` :

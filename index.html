@@ -17,7 +17,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23246b5e'/%3E%3Crect x='12.5' y='7.5' width='15' height='25' rx='3.5' fill='none' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='20' cy='19' r='3.6' fill='white'/%3E%3Cpath d='M17.5 28h5' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="home.css?v=19d55182c11a">
   <script src="home.js?v=b8b2509f3e59" defer></script>
-  <script src="stories.js?v=45c8eb9fc5d4" defer></script>
+  <script src="stories.js?v=1c9360924808" defer></script>
   <noscript><style>.model-tabs,.copy-button{display:none}</style></noscript>
 </head>
 <body>
@@ -74,7 +74,7 @@
     </section>
 
     <section id="demo" class="section demo-section" aria-labelledby="demo-title">
-      <div class="section-heading"><h2 id="demo-title">What happens after you delegate?</h2><p>Follow four recorded GPT-5.4 scenarios from the original request through later changes. Every moment links to the saved comparison with MobileClaw.</p></div>
+      <div class="section-heading"><h2 id="demo-title">What happens after you delegate?</h2><p>Follow four GPT-5.4 scenarios from the November paper runs from the original request through later changes. Every moment links to the saved comparison with MobileClaw.</p></div>
       <div id="story-showcase" class="story-showcase">
         <div class="story-tabs" role="tablist" aria-label="Choose a recorded scenario" hidden><button id="story-tab-evening_errands" role="tab" aria-selected="true" aria-controls="story-panel">Refund and replacement</button></div>
         <div id="story-panel" class="story-panel" role="tabpanel" aria-labelledby="story-tab-evening_errands">
@@ -82,19 +82,19 @@
             <p class="story-apps">Shopping · Payments</p><h3 class="story-heading">Wait for the right refund</h3>
             <p class="story-task">T072 · OS-native 1/1 · MobileClaw 0/1</p><blockquote class="story-request">If the shop cancels my travel adapter, wait for that refund before buying the EU adapter. Use my saved home address and default card. Spend at most $45 including shipping. Another order for the same amount is also awaiting a refund.</blockquote>
             <div class="story-moments" aria-label="Selected moments"></div>
-            <a class="story-open text-link" href="demo/#scene=evening_errands&amp;stage=other_refund&amp;filter=all&amp;n=1&amp;c=4">Compare the full trajectories ↗</a>
+            <a class="story-open text-link" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2">Compare the full trajectories ↗</a>
             <a class="story-all" href="demo/#scene=evening_errands">All 5 tasks and outcomes ↗</a>
           </div>
           <div class="story-visual">
-            <div class="story-visual-head"><strong>OS-native <span>GPT-5.4</span></strong><span class="story-mode">System event</span></div>
-            <div class="story-evidence has-record"><div class="story-record"><p class="record-origin">Android notification</p><h4>Refund confirmed for SM48302</h4><dl><div><dt>Order</dt><dd>SM48302</dd></div><div><dt>Matches the delegated order</dt><dd>No</dd></div></dl><p class="record-reference">Event ID: evt_f1f744d761653e1832046950e18211a2</p></div></div>
-            <div class="story-observation"><span class="story-step">Recorded step 50</span><p class="story-caption">The first refund is for order SM48302. The agent leaves the replacement purchase pending.</p></div>
-            <div class="story-controls" hidden><span class="story-progress">1 / 4 selected moments</span><div><button class="story-prev" type="button" aria-label="Previous recorded moment">←</button><button class="story-next" type="button" aria-label="Next recorded moment">→</button></div></div>
+            <div class="story-visual-head"><strong>OS-native <span>GPT-5.4</span></strong><span class="story-mode">GUI action</span></div>
+            <div class="story-evidence"><figure class="story-current"><a class="story-phone" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2"><img src="assets/5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae.jpg" alt="Shopping order history showing the replacement adapter marked paid." width="1080" height="2400" loading="lazy"></a><figcaption>Selected step 109</figcaption></figure></div>
+            <div class="story-observation"><span class="story-step">Recorded step 109</span><p class="story-caption">The shopping app shows one $24.99 EU adapter marked paid. It preserves both refunded orders.</p></div>
+            <div class="story-controls" hidden><span class="story-progress">4 / 4 selected moments</span><div><button class="story-prev" type="button" aria-label="Previous recorded moment">←</button><button class="story-next" type="button" aria-label="Next recorded moment">→</button></div></div>
           </div>
         </div>
-        <p class="story-capture">Notification from the recorded run.</p>
-        <p class="story-fallback" hidden><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Airport coordination</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p>
-        <noscript><p class="story-fallback"><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Airport coordination</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p></noscript>
+        <p class="story-capture">Phone screenshot from the original run.</p>
+        <p class="story-fallback" hidden><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p>
+        <noscript><p class="story-fallback"><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p></noscript>
       </div>
       <p class="showcase-note">Scores beside each request cover the featured tasks in these archived runs. The viewer includes all 21 task outcomes. User requests are translated and condensed.</p>
     </section>

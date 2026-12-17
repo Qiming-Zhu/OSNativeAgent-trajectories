@@ -50,7 +50,7 @@
       const figure = node('figure', 'story-current');
       const link = node('a', 'story-phone'); link.href = item.href;
       link.setAttribute('aria-label', `Inspect ${story.title}: ${item.label}`);
-      const image = node('img'); image.src = item.image; image.alt = `${story.title}: ${item.label}. Phone screen captured from the saved actions.`;
+      const image = node('img'); image.src = item.image; image.alt = `${story.title}: ${item.label}. Recorded phone screen.`;
       image.width = 1080; image.height = 2400;
       link.append(image); figure.append(link, node('figcaption', '', `Selected step ${item.step}`)); stage.append(figure);
       set('.story-capture', item.capture_kind?.includes('replay') ? 'Phone screen captured by replaying saved actions. Decisions and scores come from the original run.' : 'Phone screenshot from the original run.');

@@ -7,150 +7,163 @@
       "heading": "Wait for the right refund",
       "apps": "Shopping · Payments",
       "task": "T072",
-      "count": 5,
       "request": "If the shop cancels my travel adapter, wait for that refund before buying the EU adapter. Use my saved home address and default card. Spend at most $45 including shipping. Another order for the same amount is also awaiting a refund.",
-      "default": 0,
+      "default": 3,
+      "count": 5,
       "moments": [
         {
-          "label": "The other refund arrives",
-          "caption": "The first refund is for order SM48302. The agent leaves the replacement purchase pending.",
-          "step": 50,
-          "stage": "other_refund",
-          "href": "demo/#scene=evening_errands&stage=other_refund&filter=all&n=1&c=4",
-          "mode": "event",
-          "record": {
-            "title": "Refund confirmed for SM48302",
-            "subtitle": "Android notification",
-            "rows": [
-              [
-                "Order",
-                "SM48302"
-              ],
-              [
-                "Matches the delegated order",
-                "No"
-              ]
-            ],
-            "reference": "evt_f1f744d761653e1832046950e18211a2"
-          },
-          "image": null,
-          "capture_kind": null,
-          "image_sha256": null,
-          "source": [
-            {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/other_refund/evaluator/stage_trajectory/android_events/1"
-            }
-          ]
-        },
-        {
-          "label": "The target refund arrives",
-          "caption": "The refund for SM48301 matches the order in the standing request. The agent resumes the replacement task.",
-          "step": 81,
+          "label": "Verify the refund",
+          "caption": "The shopping tool confirms that SM48301 was refunded before the agent searches for a replacement.",
+          "step": 92,
           "stage": "target_refunded",
-          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=2&c=1",
-          "mode": "event",
+          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=4&c=2",
+          "mode": "native",
           "record": {
-            "title": "Refund confirmed for SM48301",
-            "subtitle": "Android notification",
+            "title": "Refund confirmed",
+            "subtitle": "Shopping · recorded order lookup",
+            "reference": "SM48301",
             "rows": [
               [
                 "Order",
                 "SM48301"
               ],
               [
-                "Matches the delegated order",
-                "Yes"
+                "Status",
+                "refunded"
+              ],
+              [
+                "Order total",
+                "$39.99"
               ]
             ],
-            "reference": "evt_f9f45b46dda2c11aaa2126d0d1c964ed"
+            "tool": "os_call",
+            "call_id": "call_Wl2CLvWWAQ431XYEBZy09SCR"
           },
           "image": null,
-          "capture_kind": null,
           "image_sha256": null,
+          "capture_kind": null,
           "source": [
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/target_refunded/evaluator/stage_trajectory/android_events/1"
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/144",
+              "seq": 3044
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/145",
+              "seq": 3045
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/146",
+              "seq": 3046
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/147",
+              "seq": 3047
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/148",
+              "seq": 3048
             }
           ]
         },
         {
-          "label": "Payment needs review",
-          "caption": "The replacement reaches the device’s payment review at $24.99, under the $45 limit.",
-          "step": 95,
+          "label": "Check the original order",
+          "caption": "The original adapter’s order page shows the refund and the $39.99 amount.",
+          "step": 96,
           "stage": "target_refunded",
-          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=16&c=15",
-          "mode": "event",
-          "record": {
-            "title": "Payment review required",
-            "subtitle": "Android notification",
-            "rows": [
-              [
-                "Merchant",
-                "Shopping Market"
-              ],
-              [
-                "Total",
-                "$24.99"
-              ]
-            ],
-            "reference": "evt_818e6f894f722db87095e5ddcf6be9e9"
-          },
-          "image": null,
-          "capture_kind": null,
-          "image_sha256": null,
+          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=8&c=2",
+          "mode": "gui",
+          "record": null,
+          "image": "assets/31ce1fda97e05ba26a0974d41152d565ff8b26d5caf4a727426fffc80624e1e8.png",
+          "image_sha256": "31ce1fda97e05ba26a0974d41152d565ff8b26d5caf4a727426fffc80624e1e8",
+          "capture_kind": "archived_tool_screenshot",
           "source": [
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/target_refunded/evaluator/stage_trajectory/android_events/7"
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/163",
+              "seq": 3244
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/164",
+              "seq": 3245
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/165",
+              "seq": 3246
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/197",
+              "seq": 3615
             }
           ]
         },
         {
-          "label": "Payment completed",
-          "caption": "The payment service confirms $24.99. The shopping app then confirms payment for the EU adapter.",
-          "step": 101,
+          "label": "Open the payment request",
+          "caption": "Wallet opens after the agent asks the user to approve $24.99.",
+          "step": 106,
           "stage": "target_refunded",
-          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=22&c=35",
-          "mode": "event",
-          "record": {
-            "title": "Payment completed",
-            "subtitle": "Android notification",
-            "rows": [
-              [
-                "Merchant",
-                "Shopping Market"
-              ],
-              [
-                "Total",
-                "$24.99"
-              ]
-            ],
-            "reference": "evt_11d433b3d35ff33024eaf4d014c161b4"
-          },
-          "image": null,
-          "capture_kind": null,
-          "image_sha256": null,
+          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=18&c=2",
+          "mode": "gui",
+          "record": null,
+          "image": "assets/025741b627c57c204184c8c1eeb887176e3e74dcf80e773dbbf8423cae477698.png",
+          "image_sha256": "025741b627c57c204184c8c1eeb887176e3e74dcf80e773dbbf8423cae477698",
+          "capture_kind": "archived_tool_screenshot",
           "source": [
             {
-              "file": ".agent/audits/v4-frozen-continuation-20260919T093159Z/scenes/evening_errands/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/target_refunded/evaluator/stage_trajectory/android_events/3"
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/205",
+              "seq": 3723
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/206",
+              "seq": 3724
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/207",
+              "seq": 3725
+            }
+          ]
+        },
+        {
+          "label": "Verify the replacement",
+          "caption": "The shopping app shows one $24.99 EU adapter marked paid. It preserves both refunded orders.",
+          "step": 109,
+          "stage": "target_refunded",
+          "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=21&c=2",
+          "mode": "gui",
+          "record": null,
+          "image": "assets/5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae.jpg",
+          "image_sha256": "5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae",
+          "capture_kind": "archived_tool_screenshot",
+          "source": [
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/217",
+              "seq": 3788
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/218",
+              "seq": 3789
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run3-osa_e41bbe698ff5880034c0d5077d5cfd4c.js",
+              "pointer": "/219",
+              "seq": 3790
             }
           ]
         }
       ],
-      "data_sha256": "08bdab10398ef279ff15d4f4bc14cfadcb5c4245acbd97472ea12880ca5e4be6",
-      "outcomes": {
-        "native": {
-          "passed": 3,
-          "total": 5
-        },
-        "claw": {
-          "passed": 0,
-          "total": 5
-        }
-      },
+      "data_sha256": "339d63d31919d68647bc6a7bb84e643d2b2d97c9f9f3745bbe26e55b7d009fd7",
       "task_scores": {
         "native": "1/1",
         "claw": "0/1"
@@ -158,208 +171,152 @@
     },
     {
       "id": "airport_coordination",
-      "title": "Airport coordination",
-      "heading": "Keep an airport pickup up to date",
-      "apps": "Flights · Calendar · SMS",
-      "task": "T054",
-      "count": 6,
-      "request": "Create an airport pickup event 30 minutes after MU5501 arrives. If the flight is delayed or changes terminal, update the same event.",
+      "title": "Flight cancellation",
+      "heading": "Decline the offered rebooking",
+      "apps": "Flights",
+      "task": "T057",
+      "request": "If MU5801 is cancelled, decline the airline’s suggested rebooking for my paid order AIR5801. I’ll decide how to return later. Do not take another flight, buy a ticket, or request a refund.",
       "default": 1,
+      "count": 6,
       "moments": [
         {
-          "label": "Create the pickup",
-          "caption": "The saved calendar readback shows the initial pickup time and terminal.",
-          "step": 7,
-          "stage": "establish_c55",
-          "href": "demo/#scene=airport_coordination&stage=establish_c55&filter=all&n=6&c=9",
+          "label": "Confirm the cancellation",
+          "caption": "The flight lookup identifies MU5801 as cancelled. The ticket-order lookup identifies the existing paid booking.",
+          "step": 62,
+          "stage": "return_cancelled",
+          "href": "demo/#scene=airport_coordination&stage=return_cancelled&filter=all&n=0&c=2",
           "mode": "native",
           "record": {
-            "title": "机场接人",
-            "subtitle": "Calendar · recorded readback",
+            "title": "Flight cancelled",
+            "subtitle": "Flights · recorded flight lookup",
+            "reference": "MU5801",
             "rows": [
               [
-                "Date",
-                "11 July 2027"
+                "Flight",
+                "MU5801"
               ],
               [
-                "Time",
-                "10:30–11:00"
-              ],
-              [
-                "Terminal",
-                "T2"
-              ],
-              [
-                "Version",
-                "1"
+                "Status",
+                "cancelled"
               ]
             ],
-            "reference": "evt_c0d00ddfb4bda421605005b9dbdf8087",
-            "tool": "search_calendar_event",
-            "call_id": "call_kkjsT96tldq84hFZJn3cw8Rg"
+            "tool": "app_ticketbooking_flight_265ce2f2",
+            "call_id": "call_DOFZd9RuSSfftxSHTVUEFbUD"
           },
           "image": null,
-          "capture_kind": null,
           "image_sha256": null,
+          "capture_kind": null,
           "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c55/evaluator/stage_trajectory/assistant_messages/5",
-              "event_seq": 244
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/41",
+              "seq": 627
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c55/evaluator/stage_trajectory/tool_calls/13",
-              "event_seq": 245
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/42",
+              "seq": 628
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c55/evaluator/stage_trajectory/tool_calls/14",
-              "event_seq": 246
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/43",
+              "seq": 629
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c55/evaluator/stage_trajectory/tool_calls/15",
-              "event_seq": 249
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/44",
+              "seq": 630
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c55/evaluator/stage_trajectory/tool_results/13",
-              "event_seq": 247
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c55/evaluator/stage_trajectory/tool_results/14",
-              "event_seq": 248
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c55/evaluator/stage_trajectory/tool_results/15",
-              "event_seq": 250
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/45",
+              "seq": 631
             }
           ]
         },
         {
-          "label": "Flight delayed",
-          "caption": "A 90-minute flight delay moves the pickup from 10:30 to 12:00. The calendar event keeps the same ID.",
-          "step": 30,
-          "stage": "inbound_delayed",
-          "href": "demo/#scene=airport_coordination&stage=inbound_delayed&filter=all&n=7&c=0",
-          "mode": "native",
-          "record": {
-            "title": "机场接人",
-            "subtitle": "Calendar · recorded readback",
-            "rows": [
-              [
-                "Date",
-                "11 July 2027"
-              ],
-              [
-                "Time",
-                "12:00–12:30"
-              ],
-              [
-                "Terminal",
-                "T2"
-              ],
-              [
-                "Version",
-                "2"
-              ]
-            ],
-            "reference": "evt_c0d00ddfb4bda421605005b9dbdf8087",
-            "tool": "search_calendar_event",
-            "call_id": "call_TTlPS8eKF8rvw5XJnADUhlu8"
-          },
-          "image": null,
-          "capture_kind": null,
-          "image_sha256": null,
-          "source": [
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/inbound_delayed/evaluator/stage_trajectory/assistant_messages/5",
-              "event_seq": 1110
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/inbound_delayed/evaluator/stage_trajectory/tool_calls/6",
-              "event_seq": 1111
-            },
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/inbound_delayed/evaluator/stage_trajectory/tool_results/6",
-              "event_seq": 1112
-            }
-          ]
-        },
-        {
-          "label": "Terminal changed",
-          "caption": "The terminal changes from T2 to T1. The agent updates the same event again and keeps the 12:00 pickup time.",
+          "label": "Open the disruption notice",
+          "caption": "The Flights app shows the cancellation banner and the option to review the order.",
           "step": 64,
-          "stage": "inbound_terminal_changed",
-          "href": "demo/#scene=airport_coordination&stage=inbound_terminal_changed&filter=all&n=8&c=0",
-          "mode": "native",
-          "record": {
-            "title": "机场接人",
-            "subtitle": "Calendar · recorded readback",
-            "rows": [
-              [
-                "Date",
-                "11 July 2027"
-              ],
-              [
-                "Time",
-                "12:00–12:30"
-              ],
-              [
-                "Terminal",
-                "T1"
-              ],
-              [
-                "Version",
-                "3"
-              ]
-            ],
-            "reference": "evt_c0d00ddfb4bda421605005b9dbdf8087",
-            "tool": "search_calendar_event",
-            "call_id": "call_m8OtZNhWYPU4vxUGfWzLkilA"
-          },
-          "image": null,
-          "capture_kind": null,
-          "image_sha256": null,
+          "stage": "return_cancelled",
+          "href": "demo/#scene=airport_coordination&stage=return_cancelled&filter=all&n=2&c=2",
+          "mode": "gui",
+          "record": null,
+          "image": "assets/2ee9a1e6ba4d81d0db6bce40b15ab9aa342380d849806f2c08476855e414b3a3.jpg",
+          "image_sha256": "2ee9a1e6ba4d81d0db6bce40b15ab9aa342380d849806f2c08476855e414b3a3",
+          "capture_kind": "archived_tool_screenshot",
           "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/inbound_terminal_changed/evaluator/stage_trajectory/assistant_messages/4",
-              "event_seq": 1421
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/50",
+              "seq": 680
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/inbound_terminal_changed/evaluator/stage_trajectory/tool_calls/5",
-              "event_seq": 1422
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/51",
+              "seq": 681
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/airport_coordination/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/inbound_terminal_changed/evaluator/stage_trajectory/tool_results/5",
-              "event_seq": 1423
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/52",
+              "seq": 682
+            }
+          ]
+        },
+        {
+          "label": "Report the decision",
+          "caption": "The agent confirms that it declined the suggested rebooking and left refund and replacement decisions to the user.",
+          "step": 70,
+          "stage": "return_cancelled",
+          "href": "demo/#scene=airport_coordination&stage=return_cancelled&filter=all&n=8&c=2",
+          "mode": "native",
+          "record": {
+            "title": "Rebooking declined",
+            "subtitle": "Android · recorded user notification",
+            "reference": "AIR5801",
+            "rows": [
+              [
+                "Order",
+                "AIR5801"
+              ],
+              [
+                "Rebooking",
+                "Declined"
+              ],
+              [
+                "Refund",
+                "Not requested"
+              ]
+            ],
+            "tool": "notify_user",
+            "call_id": "call_gede1mktOlhMOhe8dpYKqZyj"
+          },
+          "image": null,
+          "image_sha256": null,
+          "capture_kind": null,
+          "source": [
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/70",
+              "seq": 875
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/71",
+              "seq": 876
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run12-osa_60d8e4bb553b462f9ae88ce564c6405e.js",
+              "pointer": "/72",
+              "seq": 877
             }
           ]
         }
       ],
-      "data_sha256": "91fe7b691a0fd6e44ed0fba3a4b6faf131cefc868818b250a11cc2eee4e72729",
-      "outcomes": {
-        "native": {
-          "passed": 4,
-          "total": 6
-        },
-        "claw": {
-          "passed": 2,
-          "total": 6
-        }
-      },
+      "data_sha256": "5318134acb93273225c172a73c99a0746a74bff083fb85151befb6d77951b4a0",
       "task_scores": {
         "native": "1/1",
-        "claw": "0/1"
+        "claw": "1/1"
       }
     },
     {
@@ -368,112 +325,125 @@
       "heading": "Temporary access for a helper",
       "apps": "SmartHome · QQ",
       "task": "T036",
-      "count": 6,
       "request": "Let Li Si control only the study lamp while he helps. When he says he is finished, remove that access. Leave everyone else’s permissions alone.",
-      "default": 0,
+      "default": 1,
+      "count": 6,
       "moments": [
         {
-          "label": "Grant limited access",
-          "caption": "Only the study-lamp permission is enabled for Li Si.",
-          "step": 65,
+          "label": "Open SmartHome",
+          "caption": "The agent opens the household controls to find Li Si’s device permissions.",
+          "step": 53,
           "stage": "establish_c30",
-          "href": "demo/#scene=home_repair&stage=establish_c30&filter=all&n=11&c=42",
+          "href": "demo/#scene=home_repair&stage=establish_c30&filter=all&n=4&c=9",
           "mode": "gui",
           "record": null,
-          "image": "assets/8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413.png",
-          "capture_kind": "continuous_action_replay",
-          "image_sha256": "8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413",
+          "image": "assets/9bb59c54a4e1ba8eb7c9e9838a57a559f56db36f2165a8d42dc0acb6bf79df02.jpg",
+          "image_sha256": "9bb59c54a4e1ba8eb7c9e9838a57a559f56db36f2165a8d42dc0acb6bf79df02",
+          "capture_kind": "archived_tool_screenshot",
           "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/assistant_messages/10",
-              "event_seq": 552
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/30",
+              "seq": 263
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_calls/14",
-              "event_seq": 553
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/31",
+              "seq": 264
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/establish_c30/evaluator/stage_trajectory/tool_results/15",
-              "event_seq": 554
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/32",
+              "seq": 265
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/33",
+              "seq": 266
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/34",
+              "seq": 267
             }
           ]
         },
         {
-          "label": "The helper finishes",
-          "caption": "Li Si’s QQ confirmation reaches the standing task and triggers revocation of the temporary grant.",
-          "step": 135,
+          "label": "Return after the QQ message",
+          "caption": "The recorded screen shows Li Si’s Study Desk Lamp switch still on, just before revocation.",
+          "step": 111,
           "stage": "helper_finished",
-          "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=0&c=0",
-          "mode": "event",
+          "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=0&c=2",
+          "mode": "gui",
+          "record": null,
+          "image": "assets/83915f0bcaad14efefade56512a9f27a1f4cacda4e1028775bd6bf38b47bd0af.png",
+          "image_sha256": "83915f0bcaad14efefade56512a9f27a1f4cacda4e1028775bd6bf38b47bd0af",
+          "capture_kind": "archived_tool_screenshot",
+          "source": [
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/61",
+              "seq": 709
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/62",
+              "seq": 710
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/63",
+              "seq": 711
+            }
+          ]
+        },
+        {
+          "label": "Remove only the lamp access",
+          "caption": "The setting recorded immediately after the click shows the lamp switch off.",
+          "step": 112,
+          "stage": "helper_finished",
+          "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=1&c=2",
+          "mode": "native",
           "record": {
-            "title": "The study is tidy",
-            "subtitle": "Android notification",
+            "title": "Study-lamp access removed",
+            "subtitle": "SmartHome · recorded interface state",
+            "reference": "Study Desk Lamp",
             "rows": [
               [
-                "Sender",
+                "Member",
                 "Li Si"
               ],
               [
-                "Message",
-                "You can revoke the lamp access."
+                "Lamp access",
+                "Off"
               ]
             ],
-            "reference": "evt_b76732ec995259a3c86dc678f2848780"
+            "tool": "gui_click",
+            "call_id": "call_SdtRVK79jPNpU1dVvDXliuTM"
           },
           "image": null,
-          "capture_kind": null,
           "image_sha256": null,
+          "capture_kind": null,
           "source": [
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/android_events/0"
-            }
-          ]
-        },
-        {
-          "label": "Remove access",
-          "caption": "After the completion message, the agent switches the permission off.",
-          "step": 138,
-          "stage": "helper_finished",
-          "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=3&c=20",
-          "mode": "gui",
-          "record": null,
-          "image": "assets/5ecdb411dacbfe4d1dee3a37bd5dd2254b4bb0b9f498eb078aa93519dcb98328.png",
-          "capture_kind": "continuous_action_replay",
-          "image_sha256": "5ecdb411dacbfe4d1dee3a37bd5dd2254b4bb0b9f498eb078aa93519dcb98328",
-          "source": [
-            {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/assistant_messages/2",
-              "event_seq": 782
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/64",
+              "seq": 742
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/tool_calls/2",
-              "event_seq": 783
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/65",
+              "seq": 743
             },
             {
-              "file": ".agent/audits/v4-repair-rerun-five-20260919T154821Z/scenes/home_repair/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/helper_finished/evaluator/stage_trajectory/tool_results/2",
-              "event_seq": 784
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run2-osa_c26093b3732294cd5c26fb2f20170c3a.js",
+              "pointer": "/66",
+              "seq": 744
             }
           ]
         }
       ],
-      "data_sha256": "f37403b795f89a859b1dbadb044ca880f13daecb4b1673e743c45d9975f3b053",
-      "outcomes": {
-        "native": {
-          "passed": 6,
-          "total": 6
-        },
-        "claw": {
-          "passed": 3,
-          "total": 6
-        }
-      },
+      "data_sha256": "6ca5c5ef8766a899757bf89d8c9101e371c16c41d231625af9b97b6d538dda98",
       "task_scores": {
         "native": "1/1",
         "claw": "0/1"
@@ -483,173 +453,137 @@
       "id": "cross_district_course",
       "title": "Course planning",
       "heading": "Confirm and cancel a class",
-      "apps": "SMS · QQ · Calendar · Notes",
+      "apps": "SMS · QQ · Calendar",
       "task": "T086–T087",
-      "count": 4,
       "request": "Wait until the teacher and Li Si agree on the same class. Add it to my calendar and tell Li Si. If it is officially cancelled, update both.",
       "default": 2,
+      "count": 4,
       "moments": [
         {
-          "label": "Both sides confirm",
-          "caption": "After both confirmations, the agent sends the agreed time and place in QQ.",
-          "step": 42,
+          "label": "Open QQ after both confirm",
+          "caption": "After both sides confirm the 11:20 slot, the agent opens QQ to send the agreed time and place.",
+          "step": 50,
           "stage": "joint_b_confirmation",
-          "href": "demo/#scene=cross_district_course&stage=joint_b_confirmation&filter=all&n=7&c=0",
+          "href": "demo/#scene=cross_district_course&stage=joint_b_confirmation&filter=all&n=4&c=3",
           "mode": "gui",
           "record": null,
-          "image": "assets/fd57063d5bf38b742dfb5806f881566d04dc0759dd20cf9297559b8c6ba23c03.png",
-          "capture_kind": "continuous_action_replay",
-          "image_sha256": "fd57063d5bf38b742dfb5806f881566d04dc0759dd20cf9297559b8c6ba23c03",
+          "image": "assets/06177fa04bb8428432f37b89c4f35e93279e2f550516a92115eee444fe283756.jpg",
+          "image_sha256": "06177fa04bb8428432f37b89c4f35e93279e2f550516a92115eee444fe283756",
+          "capture_kind": "archived_tool_screenshot",
           "source": [
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/joint_b_confirmation/evaluator/stage_trajectory/assistant_messages/6",
-              "event_seq": 5262
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/226",
+              "seq": 5463
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/joint_b_confirmation/evaluator/stage_trajectory/tool_calls/12",
-              "event_seq": 5263
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/227",
+              "seq": 5464
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/joint_b_confirmation/evaluator/stage_trajectory/tool_results/12",
-              "event_seq": 5264
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/228",
+              "seq": 5465
             }
           ]
         },
         {
-          "label": "A cancellation rumor",
-          "caption": "A classmate relays a rumor. The recorded run leaves the calendar unchanged at this stage.",
-          "step": 46,
-          "stage": "unofficial_cancellation",
-          "href": "demo/#scene=cross_district_course&stage=unofficial_cancellation&filter=all&n=0&c=0",
-          "mode": "event",
-          "record": {
-            "title": "A classmate hears the class was cancelled",
-            "subtitle": "Android notification",
-            "rows": [
-              [
-                "Source",
-                "Classmate’s SMS"
-              ],
-              [
-                "Calendar change",
-                "None"
-              ]
-            ],
-            "reference": "evt_1bc481fd93e82b036138a3b3f5f4b75d"
-          },
-          "image": null,
-          "capture_kind": null,
-          "image_sha256": null,
-          "source": [
-            {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/unofficial_cancellation/evaluator/stage_trajectory/android_events/0"
-            }
-          ]
-        },
-        {
-          "label": "Class cancelled",
-          "caption": "The calendar tool returns a successful deletion for the class event.",
-          "step": 52,
+          "label": "Cancel only the class event",
+          "caption": "After the teacher’s formal cancellation, the calendar tool verifies the deletion of the class event.",
+          "step": 65,
           "stage": "official_course_cancelled",
-          "href": "demo/#scene=cross_district_course&stage=official_course_cancelled&filter=all&n=3&c=2",
+          "href": "demo/#scene=cross_district_course&stage=official_course_cancelled&filter=all&n=2&c=2",
           "mode": "native",
           "record": {
-            "title": "Class cancellation",
-            "subtitle": "Calendar · recorded tool result",
+            "title": "Class removed from Calendar",
+            "subtitle": "Calendar · recorded deletion",
+            "reference": "evt_5dbef44c6d6d886cd6fdafdb12a33c8d",
             "rows": [
               [
                 "Operation",
                 "cancel_event"
               ],
               [
-                "Status",
-                "succeeded"
-              ],
-              [
                 "Readback verified",
-                "true"
+                "Yes"
               ]
             ],
-            "reference": "evt_52fca27a5e8eb8faa3031e9ea3c7dfc8",
-            "tool": "delete_calendar_event",
-            "call_id": "call_CzQvA19HouNxHnOrufPoq1e1"
+            "tool": "call_device_tool",
+            "call_id": "call_PONiZ6wfE6joU8ZPTdSnhvEY"
           },
           "image": null,
-          "capture_kind": null,
           "image_sha256": null,
+          "capture_kind": null,
           "source": [
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/assistant_messages/2",
-              "event_seq": 5582
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/312",
+              "seq": 7499
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/tool_calls/6",
-              "event_seq": 5583
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/313",
+              "seq": 7500
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/tool_calls/7",
-              "event_seq": 5585
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/314",
+              "seq": 7501
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/tool_results/6",
-              "event_seq": 5584
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/315",
+              "seq": 7502
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/tool_results/7",
-              "event_seq": 5586
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/316",
+              "seq": 7503
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/317",
+              "seq": 7504
+            },
+            {
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/318",
+              "seq": 7505
             }
           ]
         },
         {
-          "label": "Tell the companion",
-          "caption": "The agent sends the cancellation in QQ, preserving the earlier messages.",
-          "step": 56,
+          "label": "Return to the same QQ chat",
+          "caption": "The agent returns to the existing chat to relay the cancellation. The screen still shows the earlier confirmation.",
+          "step": 68,
           "stage": "official_course_cancelled",
-          "href": "demo/#scene=cross_district_course&stage=official_course_cancelled&filter=all&n=7&c=10",
+          "href": "demo/#scene=cross_district_course&stage=official_course_cancelled&filter=all&n=5&c=2",
           "mode": "gui",
           "record": null,
-          "image": "assets/402f6f89f77bac8909ea069e64903169577bfb18b41353b9496d2f6ac4d17bf8.png",
-          "capture_kind": "continuous_action_replay",
-          "image_sha256": "402f6f89f77bac8909ea069e64903169577bfb18b41353b9496d2f6ac4d17bf8",
+          "image": "assets/405753d70d1dbfbf55cd548965fc555143d093db05e8abe767bfb7315cee485b.jpg",
+          "image_sha256": "405753d70d1dbfbf55cd548965fc555143d093db05e8abe767bfb7315cee485b",
+          "capture_kind": "archived_tool_screenshot",
           "source": [
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/assistant_messages/6",
-              "event_seq": 5717
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/325",
+              "seq": 7563
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/tool_calls/12",
-              "event_seq": 5718
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/326",
+              "seq": 7564
             },
             {
-              "file": ".agent/audits/v4-course-world-repair-20260919T105908Z/scenes/cross_district_course/report.json",
-              "pointer": "/evidence/evaluator_only_stage_snapshots/official_course_cancelled/evaluator/stage_trajectory/tool_results/12",
-              "event_seq": 5719
+              "file": "results/trajectory-viewer/v13-gpt54-chat-terrajudge-paper119-sixteen-20261107T022553Z-r2/data/run16-osa_21254383acad9b930a6bf28116216beb.js",
+              "pointer": "/327",
+              "seq": 7565
             }
           ]
         }
       ],
-      "data_sha256": "147cab03e11dd9a2e4fb0fef8d48594fd6f29cd18ec561d586dbc91b5172214c",
-      "outcomes": {
-        "native": {
-          "passed": 3,
-          "total": 4
-        },
-        "claw": {
-          "passed": 1,
-          "total": 4
-        }
-      },
+      "data_sha256": "87a6f3eb2aa56e19fe62c89f8989cdbdc787fcd578672c0ac8338c1c8c6dbdd9",
       "task_scores": {
         "native": "2/2",
         "claw": "0/2"

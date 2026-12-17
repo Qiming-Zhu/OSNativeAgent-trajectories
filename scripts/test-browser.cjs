@@ -17,7 +17,7 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
   page.on('pageerror', e => errors.push(e.message));
   page.on('request', r => requests.push(r.url()));
   try {
-    await page.goto(base);
+    await page.goto(base + "/#scene=home_repair");
     await page.locator('#native .step-title').waitFor();
     await page.evaluate(() => document.fonts.ready);
     const catalog = await (await page.request.get(`${assetBase}/data/catalog.json`)).json();
@@ -54,52 +54,27 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
     await page.locator('#native .step-title').waitFor();
     assert.equal(await page.locator('[data-task="v4_t031"]').getAttribute('aria-pressed'), 'true');
     await page.locator('[data-task="all"]').click();
-    const repaired = data.lanes.claw.steps.find(s => s.index === 9);
-    assert.equal(repaired.image_capture_kind, 'verified_prefix_replay');
-    assert.notEqual(repaired.image_sha256, repaired.archived_image.image_sha256);
-    assert.equal(repaired.archived_image.image_observation_source.seq, 52);
-    const stage = 'maya_repair_complete';
-    const native = data.lanes.native.steps.filter(s => s.stage === stage);
-    const claw = data.lanes.claw.steps.filter(s => s.stage === stage);
-    const n = native.findIndex(s => s.index === 105);
-    const c = claw.findIndex(s => s.index === 237);
-    assert(n >= 0 && c >= 0);
-    await page.goto(`${base}/#scene=home_repair&stage=${stage}&n=${n}&c=${c}&filter=all`);
+    const stories = (await (await page.request.get(`${assetBase}/data/stories.json`)).json()).stories;
+    const home = stories.find(s => s.id === 'home_repair');
+    const focus = home.moments[home.default];
+    await page.goto(`${assetBase}/${focus.href}`);
+    await page.waitForFunction(index => filtered('native')[state.positions.native]?.index === index, focus.step);
     await page.locator('#claw .screen-wrap img').waitFor();
     await page.waitForFunction(() => document.querySelector('#claw .screen-wrap img')?.naturalWidth > 0);
     await page.evaluate(() => document.fonts.ready);
     const left = await page.locator('#native').boundingBox();
     const right = await page.locator('#claw').boundingBox();
     assert(Math.abs(left.y - right.y) < 2 && right.x >= left.x + left.width, 'Agents must be side by side');
-    const leftPhone = await page.locator('#native .screen-wrap').boundingBox();
-    const rightPhone = await page.locator('#claw .screen-wrap').boundingBox();
-    assert(leftPhone.width < rightPhone.width / 2, 'Native readback must take priority over the unchanged foreground');
-    assert.equal(await page.locator('#native .visual-and-results').getAttribute('data-mode'), 'native');
-    await page.screenshot({ path: path.join(output, 'comparison-desktop.png'), fullPage: true });
     assert.equal(await page.locator('.visual-stage').count(), 2);
-    assert.match(await page.locator('#native .state-panel').innerText(), /35%/);
-    assert(await page.locator('#native .tool-call').isVisible());
-    assert.match(await page.locator('#native .tool-name').innerText(), /app_smarthome_get_device_details/);
-    assert.match(await page.locator('#native .tool-call').innerText(), /guest_bedside_lamp[\s\S]*返回 1 条记录/);
-    assert(data.lanes.native.steps.every(s => s.image && s.image_capture_kind === 'continuous_action_replay'));
-    assert(data.lanes.claw.steps.every(s => s.image));
-    assert(data.lanes.claw.steps.filter(s => s.kind === 'gui').every(s => s.image_capture_kind === (s.index === 9 ? 'verified_prefix_replay' : 'archived_after_action')));
-    assert.equal(await page.locator('#native .visual-stage').getAttribute('data-capture-kind'), 'continuous_action_replay');
-    assert.equal(await page.locator('#claw .visual-stage').getAttribute('data-capture-kind'), 'archived_after_action');
-    assert.equal(await page.locator('#native .screen-wrap img').count(), 1);
-    assert.equal(await page.locator('#native .evidence-caption').count(), 0);
-    assert.equal(await page.locator('#native .replay-note').count(), 0);
-    const screen = await page.locator('#claw .screen-wrap img').getAttribute('src');
-    const retained = await page.evaluate(() => {
-      const list = filtered('claw');
-      const target = list.findIndex((s,i) => i > state.positions.claw && !s.image);
-      if (target >= 0) { state.positions.claw = target; renderLane('claw'); }
-      return target >= 0;
-    });
-    assert.equal(await page.locator('#claw .visual-stage').getAttribute('data-retained'), String(retained));
-    assert.equal(await page.locator('#claw .tap').count(), 0);
-    await page.goto(`${base}/#scene=home_repair&stage=${stage}&n=${n}&c=${c}&filter=all`);
-    await page.locator('#claw .screen-wrap img').waitFor();
+    for (const key of ['native', 'claw']) {
+      const step = await page.evaluate(key => filtered(key)[state.positions[key]], key);
+      const src = await page.locator(`#${key} .screen-wrap img`).getAttribute('src');
+      assert.equal(src, step.image);
+      const bytes = await (await page.request.get(`${assetBase}/${src}`)).body();
+      assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'), step.image_sha256);
+      assert.equal(step.image_capture_kind, key === 'native' ? 'archived_tool_screenshot' : 'archived_after_action');
+    }
+    await page.screenshot({ path: path.join(output, 'comparison-desktop.png'), fullPage: true });
     const deepLink = page.url();
     await page.reload();
     await page.locator('#claw .screen-wrap img').waitFor();
@@ -167,13 +142,13 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
     await page.screenshot({ path: path.join(output, 'comparison-mobile.png'), fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.equal(await page.locator('.lanes .lane').count(), 2);
-    // A verified excerpt must never supply a stale phone image for later actions.
+    // The guide must open the recorded purchase screen.
     await page.locator('.case-button[data-id="evening_errands"]').click();
     await page.waitForFunction(() => state.data?.id === 'evening_errands');
-    await page.getByRole('button', {name:'退款到账后的补买',exact:true}).click();
-    assert.equal(await page.locator('#native .visual-stage img').count(), 0);
-    assert(await page.locator('#native .screen-transcript').isVisible());
-    assert.match(await page.locator('#native .screen-transcript').textContent(), /RoamReady/);
+    const evening = stories.find(s => s.id === 'evening_errands');
+    const purchase = evening.moments[evening.default];
+    await page.getByRole('button', {name:purchase.label,exact:true}).click();
+    assert.equal(await page.locator('#native .visual-stage img').getAttribute('src'), purchase.image);
     assert.equal(await page.locator('#stage-title').textContent(), '目标订单退款到账');
     assert.match(await page.locator('#stage-context').textContent(), /目标转换头订单/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
@@ -181,9 +156,9 @@ const assetBase = new URL('../', base.replace(/\/$/, '') + '/').href.replace(/\/
     assert(requests.every(url => url.startsWith('data:') || new URL(url).origin === new URL(base).origin), 'No runtime CDN or external requests');
     const result = { passed: true, cases: catalog.length, desktop: '1600 × 1100', mobile: '390 × 844',
       checks: ['six task selectors', 'task-scoped timeline', 'exact vs context badges', 'task deep-link reload',
-        'verified Step 9 repair with preserved original', 'source screenshot', 'independent step navigation', 'deep-link reload', 'image dialog',
+        'both original screenshot hashes', 'source screenshot', 'independent step navigation', 'deep-link reload', 'image dialog',
         'untrusted trace rendered as text', 'case switching', 'filters', 'play/pause/end', 'merged opening and legacy link',
-        'verified excerpt boundary and original UI text', 'readable event context',
+        'purchase guide and screenshot', 'readable event context',
         'no horizontal overflow', 'zero browser errors', 'no external requests'] };
     fs.writeFileSync(path.join(output, 'browser-validation.json'), JSON.stringify(result, null, 2) + '\n');
     console.log(JSON.stringify(result, null, 2));

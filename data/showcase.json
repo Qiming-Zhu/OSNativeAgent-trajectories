@@ -2,64 +2,71 @@
   "description": "Actual homepage observation panels for four GPT-5.4 scenarios. Screenshots and native readbacks are linked to their saved source steps.",
   "examples": [
     {
-      "scene": "home_repair",
-      "title": "Home repair",
-      "description": "Temporary access for a helper",
-      "task": "T036",
-      "native": 65,
-      "href": "demo/#scene=home_repair&stage=establish_c30&filter=all&n=11&c=42",
-      "thumbnail": "assets/figures/demo-home_repair.png",
-      "thumbnail_sha256": "dbff8bef3afa93a417430ea166d3e7fa5e38d20810c85102b9ea09f6da36a0e2",
-      "source_data_sha256": "f37403b795f89a859b1dbadb044ca880f13daecb4b1673e743c45d9975f3b053",
+      "scene": "evening_errands",
+      "title": "Refund and replacement",
+      "description": "Wait for the right refund",
+      "task": "T072",
+      "native": 109,
+      "href": "demo/#scene=evening_errands&stage=target_refunded&filter=all&n=21&c=2",
+      "thumbnail": "assets/figures/demo-evening_errands.png",
+      "thumbnail_sha256": "32bcc823a627f466a96c79fbce94eaa3a19df214d08dd5746f800792d502ac55",
+      "source_data_sha256": "339d63d31919d68647bc6a7bb84e643d2b2d97c9f9f3745bbe26e55b7d009fd7",
       "images": [
         {
-          "step": 62,
-          "path": "assets/460fa446e501be2cda3b5855240c964af0048cb3855b817215a456e7e1fb737e.png",
-          "sha256": "460fa446e501be2cda3b5855240c964af0048cb3855b817215a456e7e1fb737e",
-          "capture_kind": "continuous_action_replay"
+          "step": 106,
+          "path": "assets/025741b627c57c204184c8c1eeb887176e3e74dcf80e773dbbf8423cae477698.png",
+          "sha256": "025741b627c57c204184c8c1eeb887176e3e74dcf80e773dbbf8423cae477698",
+          "capture_kind": "archived_tool_screenshot"
         },
         {
-          "step": 65,
-          "path": "assets/8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413.png",
-          "sha256": "8aa9f7cbbd5bca547c29e17eaa2bfe08664d26085ae72f34f8ee0ccf094df413",
-          "capture_kind": "continuous_action_replay"
+          "step": 109,
+          "path": "assets/5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae.jpg",
+          "sha256": "5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae",
+          "capture_kind": "archived_tool_screenshot"
         }
       ]
     },
     {
       "scene": "airport_coordination",
-      "title": "Airport coordination",
-      "description": "Keep an airport pickup up to date",
-      "task": "T054",
-      "native": 30,
-      "href": "demo/#scene=airport_coordination&stage=inbound_delayed&filter=all&n=7&c=0",
+      "title": "Flight cancellation",
+      "description": "Decline the offered rebooking",
+      "task": "T057",
+      "native": 64,
+      "href": "demo/#scene=airport_coordination&stage=return_cancelled&filter=all&n=2&c=2",
       "thumbnail": "assets/figures/demo-airport_coordination.png",
-      "thumbnail_sha256": "8df6d4753a2b994c3db8799bdb2a56547c1453fa370c1c3d9f0f11f92fcb3d57",
-      "source_data_sha256": "91fe7b691a0fd6e44ed0fba3a4b6faf131cefc868818b250a11cc2eee4e72729",
-      "images": []
-    },
-    {
-      "scene": "evening_errands",
-      "title": "Evening orders",
-      "description": "Update a delivery address",
-      "task": "T073",
-      "native": 21,
-      "href": "demo/#scene=evening_errands&stage=establish_address&filter=all&n=8&c=9",
-      "thumbnail": "assets/figures/demo-evening_errands.png",
-      "thumbnail_sha256": "f246072625c41c713354ceccc41b84b33d6e0fd6548e7cf7597d9f1668fcbadd",
-      "source_data_sha256": "08bdab10398ef279ff15d4f4bc14cfadcb5c4245acbd97472ea12880ca5e4be6",
+      "thumbnail_sha256": "9dbe3c83f5e93483b1a4b9c2c6c7b3b526c5e1b4966f68bc60d565899e8b9fb9",
+      "source_data_sha256": "5318134acb93273225c172a73c99a0746a74bff083fb85151befb6d77951b4a0",
       "images": [
         {
-          "step": 19,
-          "path": "assets/67e3ca5b154429f8397a6b0fa5ac8344f5592cbf2ff25d9d4b829db19a030a48.png",
-          "sha256": "67e3ca5b154429f8397a6b0fa5ac8344f5592cbf2ff25d9d4b829db19a030a48",
-          "capture_kind": "verified_prefix_replay"
+          "step": 64,
+          "path": "assets/2ee9a1e6ba4d81d0db6bce40b15ab9aa342380d849806f2c08476855e414b3a3.jpg",
+          "sha256": "2ee9a1e6ba4d81d0db6bce40b15ab9aa342380d849806f2c08476855e414b3a3",
+          "capture_kind": "archived_tool_screenshot"
+        }
+      ]
+    },
+    {
+      "scene": "home_repair",
+      "title": "Home repair",
+      "description": "Temporary access for a helper",
+      "task": "T036",
+      "native": 111,
+      "href": "demo/#scene=home_repair&stage=helper_finished&filter=all&n=0&c=2",
+      "thumbnail": "assets/figures/demo-home_repair.png",
+      "thumbnail_sha256": "bdeca065df6bf4a883c5046384df7ece2037555914f66f3ab29ad275eacad892",
+      "source_data_sha256": "6ca5c5ef8766a899757bf89d8c9101e371c16c41d231625af9b97b6d538dda98",
+      "images": [
+        {
+          "step": 53,
+          "path": "assets/9bb59c54a4e1ba8eb7c9e9838a57a559f56db36f2165a8d42dc0acb6bf79df02.jpg",
+          "sha256": "9bb59c54a4e1ba8eb7c9e9838a57a559f56db36f2165a8d42dc0acb6bf79df02",
+          "capture_kind": "archived_tool_screenshot"
         },
         {
-          "step": 21,
-          "path": "assets/6951e398fd5a70d37b331e54da148502a0aebe0ce3770ebf39dca2520622f27a.png",
-          "sha256": "6951e398fd5a70d37b331e54da148502a0aebe0ce3770ebf39dca2520622f27a",
-          "capture_kind": "verified_prefix_replay"
+          "step": 111,
+          "path": "assets/83915f0bcaad14efefade56512a9f27a1f4cacda4e1028775bd6bf38b47bd0af.png",
+          "sha256": "83915f0bcaad14efefade56512a9f27a1f4cacda4e1028775bd6bf38b47bd0af",
+          "capture_kind": "archived_tool_screenshot"
         }
       ]
     },
@@ -68,23 +75,23 @@
       "title": "Course planning",
       "description": "Confirm and cancel a class",
       "task": "T086–T087",
-      "native": 56,
-      "href": "demo/#scene=cross_district_course&stage=official_course_cancelled&filter=all&n=7&c=10",
+      "native": 68,
+      "href": "demo/#scene=cross_district_course&stage=official_course_cancelled&filter=all&n=5&c=2",
       "thumbnail": "assets/figures/demo-cross_district_course.png",
-      "thumbnail_sha256": "bf1c531c4ce3705d9bd993832b60a7af36d78f8f5fb00368a3a252170d0755e3",
-      "source_data_sha256": "147cab03e11dd9a2e4fb0fef8d48594fd6f29cd18ec561d586dbc91b5172214c",
+      "thumbnail_sha256": "278d8fb5bd00eb37c71a9ec4972f28b79a62787cb78a3e8b11f7fbcf1e811a4f",
+      "source_data_sha256": "87a6f3eb2aa56e19fe62c89f8989cdbdc787fcd578672c0ac8338c1c8c6dbdd9",
       "images": [
         {
-          "step": 42,
-          "path": "assets/fd57063d5bf38b742dfb5806f881566d04dc0759dd20cf9297559b8c6ba23c03.png",
-          "sha256": "fd57063d5bf38b742dfb5806f881566d04dc0759dd20cf9297559b8c6ba23c03",
-          "capture_kind": "continuous_action_replay"
+          "step": 50,
+          "path": "assets/06177fa04bb8428432f37b89c4f35e93279e2f550516a92115eee444fe283756.jpg",
+          "sha256": "06177fa04bb8428432f37b89c4f35e93279e2f550516a92115eee444fe283756",
+          "capture_kind": "archived_tool_screenshot"
         },
         {
-          "step": 56,
-          "path": "assets/402f6f89f77bac8909ea069e64903169577bfb18b41353b9496d2f6ac4d17bf8.png",
-          "sha256": "402f6f89f77bac8909ea069e64903169577bfb18b41353b9496d2f6ac4d17bf8",
-          "capture_kind": "continuous_action_replay"
+          "step": 68,
+          "path": "assets/405753d70d1dbfbf55cd548965fc555143d093db05e8abe767bfb7315cee485b.jpg",
+          "sha256": "405753d70d1dbfbf55cd548965fc555143d093db05e8abe767bfb7315cee485b",
+          "capture_kind": "archived_tool_screenshot"
         }
       ]
     }

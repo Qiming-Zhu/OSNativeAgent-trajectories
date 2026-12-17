@@ -81,8 +81,12 @@ const output = path.join(__dirname, '..', 'preview');
         assert.equal(await page.locator('.story-mode').textContent(), { gui: 'GUI action', native: 'Native interface', event: 'System event' }[moment.mode]);
         if (moment.mode === 'gui') {
           assert(moment.image && moment.image_sha256);
+          const step = scene.lanes.native.steps.find(s => s.index === moment.step);
+          assert.equal(moment.capture_kind, 'archived_tool_screenshot');
+          assert.equal(moment.image_sha256, step.image_sha256);
+          assert.equal(await page.locator('.story-current img').getAttribute('src'), step.image);
           await page.waitForFunction(() => [...document.querySelectorAll('.story-evidence img')].every(img => img.complete && img.naturalWidth > 0));
-          assert.match(await page.locator('.story-capture').textContent(), /replaying saved actions/);
+          assert.match(await page.locator('.story-capture').textContent(), /Phone screenshot from the original run/);
         } else {
           assert.equal(await page.locator('.story-record').count(), 1);
           assert.equal(await page.locator('.story-phone').count(), 0);

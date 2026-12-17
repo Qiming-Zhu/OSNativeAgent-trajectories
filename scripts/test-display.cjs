@@ -27,14 +27,14 @@ for (const file of ['index.html','demo/index.html']) {
     await page.waitForFunction(() => state.data?.id === 'home_repair' && state.positions.native === 1);
     assert.deepEqual(await page.locator('#native .tool-outcome').allTextContents(), Array(3).fill('操作说明已加载'));
     assert.equal(await page.locator('#native .step-title').textContent(),'读取 3 份操作说明');
-    assert.match(await page.locator('#native .tool-call').first().textContent(), /智能家居（smart-home）/);
+    assert.match(await page.locator('#native .tool-call').first().textContent(), /任务管理（task-management）/);
     assert.equal(await page.locator('#claw .screen-wrap img').count(),1,'Opening inputs retain a clearly labelled first-observation preview');
     assert.equal(await page.locator('#claw .visual-stage').getAttribute('data-preview'),'true');
     assert.match(await page.locator('#claw .capture-label').textContent(), /开场画面预览/);
     assert.match(await page.locator('#claw .capture-source').textContent(), /Step 7 读取/);
     await page.locator('#native .raw-step > summary').click();
     await page.locator('#native .action-card').first().getByText('工具返回',{exact:true}).click();
-    assert.match(await page.locator('#native .action-card').first().textContent(), /<skill_content name="smart-home">/);
+    assert.match(await page.locator('#native .action-card').first().textContent(), /<skill_content name="task-management">/);
 
     const checks = await page.evaluate(async () => {
       let steps = 0, calls = 0, skills = 0, tasks = 0, guides = 0, clawScreens = 0, screenReads = 0, openingPreviews = 0;
@@ -94,9 +94,9 @@ for (const file of ['index.html','demo/index.html']) {
       return {steps,calls,skills,tasks,guides,clawScreens,screenReads,openingPreviews,problems};
     });
     assert.deepEqual(checks.problems,[]);
-    assert.equal(checks.steps,1521); assert.equal(checks.calls,418); assert.equal(checks.skills,51);
-    assert.equal(checks.tasks,21); assert.equal(checks.guides,14);
-    assert.equal(checks.clawScreens,1101); assert.equal(checks.screenReads,58); assert.equal(checks.openingPreviews,18);
+    assert.equal(checks.steps,1649); assert.equal(checks.calls,576); assert.equal(checks.skills,55);
+    assert.equal(checks.tasks,21); assert.equal(checks.guides,13);
+    assert.equal(checks.clawScreens,1226); assert.equal(checks.screenReads,59); assert.equal(checks.openingPreviews,18);
 
     async function show(id, index) {
       await page.evaluate(async ({id,index}) => {
@@ -107,28 +107,28 @@ for (const file of ['index.html','demo/index.html']) {
         renderLane('native'); syncHash();
       },{id,index});
     }
-    await show('home_repair',4);
-    const query = await page.evaluate(() => state.data.lanes.native.steps.find(s => s.actions?.some(a => a.arguments?.room === null)).index);
+    const query = 3;
     await show('home_repair',query);
     assert.match(await page.locator('#native .tool-call').textContent(), /查询全部设备[\s\S]*返回 13 台设备/);
     assert.doesNotMatch(await page.locator('#native .tool-call').textContent(), /null/);
-    await show('airport_coordination',5);
+    await show('airport_coordination',6);
     assert.match(await page.locator('#native .recorded-readback').textContent(), /未找到匹配的日历事件/);
-    await show('evening_errands',29);
-    assert.equal(await page.locator('#native .recorded-record').count(),2);
-    assert.equal(await page.locator('#native .readback-value').filter({hasText:'无记录（0 条）'}).count(),2);
-    await show('evening_errands',31);
-    assert.match(await page.locator('#native .recorded-readback').textContent(), /TravelCore/);
-    await show('cross_district_course',4);
+    await show('evening_errands',57);
+    assert.equal(await page.locator('#native .recorded-record').count(),1);
+    assert.equal(await page.locator('#native .readback-value').filter({hasText:'无记录（0 条）'}).count(),1);
+    await show('airport_coordination',62);
+    assert.match(await page.locator('#native .recorded-readback').textContent(), /MU5801/);
+    await show('cross_district_course',5);
     assert.match(await page.locator('#native .recorded-readback').textContent(), /40分钟/);
-    await show('evening_errands',98);
-    assert.match(await page.locator('#native .tool-outcome').textContent(), /界面已变化，操作未执行/);
-    assert.match(await page.locator('#native .screen-transcript').textContent(), /操作失败后重新观察的界面文字[\s\S]*Wallet/);
+    await show('evening_errands',109);
+    assert.equal(await page.locator('#native .visual-stage').getAttribute('data-capture-kind'), 'archived_tool_screenshot');
+    assert.equal(await page.locator('#native .screen-wrap img').getAttribute('src'),
+      await page.evaluate(() => state.data.lanes.native.steps.find(s => s.index === 109).image));
     const output = process.env.QA_OUTPUT || '/tmp/osnative-web-qa/display-audit';
     fs.mkdirSync(output,{recursive:true});
     for (const width of [320,390,1440]) {
       await page.setViewportSize({width,height:1000});
-      for (const [id,index] of [['home_repair',2],['home_repair',query],['airport_coordination',5],['evening_errands',29],['evening_errands',98]]) {
+      for (const [id,index] of [['home_repair',2],['home_repair',query],['airport_coordination',6],['evening_errands',57],['evening_errands',109]]) {
         await show(id,index);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width}/${id}/${index}`);

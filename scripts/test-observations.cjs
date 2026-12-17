@@ -44,6 +44,10 @@ for (const {id} of JSON.parse(fs.readFileSync(path.join(root, 'data/catalog.json
   }
 }
 
+// The latest run omits optional filters. Check explicit nulls as well.
+const allDevices = {name:'app_smarthome_get_devices_info_test', arguments:{room:null}, call_id:'all'};
+assert.deepEqual(observations.toolCall(allDevices, []).parameters, []);
+assert.equal(allDevices.arguments.room, null);
 const action = {name:'test_tool', arguments:{}, call_id:'expected'};
 for (const text of ['ordinary text', '0', 'false', 'null', '""']) {
   assert.notEqual(observations.toolCall(action, [{call_id:'expected', text}]).outcome, missing);
@@ -54,7 +58,7 @@ assert.equal(observations.toolCall(action, [{call_id:'expected',text:''}]).outco
 assert.equal(observations.toolCall(action, [{call_id:'expected',text:'{"status":"error"}'}]).outcome, '工具返回错误');
 const skill = {...action,name:'skill',arguments:{name:'smart-home'}};
 assert.notEqual(observations.toolCall(skill, [{call_id:'expected',text:'Skill not found'}]).outcome, '操作说明已加载');
-assert.equal(ticketQueries, 22); assert.equal(nested, 14); assert.equal(noNotes, 3); assert.equal(failures, 5);
+assert.equal(ticketQueries, 25); assert.equal(nested, 11); assert.equal(noNotes, 3); assert.equal(failures, 12);
 const summarize = (name, result) => observations.toolCall({...action,name}, [{call_id:'expected',text:JSON.stringify(result)}]);
 assert.match(summarize('app_ticketbooking_flight_test', {status:'success',data:{code:[500],message:['unavailable']}}).outcome, /错误 500.*unavailable/);
 assert.equal(summarize('app_smarthome_control_device_test', {status:'success',data:{code:[0],data:[{success:[false],reason:['offline']}]}}).tone, 'error');
