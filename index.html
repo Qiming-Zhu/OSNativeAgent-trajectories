@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf9f5">
   <title>OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World</title>
-  <meta name="description" content="See how Android agents manage ongoing tasks across apps. Follow six tasks on one Android phone, compare two agents and explore 88 tasks in DynamicWorld.">
+  <meta name="description" content="Why does the agent need the OS? Follow six tasks on one Android phone, compare two agents and explore 88 tasks in DynamicWorld.">
   <meta property="og:title" content="OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World">
-  <meta property="og:description" content="See how agents manage tasks as plans change and decide when to ask for your input. Explore a DynamicWorld timeline and compare recorded Android agents.">
+  <meta property="og:description" content="See how agents manage tasks as plans change and decide when to ask for your input. Explore a DynamicWorld timeline and compare OS-native and MobileClaw.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">
   <meta property="og:image" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/assets/figures/os-native-agents.png">
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">
   <link rel="icon" href="assets/figures/mark.svg">
-  <link rel="stylesheet" href="home.css?v=a09782876d71">
+  <link rel="stylesheet" href="home.css?v=9bde1957bcf8">
   <link rel="stylesheet" href="decisions.css?v=daa93db323f8">
   <link rel="stylesheet" href="findings.css?v=507af887b894">
   <script src="home.js?v=77fc071baf59" defer></script>
@@ -69,7 +69,8 @@
         <p class="eyebrow venue">Accepted at <span>ICLR 2027</span></p>
         <h1 id="title">OS-Native <em>Agents</em></h1>
         <p class="subtitle">Autonomous Task Management<br>in the Dynamic Mobile World</p>
-        <p class="abstract"><strong>OS-native agents manage tasks from start to finish</strong> so you don’t have to keep checking for updates. When a flight is delayed, Android alerts the agent. It checks your deadline, updates your secretary and asks for your approval if a new ticket requires payment.</p>
+        <h2 class="why-os">Why does the agent need the OS?</h2>
+        <p class="abstract">A flight delay can go unnoticed between scheduled checks. The OS alerts the agent as soon as the delay is reported. The agent checks your 3 pm deadline and decides whether to rebook, so you don’t have to keep checking the flight. The OS enforces permissions when the agent acts.</p>
         <div class="authors"><span>Qiming Zhu<sup>1</sup></span> <span>Shunian Chen<sup>1</sup></span> <span>Wentao Ge<sup>1</sup></span> <span>Zhengyang Tang<sup>1</sup></span> <span>Xiaoguang Li<sup>2</sup></span> <span>Pinjia He<sup>1</sup></span> <span>Benyou Wang<sup>1</sup></span></div>
         <p class="affiliations"><span><sup>1</sup> The Chinese University of Hong Kong, Shenzhen</span> <span><sup>2</sup> Independent Researcher</span></p>
         <div class="actions">
@@ -130,7 +131,7 @@
     <div class="wrap body-sections">
     <div id="demo"></div>
     <section id="showcase" class="section demo-section" aria-labelledby="demo-title">
-      <div class="section-heading"><div><p class="eyebrow">DynamicWorld · Home repair</p><h2 id="demo-title">How Android agents manage six tasks on one phone</h2></div>
+      <div class="section-heading"><div><p class="eyebrow">DynamicWorld · Home repair</p><h2 id="demo-title">Managing six tasks on one phone</h2></div>
         <a class="button compact" href="demo/">Trajectory viewer <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
       <p class="section-intro">While a thermostat is offline, a technician says it’s fixed. Maya comes home, and a helper still needs access to a lamp. Select a time to see which tasks each update affects and which instructions still apply.</p>
@@ -194,8 +195,8 @@
     <div id="why"></div>
     <section id="framework" class="section" aria-labelledby="framework-title">
       <p class="eyebrow">Framework</p>
-      <h2 id="framework-title">Why does the agent need the OS?</h2>
-      <p class="section-intro">A booking API lets an agent change a flight. It doesn’t tell the agent when a delay puts your meeting at risk. Android delivers the update, the agent connects it to your deadline, and Android checks what the agent is allowed to do.</p>
+      <h2 id="framework-title">How the agent responds to a flight delay</h2>
+      <p class="section-intro">You asked to arrive before 3 pm and keep your secretary informed. A short delay calls for a message. A longer one may require a new flight. The agent keeps those instructions across both updates and uses Android’s app interfaces to carry them out.</p>
       <div class="method-grid">
         <div class="method-flow">
           <article><span>01</span><div><h3>Notice the delay</h3><p>A monitor listens for flight updates. A short model call decides whether this trip needs attention.</p></div></article>

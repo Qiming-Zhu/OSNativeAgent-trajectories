@@ -1,6 +1,8 @@
 # OS-Native Agents · Trajectory viewer
 
-Explore how Android agents manage tasks over their full lifecycle and decide when they need the user’s attention. Android delivers updates between model calls. The agent matches each update to an ongoing task and acts through app functions under Android’s permission checks.
+## Why does the agent need the OS?
+
+A delay notice only matters in the context of your plans. The OS delivers the notice even when the agent is idle. The agent connects it to your trip, checks your deadline and decides whether to rebook. It acts through app interfaces under the OS’s permission checks.
 
 [Switch between flight delays](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#trip) to see how a scheduled screen check can miss a change. The flight is an illustration. The four scenarios below show recorded runs.
 

@@ -19,7 +19,8 @@ const base = process.env.PROJECT_URL || 'http://127.0.0.1:8766/';
       const brand = document.querySelector('.wordmark');
       const chip = document.querySelector('.venue');
       chip.replaceChildren(brand.querySelector('img'), chip.querySelector('span'));
-      document.querySelector('.abstract').textContent = 'Manage ongoing tasks across apps as plans change.';
+      document.querySelector('.why-os').remove();
+      document.querySelector('.abstract').textContent = 'Why does the agent need the OS?';
     });
     await page.addStyleTag({content:`
       .site-header,.authors,.affiliations,.actions,.trip figcaption,.summary-band,.body-sections,.footer{display:none}

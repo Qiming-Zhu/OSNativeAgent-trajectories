@@ -3858,7 +3858,7 @@
     },
     {
       "path": "assets/figures/os-native-agents.png",
-      "sha256": "e268270cd87b862f6f7ebfc24bdeb79643f6168138f3d51254f5650f4a7172ee"
+      "sha256": "b39c9241cbe70486c3654e170789af920380ba281a795cb076c354d1d9747470"
     },
     {
       "path": "assets/figures/os-native-framework-v2.png",
@@ -3982,7 +3982,7 @@
     },
     {
       "path": "home.css",
-      "sha256": "a09782876d714ab4d997b0bdffb28ecd5c3ce6e01e34c2d1c593d2d5d4082f5e"
+      "sha256": "9bde1957bcf8e8b1f3e63606435e4be82f497a3f1d88e49506841d3e15e41c6b"
     },
     {
       "path": "home.js",
@@ -3990,7 +3990,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "bd0032994b9c582004f37d03104e6130fa9783080100c829aa31c868e603f439"
+      "sha256": "6bd4e7c3e63eb2d9bcd921e4e3ad93385743472d0b36d28b98bf73e10680f9a3"
     },
     {
       "path": "observations.js",

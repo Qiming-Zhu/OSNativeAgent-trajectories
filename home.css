@@ -275,7 +275,9 @@ tr.native{background:#edf7ef;color:var(--teal);font-weight:630}
 .challenge-definitions dt{font-size:15px;font-weight:640}
 .challenge-definitions dd,.challenge-definitions p,.analysis-card p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:6px}
 .result-context{font-size:15px;line-height:1.65;color:var(--muted);margin-bottom:24px;max-width:800px}
-.abstract strong,.section-intro strong{color:var(--teal);font-weight:690}
+.hero-copy .why-os{font-size:clamp(18px,1.6vw,23px);color:var(--teal);letter-spacing:-.035em;margin:24px 0 0;line-height:1.2}
+.why-os + .abstract{margin-top:8px}
+.section-intro strong{color:var(--teal);font-weight:690}
 .resource-section{margin-top:38px}
 .resource-section h3,.subsection-heading,.ablations p{margin-bottom:18px}
 .subsection-heading h3{font-size:26px;letter-spacing:-.04em}
