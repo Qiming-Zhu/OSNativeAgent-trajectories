@@ -10,7 +10,7 @@
     intent_clarification: 'Intent clarification', information_integration: 'Information integration',
     risk_privacy_decision: 'Authorized execution', basic_execution_control: 'Routine execution'
   };
-  const source = 'https://github.com/FreedomIntelligence/OSNativeAgent/tree/paper-release/benchmark/scenarios/';
+  const source = 'https://github.com/FreedomIntelligence/OSNativeAgent/tree/main/benchmark/scenarios/';
   const replay = get('only-replays'), chinese = get('chinese');
   const batch = 6;
   const available = new Set([...document.querySelectorAll('p.story-fallback a')].map(a => new URLSearchParams(a.hash.slice(1)).get('scene')));

@@ -64,7 +64,7 @@ def check():
             require(len(rates) == 3 and round(mean(rates), 1) == row["success"] and
                     round(stdev(rates), 1) == row["success_sample_sd"], model + " / " + system)
     subprocess.run([sys.executable, str(SITE / "scripts/build-tasks.py"), "--check"], check=True)
-    require(read(SITE, "paper.pdf").startswith(b"%PDF-"), "Preprint missing")
+    require("paper.pdf" not in web, "Unexpected paper in site archive")
     print(f"Verified {len(web)} static files, {len(code)} source files, both manifests and the paper results.")
     return web, code
 

@@ -33,15 +33,15 @@ const base = process.env.PROJECT_URL || 'http://127.0.0.1:8766/';
     await page.evaluate(() => {
       window.scrollTo(0,0);
       const brand = document.querySelector('.wordmark');
-      const chip = document.querySelector('.preprint');
-      chip.replaceChildren(brand.querySelector('img'), 'DynamicWorld', chip.querySelector('span'));
-      document.querySelector('.abstract').textContent = 'Delegate once. Stay on track.';
+      const chip = document.querySelector('.venue');
+      chip.replaceChildren(brand.querySelector('img'), chip.querySelector('span'));
+      document.querySelector('.abstract').textContent = 'Manage ongoing tasks across apps as plans change.';
     });
     await page.addStyleTag({content:`
       .site-header,.authors,.affiliations,.actions,.trip figcaption,.summary-band,.body-sections,.footer{display:none}
       .hero{width:1100px;height:630px;padding:0;grid-template-columns:55% 45%}
-      .preprint{font-size:16px;letter-spacing:2px;margin-bottom:36px}
-      .preprint:before{display:none}.preprint img{margin-right:5px;width:40px}
+      .venue{font-size:16px;letter-spacing:2px;margin-bottom:36px}
+      .venue:before{display:none}.venue img{margin-right:5px;width:40px}
       h1{font-size:80px}
       .subtitle{font-size:38px;margin-top:30px}
       .abstract{font-weight:620;font-size:29px;letter-spacing:-.035em;color:var(--teal);margin:34px 0 0}

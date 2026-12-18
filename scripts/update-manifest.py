@@ -55,14 +55,14 @@ def main():
     version_assets()
     paths = [ROOT / name for name in (
         '.nojekyll', 'index.html', 'home.css', 'home.js', 'demo/index.html',
-        'app.js', 'observations.js', 'style.css', 'findings.css', 'findings.js', 'decisions.css', 'stories.js', 'catalog.js', 'paper.pdf')]
+        'app.js', 'observations.js', 'style.css', 'findings.css', 'findings.js', 'decisions.css', 'stories.js', 'catalog.js')]
     for directory in ('data', 'fonts', 'assets/figures'):
         paths.extend(path for path in (ROOT / directory).rglob('*') if path.is_file())
     manifest['files'] = [{'path': path.relative_to(ROOT).as_posix(), 'sha256': sha(path)}
                          for path in sorted(set(paths))]
     manifest['site_build'] = {
         'model_calls': 0, 'phone_actions': 0,
-        'presentation': 'paper homepage with integrated trajectory demo',
+        'presentation': 'project homepage with integrated trajectory demo',
         'source_export_manifest': 'data/export-manifest.json',
         'source_export_manifest_sha256': sha(export),
     }

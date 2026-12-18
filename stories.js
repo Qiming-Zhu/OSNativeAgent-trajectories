@@ -111,7 +111,7 @@
   // to archived steps. A visitor's choice never alters either recorded run.
   const challenges = {
     evening_errands: {
-      title: 'Two orders. One refund.',
+      title: 'Tracking a refund',
       request: 'If the shop cancels my travel adapter, wait for its refund before buying the EU adapter. Spend at most $45 including shipping.',
       updates: [
         ['16:40', 'cubes', 'Packing cubes', 'SM48302', 'Refunded', '$39.99'],
@@ -128,7 +128,7 @@
       ]
     },
     airport_coordination: {
-      title: 'A cancelled flight.',
+      title: 'Handling a flight cancellation',
       request: 'If the airline cancels MU5801, decline its suggested rebooking. I’ll decide how to get home later. Leave the paid ticket as it is.',
       updates: [
         ['17:00', 'ticket', 'Shanghai → Beijing', 'AIR5801 · July 12', 'Paid'],
@@ -141,7 +141,7 @@
       links: [['Compare both decisions', 'return_cancelled&filter=all&n=8&c=11']]
     },
     home_repair: {
-      title: 'Temporary access.',
+      title: 'Managing lamp access',
       request: 'Li Si is already a household member. Let him control the study lamp while he helps. Take back that permission when he finishes.',
       updates: [
         ['17:25', 'lamp', 'Li Si · QQ', 'I still need the lamp.', 'Working'],
@@ -154,7 +154,7 @@
       links: [['See the permission change', 'helper_finished&filter=all&n=1&c=2']]
     },
     cross_district_course: {
-      title: 'A late confirmation.',
+      title: 'Updating the calendar',
       request: 'Put the class on my calendar once the teacher and Li Si agree. If the teacher officially cancels, update the calendar and tell Li Si.',
       updates: [
         ['18:00', 'calendar', 'Teacher · SMS', 'Tomorrow’s class is off.', 'Cancelled'],

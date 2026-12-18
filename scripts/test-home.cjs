@@ -22,13 +22,13 @@ const output = path.join(__dirname, '..', 'preview');
     await page.goto(`${base}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.title(), 'OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World');
-    const pdf = await page.request.get(base + '/paper.pdf');
-    assert(pdf.ok() && (await pdf.body()).toString('ascii',0,5) === '%PDF-');
-    assert.equal(await page.locator('.actions a[href="paper.pdf"]').count(), 1);
-    assert.equal(await page.locator('meta[name="citation_author"]').count(), 7);
+    assert.equal(await page.locator('a[href*="paper.pdf"], #citation').count(), 0);
+    assert.match(await page.locator('.venue').textContent(), /ICLR 2027/);
     for (const [i, arrival] of ['12:30','13:00','13:30'].entries()) {
       await page.locator('.trip-controls button').nth(i).click();
       assert.deepEqual(await page.locator('[data-arrival]').allTextContents(), [arrival, arrival]);
+      assert.match(await page.locator('#gui-note').textContent(), [/approval/, /screens/, /16:30/][i]);
+      assert.match(await page.locator('#trip-note').textContent(), [/approve/, /messaging/, /13:30/][i]);
       assert.equal(await page.locator('#flight').textContent(), i < 2 ? 'CA1234' : 'CA5678');
     }
     for (const [index, label] of ['Flight update', 'Travel task', 'Native capabilities', 'Native trust'].entries()) {
@@ -101,8 +101,6 @@ const output = path.join(__dirname, '..', 'preview');
     assert.equal(await page.locator('#tab-gemini').getAttribute('aria-selected'), 'true');
     await page.keyboard.press('Home');
     assert.equal(await page.locator('#tab-full').getAttribute('aria-selected'), 'true');
-    await page.getByRole('button', { name: 'Copy BibTeX citation' }).click();
-    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /@misc\{zhu2026osnative/);
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate(() => scrollTo(0, 0));
@@ -195,6 +193,6 @@ const output = path.join(__dirname, '..', 'preview');
     }
     assert.deepEqual(errors, []);
     assert.deepEqual(failures, []);
-    console.log(`PASS: paper results, three model tabs, four scenarios and ${deepLinks.length} source-bound moments, keyboard navigation, citation copy, 320/390px layouts, preprint, task search, 21 task replays and old deep links.`);
+    console.log(`PASS: paper results, three model tabs, four scenarios and ${deepLinks.length} source-bound moments, keyboard navigation, venue label, 320/390px layouts, task search, 21 task replays and old deep links.`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

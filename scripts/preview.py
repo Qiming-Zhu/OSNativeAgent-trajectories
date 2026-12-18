@@ -76,7 +76,7 @@ def local_links(text):
         if url.startswith(PROJECT):
             url = "/" + url[len(PROJECT):]
         if url == GITHUB or url.startswith((GITHUB + "/", GITHUB + "#", GITHUB + "?")):
-            suffix = re.sub(r"^/(tree|blob)/paper-release(?=/|[?#]|$)", "", url[len(GITHUB):])
+            suffix = re.sub(r"^/(tree|blob)/main(?=/|[?#]|$)", "", url[len(GITHUB):])
             url = "/code/" + suffix.lstrip("/")
         return m[1] + url
 
@@ -208,8 +208,8 @@ class Preview(BaseHTTPRequestHandler):
                 if name.endswith(".html"):
                     data = local_links(data.decode()).encode()
                 elif name == "catalog.js":
-                    data = data.replace((GITHUB + "/blob/paper-release").encode(), b"/code")
-                    data = data.replace((GITHUB + "/tree/paper-release").encode(), b"/code")
+                    data = data.replace((GITHUB + "/blob/main").encode(), b"/code")
+                    data = data.replace((GITHUB + "/tree/main").encode(), b"/code")
         except (OSError, UnicodeError):
             self.send_error(404)
             return

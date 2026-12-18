@@ -24,7 +24,7 @@ const base = (process.env.PROJECT_URL || 'http://127.0.0.1:8766').replace(/\/$/,
     const panel = page.locator('#findings');
     await panel.waitFor();
     assert.equal(fetches, 1);
-    assert.equal(await panel.getByRole('link').getAttribute('href'), 'paper.pdf#page=9');
+    assert.equal(await panel.getByRole('link').getAttribute('href'), 'data/dynamicworld-results.json');
     assert.deepEqual(await panel.locator('label small').allTextContents(),
       ['19 tasks', '22 tasks', '23 tasks', '24 tasks']);
     const choices = panel.getByRole('radio');

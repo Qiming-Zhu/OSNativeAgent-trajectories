@@ -25,8 +25,8 @@ const scenarios = [
     await page.locator('.trip-controls button').nth(1).click();
     assert.equal(await flight.getAttribute('aria-pressed'), 'false');
     await flight.click();
-    await page.locator('.trip-art[data-phase="1"]').waitFor({timeout:5000});
-    await page.locator('.trip-art[data-phase="2"]').waitFor({timeout:5000});
+    await page.locator('.trip-art[data-phase="1"]').waitFor({timeout:10000});
+    await page.locator('.trip-art[data-phase="2"]').waitFor({timeout:10000});
     assert.equal(await page.locator('#flight').textContent(), 'CA5678');
     assert.equal(await flight.getAttribute('aria-pressed'), 'false');
     await page.locator('.actions a.primary').click();

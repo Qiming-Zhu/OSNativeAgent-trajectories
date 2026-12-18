@@ -77,20 +77,21 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
 // agent's resulting itinerary, not a synthetic trajectory or a live session.
 (() => {
   const phases = [
-    ['Booked', 'CA1234', '12:30', 'Booking confirmed', 'The user approves payment before booking.'],
-    ['Delayed 30 min', 'CA1234', '13:00', 'Still on schedule', 'The agent sends a new ETA and keeps the flight.'],
-    ['Delayed 4 hours', 'CA5678', '13:30', 'Rebooked in time', 'The original flight would arrive at 16:30, after the meeting.']
+    ['Booked', 'CA1234', '12:30', 'Booking confirmed', 'Pays through the app without a separate approval check.', 'Android asks you to approve payment before booking.'],
+    ['Delayed 30 min', 'CA1234', '13:00', 'Still on schedule', 'Opens several screens to check the flight and send an update.', 'Calls the messaging app directly to share the new arrival time.'],
+    ['Delayed 4 hours', 'CA5678', '13:30', 'Rebooked in time', 'Misses the delay between checks. Arrival slips to 16:30.', 'Android alerts the agent in time to rebook for 13:30.']
   ];
   const art = document.querySelector('.trip-art');
   const buttons = [...document.querySelectorAll('.trip-controls button')];
   function showPhase(i) {
-    const [message, flight, arrival, decision, note] = phases[i];
+    const [message, flight, arrival, decision, gui, note] = phases[i];
     buttons.forEach((tab, j) => tab.setAttribute('aria-pressed', String(j === i)));
     art.dataset.phase = i;
     document.getElementById('change').textContent = message;
     document.getElementById('flight').textContent = flight;
     document.querySelectorAll('[data-arrival]').forEach(span => { span.textContent = arrival; });
     document.getElementById('decision').textContent = decision;
+    document.getElementById('gui-note').textContent = gui;
     document.getElementById('trip-note').textContent = note;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       ['.flight', '.boarding', '.ok', '.message'].forEach((selector, index) => {
@@ -111,7 +112,7 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
   function advance(i) {
     showPhase(i);
     if (i === phases.length - 1) return stop();
-    timer = setTimeout(() => advance(i + 1), 2800);
+    timer = setTimeout(() => advance(i + 1), 6500);
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => {
     stop(); showPhase(i);

@@ -3858,7 +3858,7 @@
     },
     {
       "path": "assets/figures/os-native-agents.png",
-      "sha256": "3db3a36bd8ba627086aa13ccab87628d864cc239dc1262e4fbb821700d69c85c"
+      "sha256": "e268270cd87b862f6f7ebfc24bdeb79643f6168138f3d51254f5650f4a7172ee"
     },
     {
       "path": "assets/figures/os-native-framework-v2.png",
@@ -3874,7 +3874,7 @@
     },
     {
       "path": "assets/figures/refund-decision.png",
-      "sha256": "48c5081ab76997aa43de7d6ba623580303b4d86c4505aaabeebf4c1b1afcdda1"
+      "sha256": "ccda62d1d0cc34c379b5e398f8784ce2c56921bfd6402a5c7a12ba9db0486fdc"
     },
     {
       "path": "assets/figures/task-coordination.png",
@@ -3886,7 +3886,7 @@
     },
     {
       "path": "catalog.js",
-      "sha256": "99e678dc00de0b9b2f4b62a06398ddd6e0535170865ad2a74b6b03a61c40c523"
+      "sha256": "76fc2cca604e1281120b04983c15934eb0ed55ada4e268335776debef52c8dd9"
     },
     {
       "path": "data/airport_coordination.json",
@@ -3942,7 +3942,7 @@
     },
     {
       "path": "demo/index.html",
-      "sha256": "39ac7425aab914a1e2de2d365c6a6ea2ea8eeece806177d9c27efea35465607e"
+      "sha256": "50918cf24e07e1b561ab319e0e0112426fa5684cd9a205432c6b06f1664ad0d0"
     },
     {
       "path": "findings.css",
@@ -3950,7 +3950,7 @@
     },
     {
       "path": "findings.js",
-      "sha256": "6bffad4d70d0ad0f90983806c68c68deb8da5b6d665aba47aff059cc1c70bf3e"
+      "sha256": "9e555a33a113921b881b93b60a2ea2a3cd164e1b59ef72dac51fc0305d35c037"
     },
     {
       "path": "fonts/OFL.txt",
@@ -3982,27 +3982,23 @@
     },
     {
       "path": "home.css",
-      "sha256": "cd1416e9439c80f51cc285d03764e76794f2ba7c0a7d4ec786d71e79f79b40d8"
+      "sha256": "f775dd8f8e00d7f40f2788f63d28f75be3e44820da9428acf7bb76d6cabbe357"
     },
     {
       "path": "home.js",
-      "sha256": "a066c3235a62343e0653054484265697f0afd42d096780fa539a8177ef21f1fc"
+      "sha256": "77fc071baf59c809429f2759e85557d5c51a7efecf503867846920e06255e884"
     },
     {
       "path": "index.html",
-      "sha256": "a57ceab252adc6e654bdedad16fe6d3c6866a937b1628172fa396038e3939055"
+      "sha256": "47f3395841f76d5ca28aef7340d3c47c6ed08afbd6e63f992e312f0a301be77e"
     },
     {
       "path": "observations.js",
       "sha256": "6596d0fa6636401279a7d7b2534dfa8d40d48ad7f193df8548847bc9c83c6924"
     },
     {
-      "path": "paper.pdf",
-      "sha256": "32c9c97da0b7ea27063aa5147b79555e64ed766e82ca20717e3fc24d33f4808f"
-    },
-    {
       "path": "stories.js",
-      "sha256": "b2769c17eec0c9ee0397ce1518d10089114dd2d06323730b929162aec3fd2b9f"
+      "sha256": "e96e25afe3d4786dbd70a6af1ea4a2af04858e56fc58e13cb2619d43980c4cbb"
     },
     {
       "path": "style.css",
@@ -4013,7 +4009,7 @@
   "site_build": {
     "model_calls": 0,
     "phone_actions": 0,
-    "presentation": "paper homepage with integrated trajectory demo",
+    "presentation": "project homepage with integrated trajectory demo",
     "source_export_manifest": "data/export-manifest.json",
     "source_export_manifest_sha256": "6c6d538dc37385dbaf2037545ed9201f6c4e2d26a39d8d94f8bfabac599c9dcf"
   }

@@ -19,7 +19,7 @@
     root.innerHTML = `
       <div class="f-top">
         <div>
-          <span class="model-badge">GPT-5.4 · <a href="paper.pdf#page=9">Table 3 ↗</a></span>
+          <span class="model-badge">GPT-5.4 · <a href="data/dynamicworld-results.json">Data ↗</a></span>
           <h3>Task success by changes after delegation</h3>
         </div>
         <div class="f-tabs" role="group" aria-label="Compare GPT-5.4 results">
