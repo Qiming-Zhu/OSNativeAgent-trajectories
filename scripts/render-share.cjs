@@ -11,25 +11,9 @@ const base = process.env.PROJECT_URL || 'http://127.0.0.1:8766/';
     const page = await browser.newPage({viewport:{width:1200, height:630}});
     await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     await page.goto(base, {waitUntil:'networkidle'});
-    await page.locator('#story-showcase[data-view="question"]').waitFor();
-    const layout = await page.addStyleTag({content:`
-      .body-sections{width:1200px;max-width:none}
-      .decision{--pad:44px;min-height:398px;grid-template-columns:48% 52%}
-      .decision-title{font-size:38px}
-      .decision-label{font-size:14px}
-      .decision-request{font-size:19px;line-height:1.5}
-      .response{padding-top:22px}
-      .decision-actions{display:none}
-      .choice{font-size:17px}
-      .update-note{padding-block:25px}
-      .update-item strong,.update-state strong{font-size:20px}
-      .update-note svg{width:68px;height:68px}
-      .update-state span,.update-item small{font-size:14px}
-      .site-header{position:static}
-    `});
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('#story-panel').screenshot({path:path.resolve(__dirname,'../assets/figures/refund-decision.png')});
-    await layout.evaluate(style => style.remove());
+    await page.addStyleTag({content: '.site-header{position:static}'});
+    await page.locator('.timeline').screenshot({path:path.resolve(__dirname,'../assets/figures/task-timeline.png')});
     await page.evaluate(() => {
       window.scrollTo(0,0);
       const brand = document.querySelector('.wordmark');

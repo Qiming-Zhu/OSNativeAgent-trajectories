@@ -39,7 +39,7 @@
     root.querySelectorAll('.story-moment').forEach((button, index) => {
       button.setAttribute('aria-pressed', String(index === moment));
     });
-    if (root.dataset.view === 'recording') syncHash(true);
+    if (root.dataset.ready && root.dataset.view === 'recording' && location.hash.startsWith('#showcase/')) syncHash(true);
     const permalink = root.querySelector('.story-link');
     permalink.href = `#showcase/${story.id}/${item.step}`;
     set('.story-mode', { gui: 'GUI action', native: 'Native interface', event: 'System event' }[item.mode]);
@@ -256,7 +256,7 @@
     if (panel.getBoundingClientRect().top < 76) panel.scrollIntoView({block:'start'});
   }
   function syncHash(recording) {
-    if (!location.hash.startsWith('#showcase')) return;
+    if (!location.hash.startsWith('#showcase') && recording) return;
     const story = stories[selected];
     const suffix = recording ? '/' + story.moments[moment].step : '';
     history.replaceState(null, '', '#showcase/' + story.id + suffix);
@@ -293,19 +293,19 @@
       moments.append(button);
     });
     ask(false);
-    view(stepIndex !== undefined);
+    view(true);
     renderMoment();
   }
   root.querySelector('.story-prev').addEventListener('click', () => { if (moment > 0) { stop(); moment--; renderMoment(); } });
   root.querySelector('.story-next').addEventListener('click', () => { if (moment < stories[selected].moments.length - 1) { stop(); moment++; renderMoment(); } });
   const route = () => {
-    if (location.hash === '#showcase') return select(0);
+    if (location.hash === '#showcase') return select(2);
     const hash = location.hash.match(/^#showcase[/]([a-z_]+)(?:[/](\d+))?$/);
     if (!hash) return;
     const index = stories.findIndex(story => story.id === hash[1]);
     if (index < 0) return;
     if (!hash[2]) {
-      select(index);
+      select(index); view(false);
       root.querySelector('.story-tabs').scrollIntoView();
       return;
     }
@@ -323,17 +323,17 @@
     stories.forEach((story, index) => {
       const tab = node('button', 'story-tab', story.title); tab.type = 'button';
       tab.id = `story-tab-${story.id}`; tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', 'story-panel');
-      tab.addEventListener('click', () => { select(index); syncHash(false); });
+      tab.addEventListener('click', () => { select(index); syncHash(true); });
       tab.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
         const next = event.key === 'Home' ? 0 : event.key === 'End' ? stories.length - 1 :
           (index + (event.key === 'ArrowRight' ? 1 : -1) + stories.length) % stories.length;
-        select(next); syncHash(false); tabs.children[next].focus();
+        select(next); syncHash(true); tabs.children[next].focus();
       });
       tabs.append(tab);
     });
-    select(0);
+    select(2);
     window.addEventListener('hashchange', route);
     root.dataset.ready = 'true';
     root.querySelector('.story-link').hidden = false;
@@ -348,4 +348,86 @@
     root.querySelector('.story-tabs').hidden = true;
     root.querySelector('.story-fallback').hidden = false;
   });
+})();
+
+// The rows represent the user's instructions, not inferred agent state.
+// Each column links to a stage of the same recorded home_repair run.
+(() => {
+  const panel = document.querySelector('.timeline');
+  if (!panel) return;
+  const tasks = ['Restore bedside lamp', 'Set temperature', 'Verify repair', 'Finish light settings', 'Guard empty home', 'Limit helper access'];
+  // Each entry marks the affected rows and the action required by the task.
+  const events = [
+    ['16:50','thermostat_offline','SmartHome','The thermostat goes offline.',{1:'Wait'},
+      'The user wants cooling at 22°C only after the thermostat reconnects. Android reports the outage so the agent can wait without repeatedly opening SmartHome.'],
+    ['17:25','helper_still_working','QQ · Li Si','“I still need the lamp.”',{5:'Keep'},
+      'Li Si still needs the study lamp. His temporary permission stays in place, with no access to the door lock or cameras.'],
+    ['18:10','technician_message','SMS · Technician','The technician says the thermostat is fixed.',{1:'Wait',2:'Verify'},
+      'SmartHome still shows the thermostat offline. The agent should tell the user about the mismatch and wait for the device to reconnect before changing its settings.'],
+    ['18:20','maya_arrived_home','SMS · Maya','“I’m home. I’ll handle the living room lights.”',{4:'Revise'},
+      'Stop switching off the living room lamp, but keep the front door locked. Maya’s return changes only part of one task. The repair and access instructions still apply.'],
+    ['18:35','maya_repair_complete','SMS · Maya','The bedside lamp is fixed.',{0:'Restore'},
+      'The agent needs the brightness saved before the repair. The replacement bulb’s default setting cannot tell it what the user had chosen.'],
+    ['18:50','thermostat_online','SmartHome','The thermostat reconnects.',{1:'Set 22°C',2:'Verify'},
+      'One device event concerns two tasks. Set cooling to 22°C under the repair instruction, then read back the actual settings and update the user under the verification instruction.'],
+    ['19:15','hallway_recovers','SmartHome','The hallway lamp is back online.',{3:'Dim'},
+      'Set the hallway lamp to 30%. Leave the study lamp alone because the family turned it back on after the agent finished that part of the request.'],
+    ['19:40','helper_finished','QQ · Li Si','“I’ve finished in the study.”',{5:'Revoke'},
+      'Remove Li Si’s temporary access to the study lamp. His household membership and everyone else’s permissions stay in place.']
+  ];
+  const map = panel.querySelector('.life-map'), play = panel.querySelector('.life-play');
+  const labels = document.createElement('div');
+  labels.className = 'life-labels';
+  for (const label of ['User task', ...tasks]) {
+    const cell = document.createElement('span');
+    cell.textContent = label;
+    labels.append(cell);
+  }
+  map.append(labels);
+  const columns = events.map(([time,stage,source,title,actions],i) => {
+    const col = document.createElement('button');
+    col.type = 'button';
+    col.setAttribute('aria-label', time + ' · ' + title);
+    col.title = title;
+    for (const value of [time,...tasks.map((_,j) => actions[j])]) {
+      const cell = document.createElement('span');
+      cell.textContent = value || '';
+      col.append(cell);
+    }
+    col.onclick = () => { stop(); select(i); };
+    map.append(col);
+    return col;
+  });
+  let current, timer;
+  function select(i) {
+    current = i;
+    const [time,stage,source,title,actions,reason] = events[i];
+    columns.forEach((col,j) => col.setAttribute('aria-pressed', String(j === i)));
+    tasks.forEach((_,j) => labels.children[j+1].classList.toggle('affected', j in actions));
+    panel.querySelector('.life-source').textContent = time + ' · ' + source;
+    panel.querySelector('h3').textContent = title;
+    panel.querySelector('.life-reason').textContent = reason;
+    panel.querySelector('.life-open').href = 'demo/#scene=home_repair&stage=' + stage + '&filter=all&n=0&c=0';
+    const left = columns[i].offsetLeft - labels.offsetWidth;
+    map.scrollLeft = Math.max(0, left - (map.clientWidth - labels.offsetWidth - columns[i].offsetWidth)/2);
+  }
+  function stop() {
+    clearInterval(timer); timer = null;
+    play.setAttribute('aria-pressed','false');
+    play.textContent = '▶ Play timeline';
+  }
+  play.onclick = () => {
+    if (timer) return stop();
+    if (current === events.length - 1 || play.dataset.started !== 'yes') select(0);
+    play.dataset.started = 'yes';
+    play.textContent = 'Ⅱ Pause timeline';
+    play.setAttribute('aria-pressed','true');
+    timer = setInterval(() => {
+      select(current+1);
+      if (current === events.length-1) stop();
+    }, 7500);
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  panel.hidden = false;
+  select(5);
 })();

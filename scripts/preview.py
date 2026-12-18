@@ -58,7 +58,7 @@ def inventory():
     tracked = subprocess.check_output(["git", "-C", CODE, "ls-files", "-z"]).decode()
     code = set(tracked.rstrip("\0").split("\0"))
     code.update({"CITATION.cff", "docs/assets/framework-figure-2.png",
-                 "docs/assets/dynamicworld-figure-3.png", "docs/assets/refund-decision.png"})
+                 "docs/assets/dynamicworld-figure-3.png", "docs/assets/task-timeline.png"})
     children = defaultdict(set)
     for file in code:
         part = file

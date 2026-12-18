@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf9f5">
   <title>OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World</title>
-  <meta name="description" content="See how Android agents manage ongoing tasks across apps. Try four decisions from recorded Android tasks, compare two agents and explore 88 tasks in DynamicWorld.">
+  <meta name="description" content="See how Android agents manage ongoing tasks across apps. Follow six tasks on one Android phone, compare two agents and explore 88 tasks in DynamicWorld.">
   <meta property="og:title" content="OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World">
-  <meta property="og:description" content="See how agents manage tasks as plans change and decide when to ask for your input. Try four decisions from DynamicWorld and compare recorded Android agents.">
+  <meta property="og:description" content="See how agents manage tasks as plans change and decide when to ask for your input. Explore a DynamicWorld timeline and compare recorded Android agents.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">
   <meta property="og:image" content="https://qiming-zhu.github.io/OSNativeAgent-trajectories/assets/figures/os-native-agents.png">
@@ -16,12 +16,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">
   <link rel="icon" href="assets/figures/mark.svg">
-  <link rel="stylesheet" href="home.css?v=f775dd8f8e00">
+  <link rel="stylesheet" href="home.css?v=a09782876d71">
   <link rel="stylesheet" href="decisions.css?v=daa93db323f8">
   <link rel="stylesheet" href="findings.css?v=507af887b894">
   <script src="home.js?v=77fc071baf59" defer></script>
   <script src="findings.js?v=9e555a33a113" defer></script>
-  <script src="stories.js?v=e96e25afe3d4" defer></script>
+  <script src="stories.js?v=b927abb222e8" defer></script>
   <script src="catalog.js?v=76fc2cca604e" defer></script>
   <noscript><style>.model-tabs,.copy-button,.menu-toggle,.trip-actions,.story-moments{display:none!important}.site-header nav{display:flex;flex-wrap:wrap}.site-header{position:static}</style></noscript>
 </head>
@@ -59,7 +59,7 @@
     <a class="wordmark" href="./"><img src="assets/figures/mark.svg" width="33" height="33" alt="">OS-Native Agents</a>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
     <nav aria-label="Main navigation" id="navigation">
-      <a href="#showcase">Showcase</a><a href="#framework">Framework</a><a href="#results">Results</a><a href="#dynamicworld">DynamicWorld</a><a href="demo/">Replay</a>
+      <a href="#showcase">Task timeline</a><a href="#framework">Framework</a><a href="#results">Results</a><a href="#dynamicworld">DynamicWorld</a><a href="demo/">Replay</a>
       <a class="nav-code" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/main"><svg class="icon"><use href="#git"/></svg> GitHub ↗</a>
     </nav>
   </div></header>
@@ -73,7 +73,7 @@
         <div class="authors"><span>Qiming Zhu<sup>1</sup></span> <span>Shunian Chen<sup>1</sup></span> <span>Wentao Ge<sup>1</sup></span> <span>Zhengyang Tang<sup>1</sup></span> <span>Xiaoguang Li<sup>2</sup></span> <span>Pinjia He<sup>1</sup></span> <span>Benyou Wang<sup>1</sup></span></div>
         <p class="affiliations"><span><sup>1</sup> The Chinese University of Hong Kong, Shenzhen</span> <span><sup>2</sup> Independent Researcher</span></p>
         <div class="actions">
-          <a class="button primary" href="#showcase"><svg class="icon"><use href="#play"/></svg>Try a task</a>
+          <a class="button primary" href="#showcase"><svg class="icon"><use href="#play"/></svg>Explore the timeline</a>
           <a class="button" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/main"><svg class="icon"><use href="#git"/></svg>Code</a>
         </div>
       </div>
@@ -130,10 +130,21 @@
     <div class="wrap body-sections">
     <div id="demo"></div>
     <section id="showcase" class="section demo-section" aria-labelledby="demo-title">
-      <div class="section-heading"><div><p class="eyebrow">Showcase</p><h2 id="demo-title">What would you do next?</h2></div>
+      <div class="section-heading"><div><p class="eyebrow">DynamicWorld · Home repair</p><h2 id="demo-title">How Android agents manage six tasks on one phone</h2></div>
         <a class="button compact" href="demo/">Trajectory viewer <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
-      <p class="section-intro">Choose how to handle an update, then see what OS-native and MobileClaw actually did. Both used GPT-5.4.</p>
+      <p class="section-intro">While a thermostat is offline, a technician says it’s fixed. Maya comes home, and a helper still needs access to a lamp. Select a time to see which tasks each update affects and which instructions still apply.</p>
+      <div class="timeline" hidden>
+        <div class="life-top"><button class="life-play" type="button" aria-pressed="false">▶ Play timeline</button><span>Selected events in scenario time</span></div>
+        <div class="life-map" role="group" aria-label="Select a home repair event"></div>
+        <div class="life-detail" aria-live="polite" aria-atomic="true">
+          <div><p class="life-source"></p><h3></h3></div>
+          <div><p class="life-reason"></p><a class="life-open">Compare both agents at this event ↗</a></div>
+        </div>
+        <div class="life-score"><span>GPT-5.4 · Tasks completed in this run</span><strong>OS-native 6/6</strong><strong>MobileClaw 3/6</strong></div>
+      </div>
+      <h3 class="life-more">Recorded actions across four scenarios</h3>
+      <p class="section-intro">Inspect the phone screen or tool result at each step. You can also try the decision yourself before checking how each agent responded.</p>
       <div id="story-showcase" class="story-showcase">
         <div class="story-tabs" role="tablist" aria-label="Choose a recorded scenario" hidden><button id="story-tab-evening_errands" role="tab" aria-selected="true" aria-controls="story-panel">Refund and replacement</button></div>
         <div id="story-panel" class="story-panel" role="tabpanel" aria-labelledby="story-tab-evening_errands">
@@ -158,7 +169,7 @@
             </div>
           </div>
           <div class="story-copy">
-            <button class="back-to-case" type="button" hidden>← Back to the question</button>
+            <button class="back-to-case" type="button" hidden>Try this decision</button>
             <p class="story-apps">Shopping · Payments</p><h3 class="story-heading">Wait for the right refund</h3>
             <p class="story-task">T072 · OS-native 1/1 · MobileClaw 0/1</p><blockquote class="story-request">If the shop cancels my travel adapter, wait for that refund before buying the EU adapter. Use my saved home address and default card. Spend at most $45 including shipping. Another order for the same amount is also awaiting a refund.</blockquote>
             <div class="story-moments" aria-label="Selected moments"></div>

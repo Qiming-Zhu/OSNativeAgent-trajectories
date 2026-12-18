@@ -46,7 +46,7 @@ def check():
         for item in data["files"] + data["images"]:
             file = item["path"]
             require(file in web and sha(read(SITE, file)) == item["sha256"], f"Hash mismatch for {file}")
-    for name in ("framework-figure-2.png", "dynamicworld-figure-3.png", "refund-decision.png"):
+    for name in ("framework-figure-2.png", "dynamicworld-figure-3.png", "task-timeline.png"):
         require(read(SITE, "assets/figures/" + name) == read(CODE, "docs/assets/" + name), name)
     for case in json.loads(read(SITE, "data/showcase.json"))["examples"]:
         thumbnail = case["thumbnail"]

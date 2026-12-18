@@ -111,8 +111,8 @@ const output = path.join(__dirname, '..', 'preview');
     const stories = await (await page.request.get(`${base}/data/stories.json`)).json();
     assert.equal(stories.stories.length, 4);
     await page.locator('#story-showcase[data-ready=true]').waitFor();
-    assert.equal(await page.locator('[role="tab"][aria-controls="story-panel"][aria-selected="true"]').textContent(), 'Refund and replacement');
-    await page.locator('.reveal').click();
+    assert.equal(await page.locator('[role="tab"][aria-controls="story-panel"][aria-selected="true"]').textContent(), 'Home repair');
+    await page.locator('#story-tab-evening_errands').click();
     await page.locator('.story-play').click();
     assert.equal(await page.locator('#story-showcase').getAttribute('data-step'), '92');
     await page.locator('.story-play').click();
@@ -123,7 +123,6 @@ const output = path.join(__dirname, '..', 'preview');
     const deepLinks = [], insights = [];
     for (const story of stories.stories) {
       await page.getByRole('tab', {name:story.title,exact:true}).click();
-      await page.locator('.reveal').click();
       insights.push(await page.locator('.story-insight a').getAttribute('href'));
       const scene = await (await page.request.get(`${base}/data/${story.id}.json`)).json();
       const taskIds = story.task.split('–').map(id => id.replace('T', 'v4_t'));

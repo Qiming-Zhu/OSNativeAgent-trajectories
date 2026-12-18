@@ -20,7 +20,6 @@ const root = path.join(__dirname, '..');
     const examples = [];
     for (const story of data.stories) {
       await page.getByRole('tab', { name: story.title, exact: true }).click();
-      await page.locator('.reveal').click();
       await page.waitForFunction(() => [...document.querySelectorAll('.story-visual img')].every(img => img.complete && img.naturalWidth > 0));
       const selected = story.moments[story.default];
       assert.equal(await page.locator('#story-showcase').getAttribute('data-scene'), story.id);

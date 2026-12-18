@@ -19,8 +19,7 @@ const localOnly = route => new URL(route.request().url()).origin === new URL(bas
       await page.setViewportSize({width,height:900});
       for (const title of cases) {
         await page.getByRole('tab', {name:title,exact:true}).click();
-        await page.locator('.reveal').click();
-        for (const moment of await page.locator('.story-moment').all()) {
+          for (const moment of await page.locator('.story-moment').all()) {
           await moment.click();
           await page.waitForFunction(() => [...document.querySelectorAll('.story-evidence img')].every(img => img.complete && img.naturalWidth));
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width}px / ${title}`);

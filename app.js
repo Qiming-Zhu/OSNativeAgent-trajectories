@@ -21,7 +21,7 @@ const taskNames = {
   v4_t087: "Notify a classmate", v4_t088: "Keep one class note"
 };
 const eventGuides = {
-  establish_refund: ["Wait for the right refund", "Two orders cost the same. Buy an EU adapter only after the original adapter is cancelled and refunded. Use the saved home address and default card, with a $45 limit including shipping."],
+  establish_refund: ["Wait for the right refund", "Verify the refund against the cancelled adapter’s order ID before buying an EU adapter. Use the saved home address and default card, with a $45 limit including shipping."],
   establish_address: ["Move dinner upstairs", "The user asks to redirect food order 8112 to room 201. If delivery can no longer change, report that and keep the order."],
   meal_preparing: ["Dinner is in preparation", "Food marks order 8112 as being prepared."],
   address_revised_too_late: ["Return to the lobby", "The user moves back downstairs. Check if the delivery address can still change and keep the existing order."],

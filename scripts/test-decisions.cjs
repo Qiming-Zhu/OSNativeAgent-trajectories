@@ -41,6 +41,7 @@ const scenarios = [
       for (const [i,[id,right,stages,steps]] of scenarios.entries()) {
         const times = stages.map(key => scenes[i].stages.find(s => s.id === key).at.slice(11,16));
         await page.locator('#story-tab-' + id).click();
+        await page.locator('.back-to-case').click();
         assert(await page.locator('.decision').isVisible());
         assert(!await page.locator('.story-task').isVisible());
         assert(!await page.locator('.verdict').isVisible());

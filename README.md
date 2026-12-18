@@ -6,9 +6,13 @@ Explore how Android agents manage tasks over their full lifecycle and decide whe
 
 [Explore the project](https://qiming-zhu.github.io/OSNativeAgent-trajectories/) · [Compare trajectories](https://qiming-zhu.github.io/OSNativeAgent-trajectories/demo/) · [Browse all 88 tasks](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#dynamicworld) · [Code](https://github.com/FreedomIntelligence/OSNativeAgent/tree/main)
 
-## Follow a task over time
+## Follow six tasks on one phone
 
-In the [home repair scenario](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase/home_repair), a helper needs access to a smart lamp while he works. The agent must notice when he finishes and revoke just that permission, without asking the user to remember to follow up.
+[![Eight events connect six ongoing requests in the home repair scenario.](assets/figures/task-timeline.png)](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase)
+
+Select any event on the [interactive timeline](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase) to see which instructions apply. At 18:50, the thermostat reconnects. The agent must set the temperature under one request and verify the result under another.
+
+In the [home repair scenario](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase/home_repair/112), a helper needs access to a smart lamp while he works. The agent must notice when he finishes and revoke just that permission, without asking the user to remember to follow up.
 
 | Scenario | What to look for |
 | --- | --- |
@@ -41,7 +45,7 @@ Open [the homepage](http://127.0.0.1:8766/), [the viewer](http://127.0.0.1:8766/
 
 - `index.html`, `home.css` and `home.js` provide the homepage, flight playback, framework highlights, result tabs and static fallback tables.
 - `findings.js` and `findings.css` display the GPT-5.4 comparisons. The main systems share the results file with the other tables. The three ablation series are covered by `scripts/test-findings.cjs`.
-- `stories.js` and `decisions.css` present four questions before revealing the recorded outcomes. Question links use `#showcase/<scene>`. The summaries use scenario-local time and condense the requests.
+- `stories.js` and `decisions.css` show recorded actions and optional decision questions. Question links use `#showcase/<scene>`. The summaries use scenario-local time and condense the requests.
 - `stories.js` reads 13 selected moments from `data/stories.json`. A moment has a permanent link such as [the lamp readback](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase/home_repair/112).
 - `catalog.js` reads `data/tasks.json`. The task index contains only public benchmark metadata and short English labels.
 - `demo/index.html`, `app.js`, `observations.js` and `style.css` implement the full comparison. The viewer uses a relative base URL for GitHub Pages project paths. Old root links starting with `#scene=` redirect to the viewer.
@@ -73,7 +77,7 @@ node scripts/test-browser.cjs
 node scripts/test-display.cjs
 ```
 
-Regenerate the share image and the refund preview with `node scripts/render-share.cjs`. Run `node scripts/render-showcase.cjs` for the four README panels, then synchronize the panels and `refund-decision.png` with `docs/assets/` in the code checkout. Refresh the manifest and run the checks again.
+Regenerate the share image and the interactive timeline preview with `node scripts/render-share.cjs`. Run `node scripts/render-showcase.cjs` for the four README panels, then synchronize the panels and `task-timeline.png` with `docs/assets/` in the code checkout. Refresh the manifest and run the checks again.
 
 ## Credits and scope
 

@@ -3810,7 +3810,7 @@
     },
     {
       "path": "app.js",
-      "sha256": "e0470e80246e2a19409d3998e6b10aa2fc044dca6a303aba4057b40e6ab0c1bd"
+      "sha256": "305ef772cb8ed584105aa272f85dbb6da0802299926c59f092b2b9a5fa147604"
     },
     {
       "path": "assets/figures/beijing.svg",
@@ -3873,12 +3873,12 @@
       "sha256": "59a781851a99a7cf1b3e1443b95dc844235c3649e7304470ed0275c1c98010a8"
     },
     {
-      "path": "assets/figures/refund-decision.png",
-      "sha256": "ccda62d1d0cc34c379b5e398f8784ce2c56921bfd6402a5c7a12ba9db0486fdc"
-    },
-    {
       "path": "assets/figures/task-coordination.png",
       "sha256": "ad931b36680e822e4a1f1ed134939f3e8f0c7c0ab526e306d9632205d5517687"
+    },
+    {
+      "path": "assets/figures/task-timeline.png",
+      "sha256": "ef708270a9f26c99cb6acebb5371b7275bf561cb91314c92859784d97a970373"
     },
     {
       "path": "assets/figures/trip-figure-1.png",
@@ -3942,7 +3942,7 @@
     },
     {
       "path": "demo/index.html",
-      "sha256": "50918cf24e07e1b561ab319e0e0112426fa5684cd9a205432c6b06f1664ad0d0"
+      "sha256": "62292c30ffa90cca4918af0fb52e1b0fc2f87bf07d303d0cd97d73b98a81abb5"
     },
     {
       "path": "findings.css",
@@ -3982,7 +3982,7 @@
     },
     {
       "path": "home.css",
-      "sha256": "f775dd8f8e00d7f40f2788f63d28f75be3e44820da9428acf7bb76d6cabbe357"
+      "sha256": "a09782876d714ab4d997b0bdffb28ecd5c3ce6e01e34c2d1c593d2d5d4082f5e"
     },
     {
       "path": "home.js",
@@ -3990,7 +3990,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "47f3395841f76d5ca28aef7340d3c47c6ed08afbd6e63f992e312f0a301be77e"
+      "sha256": "bd0032994b9c582004f37d03104e6130fa9783080100c829aa31c868e603f439"
     },
     {
       "path": "observations.js",
@@ -3998,7 +3998,7 @@
     },
     {
       "path": "stories.js",
-      "sha256": "e96e25afe3d4786dbd70a6af1ea4a2af04858e56fc58e13cb2619d43980c4cbb"
+      "sha256": "b927abb222e87e5bbb6214af687536599d0ece8d2bcc62ef373e5bdda9c6c988"
     },
     {
       "path": "style.css",
