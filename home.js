@@ -156,10 +156,10 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
   const caption = document.querySelector('.architecture-caption');
   const tabs = [...controls.querySelectorAll('button')];
   const notes = [
-    [62,137,322,242,'Flight update', 'Android delivers a delay to the monitor. It checks whether the travel task needs attention.'],
-    [509,137,328,242,'Travel task', 'The agent resumes the travel session with its 15:00 deadline. Home and health tasks keep separate histories.'],
-    [1029,488,514,117,'Native capabilities', 'The agent can call AppFunctions to rebook and use the GUI when an app lacks a native operation.'],
-    [63,439,1480,37,'Native trust', 'Android can mask a card number and ask the user to approve payment before the action goes through.']
+    [509,137,328,242,'Task records', 'Each task has its own history. A single event can resume several tasks without merging their instructions.'],
+    [62,137,322,242,'Native state', 'Monitors listen for relevant changes between model calls and pass events to the agent.'],
+    [1029,488,514,117,'Native capabilities', 'The agent combines operations across apps and system services to carry out a task.'],
+    [63,439,1480,37,'Native trust', 'The OS enforces access checks and requests user approval for supported sensitive operations.']
   ];
   function highlight(i) {
     const [x, y, width, height, title, note] = notes[i];
@@ -179,7 +179,7 @@ if (new URLSearchParams(location.hash.slice(1)).has('scene')) {
 // space. Keep that initial destination aligned until the visitor takes over.
 (() => {
   const target = document.getElementById(location.hash.slice(1));
-  if (!target?.matches('main section') || !('ResizeObserver' in window)) return;
+  if (!target?.matches('main section, #showcase') || !('ResizeObserver' in window)) return;
   const controller = new AbortController();
   const observer = new ResizeObserver(() => target.scrollIntoView({block:'start'}));
   function release() {

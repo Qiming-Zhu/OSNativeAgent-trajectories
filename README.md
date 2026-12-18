@@ -6,7 +6,7 @@ A delay notice only matters in the context of your plans. The OS delivers the no
 
 [Switch between flight delays](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#trip) to see how a scheduled screen check can miss a change. The flight is an illustration. The four scenarios below show recorded runs.
 
-[Explore the project](https://qiming-zhu.github.io/OSNativeAgent-trajectories/) · [Compare trajectories](https://qiming-zhu.github.io/OSNativeAgent-trajectories/demo/) · [Browse all 88 tasks](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#dynamicworld) · [Code](https://github.com/FreedomIntelligence/OSNativeAgent/tree/main)
+[Explore the project](https://qiming-zhu.github.io/OSNativeAgent-trajectories/) · [Compare trajectories](https://qiming-zhu.github.io/OSNativeAgent-trajectories/demo/) · [Browse all 88 tasks](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#task-index) · [Code](https://github.com/FreedomIntelligence/OSNativeAgent/tree/main)
 
 ## Follow six tasks on one phone
 

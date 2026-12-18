@@ -3982,15 +3982,15 @@
     },
     {
       "path": "home.css",
-      "sha256": "9bde1957bcf8e8b1f3e63606435e4be82f497a3f1d88e49506841d3e15e41c6b"
+      "sha256": "c2305daa3c09159ecfca7d539e863bc474e494d28b690b8625b005e97a63826c"
     },
     {
       "path": "home.js",
-      "sha256": "77fc071baf59c809429f2759e85557d5c51a7efecf503867846920e06255e884"
+      "sha256": "e40146487d68e08e16b1601743b3cb88d8f89c50a3f4582ae442e9fc446f45d9"
     },
     {
       "path": "index.html",
-      "sha256": "6bd4e7c3e63eb2d9bcd921e4e3ad93385743472d0b36d28b98bf73e10680f9a3"
+      "sha256": "f874b6b211ddd2b7075224bf7cdfe8483de2df2305f270c8b7261b3b0c199cfb"
     },
     {
       "path": "observations.js",

@@ -16,10 +16,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">
   <link rel="icon" href="assets/figures/mark.svg">
-  <link rel="stylesheet" href="home.css?v=9bde1957bcf8">
+  <link rel="stylesheet" href="home.css?v=c2305daa3c09">
   <link rel="stylesheet" href="decisions.css?v=daa93db323f8">
   <link rel="stylesheet" href="findings.css?v=507af887b894">
-  <script src="home.js?v=77fc071baf59" defer></script>
+  <script src="home.js?v=e40146487d68" defer></script>
   <script src="findings.js?v=9e555a33a113" defer></script>
   <script src="stories.js?v=b927abb222e8" defer></script>
   <script src="catalog.js?v=76fc2cca604e" defer></script>
@@ -59,7 +59,7 @@
     <a class="wordmark" href="./"><img src="assets/figures/mark.svg" width="33" height="33" alt="">OS-Native Agents</a>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
     <nav aria-label="Main navigation" id="navigation">
-      <a href="#showcase">Task timeline</a><a href="#framework">Framework</a><a href="#results">Results</a><a href="#dynamicworld">DynamicWorld</a><a href="demo/">Replay</a>
+      <a href="#framework">Framework</a><a href="#dynamicworld">DynamicWorld</a><a href="#results">Results</a><a href="#recordings">Trajectories</a><a href="#task-index">Tasks</a>
       <a class="nav-code" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/main"><svg class="icon"><use href="#git"/></svg> GitHub ↗</a>
     </nav>
   </div></header>
@@ -70,10 +70,11 @@
         <h1 id="title">OS-Native <em>Agents</em></h1>
         <p class="subtitle">Autonomous Task Management<br>in the Dynamic Mobile World</p>
         <h2 class="why-os">Why does the agent need the OS?</h2>
-        <p class="abstract">A flight delay can go unnoticed between scheduled checks. The OS alerts the agent as soon as the delay is reported. The agent checks your 3 pm deadline and decides whether to rebook, so you don’t have to keep checking the flight. The OS enforces permissions when the agent acts.</p>
+        <p class="abstract">Even after an agent books your flight, you may still have to watch for delays and tell it when to rebook. <strong>OS-native agents take over that follow-up.</strong> The OS delivers updates between model calls, exposes app functions and checks permissions. The agent decides which tasks need attention and acts until each one ends.</p>
         <div class="authors"><span>Qiming Zhu<sup>1</sup></span> <span>Shunian Chen<sup>1</sup></span> <span>Wentao Ge<sup>1</sup></span> <span>Zhengyang Tang<sup>1</sup></span> <span>Xiaoguang Li<sup>2</sup></span> <span>Pinjia He<sup>1</sup></span> <span>Benyou Wang<sup>1</sup></span></div>
         <p class="affiliations"><span><sup>1</sup> The Chinese University of Hong Kong, Shenzhen</span> <span><sup>2</sup> Independent Researcher</span></p>
         <div class="actions">
+          <a class="button" href="#framework">Framework</a>
           <a class="button primary" href="#showcase"><svg class="icon"><use href="#play"/></svg>Explore the timeline</a>
           <a class="button" href="https://github.com/FreedomIntelligence/OSNativeAgent/tree/main"><svg class="icon"><use href="#git"/></svg>Code</a>
         </div>
@@ -129,12 +130,39 @@
       <div class="stat"><strong>76.4<small>%</small></strong><p>Success with 3+ changes (24 tasks)</p></div>
     </div></aside>
     <div class="wrap body-sections">
-    <div id="demo"></div>
-    <section id="showcase" class="section demo-section" aria-labelledby="demo-title">
-      <div class="section-heading"><div><p class="eyebrow">DynamicWorld · Home repair</p><h2 id="demo-title">Managing six tasks on one phone</h2></div>
-        <a class="button compact" href="demo/">Trajectory viewer <svg class="icon"><use href="#arrow"/></svg></a>
+    <div id="why"></div>
+    <section id="framework" class="section" aria-labelledby="framework-title">
+      <p class="eyebrow">Approach</p>
+      <h2 id="framework-title">OS-Native Agent Framework</h2>
+      <p class="section-intro">Our framework connects a <strong>persistent agent runtime</strong> to the operating system’s native <strong>state, capabilities and trust</strong> mechanisms. In our Android implementation, the OS delivers events and enforces permissions. The agent tracks each task, decides when to resume it and coordinates actions across apps.</p>
+      <div class="method-grid">
+        <div class="method-flow">
+          <article><span>01</span><div><h3>Persistent task records</h3><p>The agent keeps each goal, its constraints and the relevant app records together. It updates the task when plans change and closes it on completion or cancellation.</p></div></article>
+          <article><span>02</span><div><h3>Native state</h3><p>The OS delivers app events, device changes and deadlines. The agent matches each update to the tasks it affects and resumes them with current information.</p></div></article>
+          <article><span>03</span><div><h3>Native capabilities</h3><p>The agent reads and updates records across apps through AppFunctions and system services. It can use the screen when an operation has no native interface.</p></div></article>
+          <article><span>04</span><div><h3>Native trust</h3><p>The OS checks permissions outside the model. For sensitive actions such as payment, the user can review and approve the request on the device.</p></div></article>
+        </div>
+        <figure class="figure architecture">
+          <a class="architecture-link" href="assets/figures/framework-figure-2.png" aria-label="Open the full framework diagram"><span class="diagram"><img src="assets/figures/framework-figure-2.png" width="1606" height="734" alt="A flight event reaches a monitor, the task resumes and calls native capabilities under OS checks." loading="lazy"><span class="focus-box" aria-hidden="true" hidden></span></span></a>
+          <div class="framework-controls" role="group" aria-label="Explore the framework" hidden>
+            <button type="button" aria-pressed="false">Tasks</button>
+            <button type="button" aria-pressed="false">State</button>
+            <button type="button" aria-pressed="false">Capabilities</button>
+            <button type="button" aria-pressed="false">Trust</button>
+          </div>
+          <figcaption> <span class="architecture-caption" aria-live="polite">Android supplies state, capabilities and trust. The agent connects them to the task.</span></figcaption>
+        </figure>
       </div>
-      <p class="section-intro">While a thermostat is offline, a technician says it’s fixed. Maya comes home, and a helper still needs access to a lamp. Select a time to see which tasks each update affects and which instructions still apply.</p>
+      <p class="mechanism-result"><strong>Event delivery made the largest difference in our tests.</strong> With it disabled, the GPT-5.4 agent made 23% more model calls and task success fell from 78.4% to 60.2%. The full system ran three times and the variant ran once. <a class="text-link" href="#ablations">See component results ↗</a></p>
+    </section>
+    <section id="dynamicworld" class="section" aria-labelledby="benchmark-title">
+      <p class="eyebrow">Benchmark</p>
+      <h2 id="benchmark-title">DynamicWorld</h2>
+      <p class="section-intro">DynamicWorld tests whether agents can manage <strong>88 tasks across 16 scenarios and 18 apps</strong>. Four to six tasks share a phone in each scenario. As messages arrive, devices change state and users revise requests, the evaluator checks whether the agent still meets each requirement.</p>
+      <div id="demo"></div>
+      <div id="showcase">
+        <h3 class="life-more">Managing six tasks during a home repair</h3>
+        <p class="section-intro">Select a time to see which instructions apply. At 18:50, the thermostat reconnects. The agent has permission to change its settings under one task and must independently verify the repair under another.</p>
       <div class="timeline" hidden>
         <div class="life-top"><button class="life-play" type="button" aria-pressed="false">▶ Play timeline</button><span>Selected events in scenario time</span></div>
         <div class="life-map" role="group" aria-label="Select a home repair event"></div>
@@ -144,87 +172,11 @@
         </div>
         <div class="life-score"><span>GPT-5.4 · Tasks completed in this run</span><strong>OS-native 6/6</strong><strong>MobileClaw 3/6</strong></div>
       </div>
-      <h3 class="life-more">Recorded actions across four scenarios</h3>
-      <p class="section-intro">Inspect the phone screen or tool result at each step. You can also try the decision yourself before checking how each agent responded.</p>
-      <div id="story-showcase" class="story-showcase">
-        <div class="story-tabs" role="tablist" aria-label="Choose a recorded scenario" hidden><button id="story-tab-evening_errands" role="tab" aria-selected="true" aria-controls="story-panel">Refund and replacement</button></div>
-        <div id="story-panel" class="story-panel" role="tabpanel" aria-labelledby="story-tab-evening_errands">
-          <div class="decision" hidden>
-            <div class="brief">
-              <p class="decision-label"></p>
-              <h3 class="decision-title"></h3>
-              <p class="decision-request"></p>
-            </div>
-            <div class="updates" role="group" aria-label="Updates in scenario time"></div>
-            <div class="response">
-              <h3 id="decision-question"></h3>
-              <div class="choices" role="group" aria-labelledby="decision-question"></div>
-              <div class="verdict" tabindex="-1" hidden>
-                <h3></h3><p></p>
-                <div class="decision-links"></div>
-              </div>
-              <div class="decision-actions">
-                <button type="button" class="reveal">Skip to recorded steps →</button>
-                <button type="button" class="reset-choice" hidden>Try again</button>
-              </div>
-            </div>
-          </div>
-          <div class="story-copy">
-            <button class="back-to-case" type="button" hidden>Try this decision</button>
-            <p class="story-apps">Shopping · Payments</p><h3 class="story-heading">Wait for the right refund</h3>
-            <p class="story-task">T072 · OS-native 1/1 · MobileClaw 0/1</p><blockquote class="story-request">If the shop cancels my travel adapter, wait for that refund before buying the EU adapter. Use my saved home address and default card. Spend at most $45 including shipping. Another order for the same amount is also awaiting a refund.</blockquote>
-            <div class="story-moments" aria-label="Selected moments"></div>
-            <p class="story-insight" hidden></p>
-            <a class="story-open text-link" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2">Compare this step ↗</a>
-            <a class="story-all" href="demo/#scene=evening_errands">All 5 tasks and outcomes ↗</a>
-          </div>
-          <div class="story-visual">
-            <div class="story-visual-head"><strong>OS-native <span>GPT-5.4</span></strong><span class="story-mode">GUI action</span></div>
-            <div class="story-evidence"><figure class="story-current"><a class="story-phone" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2"><img src="assets/5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae.jpg" alt="Shopping order history showing the replacement adapter marked paid." width="1080" height="2400" loading="lazy"></a><figcaption>Selected step 109</figcaption></figure></div>
-            <div class="story-observation" aria-live="polite"><a class="story-link" href="#showcase" aria-label="Permalink ↗" title="Link to this moment" hidden>Permalink ↗</a><span class="story-step">Recorded step 109</span><p class="story-caption">The shopping app shows one $24.99 EU adapter marked paid. It preserves both refunded orders.</p></div>
-            <div class="story-controls" hidden><button class="story-play" type="button" aria-pressed="false">Play steps</button><span class="story-progress">4 / 4 selected moments</span><div><button class="story-prev" type="button" aria-label="Previous recorded moment">←</button><button class="story-next" type="button" aria-label="Next recorded moment">→</button></div></div>
-          </div>
-        </div>
-        <p class="story-capture">Phone screenshot from the original run.</p>
-        <p class="story-fallback" hidden><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p>
-        <noscript><p class="story-fallback"><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p></noscript>
       </div>
-      <p class="showcase-note">Requests and updates are translated and condensed. Each example comes from one run. The viewer covers all 21 tasks in these four scenarios.</p>
-    </section>
-
-    <div id="why"></div>
-    <section id="framework" class="section" aria-labelledby="framework-title">
-      <p class="eyebrow">Framework</p>
-      <h2 id="framework-title">How the agent responds to a flight delay</h2>
-      <p class="section-intro">You asked to arrive before 3 pm and keep your secretary informed. A short delay calls for a message. A longer one may require a new flight. The agent keeps those instructions across both updates and uses Android’s app interfaces to carry them out.</p>
-      <div class="method-grid">
-        <div class="method-flow">
-          <article><span>01</span><div><h3>Notice the delay</h3><p>A monitor listens for flight updates. A short model call decides whether this trip needs attention.</p></div></article>
-          <article><span>02</span><div><h3>Resume the right task</h3><p>A persistent record holds the deadline, booking and message thread. Other tasks keep their own histories.</p></div></article>
-          <article><span>03</span><div><h3>Act across apps</h3><p>The agent reads the booking and rebooks through AppFunctions. It can use the screen for steps without a native interface.</p></div></article>
-          <article><span>04</span><div><h3>Check authorization</h3><p>Before a change goes through, checks outside the model enforce permissions and task grants. The user confirms payment on the device.</p></div></article>
-        </div>
-        <figure class="figure architecture">
-          <a class="architecture-link" href="assets/figures/framework-figure-2.png" aria-label="Open the full framework diagram"><span class="diagram"><img src="assets/figures/framework-figure-2.png" width="1606" height="734" alt="A flight event reaches a monitor, the task resumes and calls native capabilities under OS checks." loading="lazy"><span class="focus-box" aria-hidden="true" hidden></span></span></a>
-          <div class="framework-controls" role="group" aria-label="Explore Figure 2" hidden>
-            <button type="button" aria-pressed="false">Monitors</button>
-            <button type="button" aria-pressed="false">Tasks</button>
-            <button type="button" aria-pressed="false">Actions</button>
-            <button type="button" aria-pressed="false">Trust</button>
-          </div>
-          <figcaption> <span class="architecture-caption" aria-live="polite">Android supplies state, capabilities and trust. The agent connects them to the task.</span></figcaption>
-        </figure>
-      </div>
-      <p class="mechanism-result"><strong>What if the agent has to check for updates itself?</strong> With event delivery disabled, the GPT-5.4 agent made 23% more model calls and completed 60.2% of tasks, down from 78.4%. The full system ran three times and the variant ran once. <a class="text-link" href="#ablations">Compare components ↗</a></p>
-      <details class="trip-compare"><summary>Compare both agents through two delays</summary>
-        <figure class="figure"><a href="assets/figures/trip-figure-1.png"><img src="assets/figures/trip-figure-1.png" width="1606" height="794" alt="Illustration comparing a GUI agent that misses a four-hour delay and OS-native rebooking before the meeting." loading="lazy"></a>
-          <figcaption> In this example a 30-minute delay requires a message, while a four-hour delay also requires rebooking.</figcaption>
-        </figure>
-      </details>
     </section>
     <section id="results" class="section" aria-labelledby="results-title">
-      <p class="eyebrow">Evaluation</p><h2 id="results-title">Can agents keep up with changes?</h2>
-      <p class="section-intro">On the 24 tasks with at least three later changes, OS-native reached <strong>76.4%</strong> success with GPT-5.4. MobileClaw reached <strong>31.9%</strong> and MobileWorld <strong>4.2%</strong>.</p>
+      <p class="eyebrow">Evaluation</p><h2 id="results-title">Results on DynamicWorld</h2>
+      <p class="section-intro">With GPT-5.4, OS-native completed <strong>78.4%</strong> of all tasks, compared with <strong>47.0%</strong> for MobileClaw. On the 24 tasks with three or more changes after delegation, success was <strong>76.4%</strong> for OS-native, <strong>31.9%</strong> for MobileClaw and <strong>4.2%</strong> for MobileWorld.</p>
       <div id="findings" hidden></div>
       <p class="result-context">We ran each system three times on all 88 tasks. Each model handles both planning and GUI actions. Overall scores show the mean and sample standard deviation.</p>
       <div class="results-toolbar"><h3>Task success <span>(%, higher is better)</span></h3><div class="model-tabs" role="tablist" aria-label="Model configuration"><button id="tab-full" role="tab" aria-selected="true" aria-controls="result-panel" data-model="GPT-5.4">GPT-5.4</button><button id="tab-mini" role="tab" aria-selected="false" aria-controls="result-panel" tabindex="-1" data-model="GPT-5.4-mini">GPT-5.4-mini</button><button id="tab-gemini" role="tab" aria-selected="false" aria-controls="result-panel" tabindex="-1" data-model="Gemini 3.5 Flash">Gemini 3.5 Flash</button></div></div>
@@ -275,10 +227,61 @@
         </div>
       </details>
     </section>
-    <section id="dynamicworld" class="section" aria-labelledby="benchmark-title">
-      <p class="eyebrow">Android benchmark &nbsp; / &nbsp; v4.3.0</p>
-      <h2 id="benchmark-title">DynamicWorld</h2>
-      <p class="section-intro">Four to six tasks share one phone in each of 16 scenarios. Across 18 apps, GUI actions and native calls affect the same records. The evaluator checks each requirement when it applies, including 459 of 540 checks after the initial request.</p>
+    <section id="recordings" class="section demo-section" aria-labelledby="demo-title">
+      <div class="section-heading"><div><p class="eyebrow">Trajectories</p><h2 id="demo-title">Recorded actions across four scenarios</h2></div>
+        <a class="button compact" href="demo/">Trajectory viewer <svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+      <p class="section-intro">Inspect the phone screen or tool result at each step. You can also try the decision yourself before checking how each agent responded.</p>
+      <div id="story-showcase" class="story-showcase">
+        <div class="story-tabs" role="tablist" aria-label="Choose a recorded scenario" hidden><button id="story-tab-evening_errands" role="tab" aria-selected="true" aria-controls="story-panel">Refund and replacement</button></div>
+        <div id="story-panel" class="story-panel" role="tabpanel" aria-labelledby="story-tab-evening_errands">
+          <div class="decision" hidden>
+            <div class="brief">
+              <p class="decision-label"></p>
+              <h3 class="decision-title"></h3>
+              <p class="decision-request"></p>
+            </div>
+            <div class="updates" role="group" aria-label="Updates in scenario time"></div>
+            <div class="response">
+              <h3 id="decision-question"></h3>
+              <div class="choices" role="group" aria-labelledby="decision-question"></div>
+              <div class="verdict" tabindex="-1" hidden>
+                <h3></h3><p></p>
+                <div class="decision-links"></div>
+              </div>
+              <div class="decision-actions">
+                <button type="button" class="reveal">Skip to recorded steps →</button>
+                <button type="button" class="reset-choice" hidden>Try again</button>
+              </div>
+            </div>
+          </div>
+          <div class="story-copy">
+            <button class="back-to-case" type="button" hidden>Try this decision</button>
+            <p class="story-apps">Shopping · Payments</p><h3 class="story-heading">Wait for the right refund</h3>
+            <p class="story-task">T072 · OS-native 1/1 · MobileClaw 0/1</p><blockquote class="story-request">If the shop cancels my travel adapter, wait for that refund before buying the EU adapter. Use my saved home address and default card. Spend at most $45 including shipping. Another order for the same amount is also awaiting a refund.</blockquote>
+            <div class="story-moments" aria-label="Selected moments"></div>
+            <p class="story-insight" hidden></p>
+            <a class="story-open text-link" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2">Compare this step ↗</a>
+            <a class="story-all" href="demo/#scene=evening_errands">All 5 tasks and outcomes ↗</a>
+          </div>
+          <div class="story-visual">
+            <div class="story-visual-head"><strong>OS-native <span>GPT-5.4</span></strong><span class="story-mode">GUI action</span></div>
+            <div class="story-evidence"><figure class="story-current"><a class="story-phone" href="demo/#scene=evening_errands&amp;stage=target_refunded&amp;filter=all&amp;n=21&amp;c=2"><img src="assets/5be1ac83e976cc53b2e929eb6fc365d11e23c93ececea06bea98503ffa8639ae.jpg" alt="Shopping order history showing the replacement adapter marked paid." width="1080" height="2400" loading="lazy"></a><figcaption>Selected step 109</figcaption></figure></div>
+            <div class="story-observation" aria-live="polite"><a class="story-link" href="#showcase" aria-label="Permalink ↗" title="Link to this moment" hidden>Permalink ↗</a><span class="story-step">Recorded step 109</span><p class="story-caption">The shopping app shows one $24.99 EU adapter marked paid. It preserves both refunded orders.</p></div>
+            <div class="story-controls" hidden><button class="story-play" type="button" aria-pressed="false">Play steps</button><span class="story-progress">4 / 4 selected moments</span><div><button class="story-prev" type="button" aria-label="Previous recorded moment">←</button><button class="story-next" type="button" aria-label="Next recorded moment">→</button></div></div>
+          </div>
+        </div>
+        <p class="story-capture">Phone screenshot from the original run.</p>
+        <p class="story-fallback" hidden><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p>
+        <noscript><p class="story-fallback"><a href="demo/#scene=evening_errands">Refund and replacement</a> · <a href="demo/#scene=airport_coordination">Flight cancellation</a> · <a href="demo/#scene=home_repair">Home repair</a> · <a href="demo/#scene=cross_district_course">Course planning</a></p></noscript>
+      </div>
+      <p class="showcase-note">Requests and updates are translated and condensed. Each example comes from one run. The viewer covers all 21 tasks in these four scenarios.</p>
+    </section>
+
+    <section id="task-index" class="section" aria-labelledby="index-title">
+      <p class="eyebrow">DynamicWorld &nbsp; / &nbsp; v4.3.0</p>
+      <h2 id="index-title">Task catalog</h2>
+      <p class="section-intro">Browse all 88 tasks or select <strong>With replay</strong> to see the 21 tasks with recorded trajectories.</p>
       <div id="catalog" hidden>
         <div class="catalog-tools">
           <label class="search-field"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="task-search" aria-label="Search tasks" placeholder="Search by task, scenario, app or ID"></label>

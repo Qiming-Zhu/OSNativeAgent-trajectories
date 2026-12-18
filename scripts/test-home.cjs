@@ -31,7 +31,7 @@ const output = path.join(__dirname, '..', 'preview');
       assert.match(await page.locator('#trip-note').textContent(), [/approve/, /messaging/, /13:30/][i]);
       assert.equal(await page.locator('#flight').textContent(), i < 2 ? 'CA1234' : 'CA5678');
     }
-    for (const [index, label] of ['Flight update', 'Travel task', 'Native capabilities', 'Native trust'].entries()) {
+    for (const [index, label] of ['Task records', 'Native state', 'Native capabilities', 'Native trust'].entries()) {
       const control = page.locator('.framework-controls button').nth(index);
       await control.click();
       assert.equal(await control.getAttribute('aria-pressed'), 'true');
